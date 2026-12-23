@@ -1704,6 +1704,1057 @@ All systems operational ||| Все системы работают
 Service status ||| Статус сервисов
 Incident ||| Инцидент
 Maintenance ||| Обслуживание
+
+# --- Настройки: аккаунт, API, биллинг, внешний вид, использование ---
+Downgrades take effect at your next renewal. ||| Понижение тарифа вступит в силу при следующем продлении.
+Freebuff can write both into a project’s .env when you create the key. ||| Freebuff может записать оба в .env проекта при создании ключа.
+It opens the right store. ||| Он откроет нужный магазин.
+Last known balance; refreshing. ||| Последний известный баланс; обновление.
+You do not need to pay the failed renewal before changing plans. Unpaid time receives no credit. ||| Не нужно оплачивать неудавшееся продление перед сменой тарифа. За неоплаченное время кредит не начисляется.
+A crash, error, or UI problem ||| Сбой, ошибка или проблема интерфейса
+A hook needs a command ||| Для хука нужна команда
+A paid plan unlocks the subscriber role and private channels. ||| Платный тариф открывает роль подписчика и приватные каналы.
+A review can’t change your region. If you think this is a mistake, email support from the address you sign in with. ||| Проверка не может изменить ваш регион. Если вы считаете это ошибкой, напишите в поддержку с адреса, под которым входите.
+A screenshot of the post showing your like, your repost and your comment, with your handle. ||| Скриншот поста с вашим лайком, репостом и комментарием и вашим ником.
+A screenshot of the post showing your like. ||| Скриншот поста с вашим лайком.
+A screenshot of the repost on your own profile. ||| Скриншот репоста в вашем профиле.
+A screenshot of your comment under the post, with your handle. ||| Скриншот вашего комментария под постом с вашим ником.
+A screenshot of your published post, with your handle. ||| Скриншот вашего опубликованного поста с вашим ником.
+About account API limits ||| О лимитах API аккаунта
+About adding a model ||| О добавлении модели
+About API providers ||| О поставщиках API
+About automatic top-up ||| Об автопополнении
+About country verification ||| О подтверждении страны
+About model limits ||| О лимитах модели
+About pending API top-ups ||| Об ожидающих пополнениях API
+About removing a provider ||| Об удалении поставщика
+About replacing a key ||| О замене ключа
+About reserved API credits ||| О зарезервированных кредитах API
+About signing in to Claude ||| О входе в Claude
+About signing in to Codex ||| О входе в Codex
+About signing in with a code ||| О входе по коду
+About the API key ||| О ключе API
+About the base URL ||| О базовом URL
+About the model ID ||| Об ID модели
+About the sign-in code ||| О коде входа
+About this connection ||| Об этом подключении
+About this section ||| Об этом разделе
+About your daily hours ||| О ваших дневных часах
+About your skills ||| О ваших навыках
+Accept and finish ||| Принять и завершить
+Access view ||| Вид доступа
+Account deletion isn’t available in this environment. ||| Удаление аккаунта недоступно в этой среде.
+Account limits ||| Лимиты аккаунта
+Account sections ||| Разделы аккаунта
+Account standing ||| Статус аккаунта
+Account storage is unavailable. Try again before deleting. ||| Хранилище аккаунта недоступно. Повторите попытку перед удалением.
+Actions ||| Действия
+Add a card to finish turning on auto top-up. ||| Добавьте карту, чтобы включить автопополнение.
+Add a name ||| Добавить имя
+Add a tester ||| Добавить тестировщика
+Add another model ||| Добавить ещё модель
+Add credits to put a key in the prompt. ||| Пополните кредиты, чтобы вставить ключ в подсказку.
+Add hook ||| Добавить хук
+Add image ||| Добавить изображение
+Add it to your project ||| Добавить в ваш проект
+Add provider ||| Добавить поставщика
+Add real-time voice to your app ||| Добавьте голос в реальном времени в ваше приложение
+Add sign-in to your app in minutes ||| Добавьте вход в приложение за минуты
+Add these lines to your project’s .env. OpenAI SDKs read them automatically. ||| Добавьте эти строки в .env проекта. OpenAI SDK прочитают их автоматически.
+Add to .env ||| Добавить в .env
+Add to project .env ||| Добавить в .env проекта
+Added this month ||| Добавлено в этом месяце
+Adds Earn to the side rail in this browser. Only admin accounts can open Earn, whatever this is set to. ||| Добавляет «Заработок» в боковую панель в этом браузере. Открыть его могут только админы, независимо от настройки.
+Admin ||| Админ
+Admin dashboards ||| Панели администратора
+Admin only ||| Только для админов
+Advanced limits ||| Расширенные лимиты
+Advanced settings ||| Расширенные настройки
+Advertiser ads ||| Реклама рекламодателей
+After ||| После
+After your phone number. ||| После вашего номера телефона.
+Agent prompt ||| Промпт агента
+Agree to all ||| Согласиться со всем
+Agree to the Freebuff usage rules, then we review your account history. Some suspensions can only be lifted with a paid plan. ||| Примите правила использования Freebuff, и мы проверим историю аккаунта. Некоторые блокировки снимаются только с платным тарифом.
+All keys ||| Все ключи
+All models ||| Все модели
+All statuses ||| Все статусы
+Allow popups to connect GitHub, then try again. ||| Разрешите всплывающие окна, чтобы подключить GitHub, и повторите.
+Allowance ||| Лимит
+Allowances are confirmed at checkout. ||| Лимиты подтверждаются при оплате.
+Allowed models ||| Разрешённые модели
+Amount ||| Сумма
+Amount in USD ||| Сумма в USD
+Amount is too large. ||| Сумма слишком большая.
+An idea, question, or anything else ||| Идея, вопрос или что угодно ещё
+Annual plan changes are not available yet ||| Смена годового тарифа пока недоступна
+Annual plan changes open when the paid term ends. ||| Смена годового тарифа откроется после окончания оплаченного срока.
+Answer saved. ||| Ответ сохранён.
+Answers cleared. Sponsors are no longer matched to them. ||| Ответы удалены. Рекламодатели больше не подбираются по ним.
+Any ||| Любой
+Any OpenRouter or OpenAI-compatible key runs the Freebuff agent. Keys saved for Claude Code or Codex are listed here too. ||| Любой ключ OpenRouter или совместимый с OpenAI запускает агента Freebuff. Ключи для Claude Code или Codex тоже показаны здесь.
+Any tool ||| Любой инструмент
+Anyone it’s shared with loses access. This can’t be undone. ||| Все, с кем им поделились, потеряют доступ. Это нельзя отменить.
+API credits expire one year after purchase. ||| Кредиты API сгорают через год после покупки.
+API funding is unavailable for this account right now. ||| Пополнение API сейчас недоступно для этого аккаунта.
+API providers ||| Поставщики API
+API requests are not available yet. Pricing and account controls remain available. ||| Запросы к API пока недоступны. Цены и управление аккаунтом работают.
+API usage ||| Использование API
+App bug ||| Ошибка приложения
+Appealable ban ||| Блокировка с возможностью обжалования
+Apply ||| Применить
+Approve in your browser… ||| Подтвердите в браузере…
+Apps & downloads ||| Приложения и загрузки
+Artifact search results ||| Результаты поиска артефактов
+Artifact tools ||| Инструменты артефактов
+Ask ||| Спросить
+Ask agent about the selection ||| Спросить агента о выделенном
+Ask your agent ||| Спросите агента
+Ask your agent below, or point any OpenAI-compatible SDK at the base URL with your key. ||| Спросите агента ниже или укажите базовый URL с вашим ключом в любом OpenAI-совместимом SDK.
+Asking your agent or copying the prompt creates an API key for it. ||| Запрос у агента или копирование промпта создаёт для этого ключ API.
+Auth and user management, done ||| Авторизация и управление пользователями — готово
+Automatic model phase ||| Автоматическая фаза модели
+Automatic top-up saved. ||| Автопополнение сохранено.
+Automatically move from Powerful to Balanced and Free as daily usage runs out. ||| Автоматически переходить с Powerful на Balanced и Free, когда дневной лимит заканчивается.
+Available balance ||| Доступный баланс
+Available once your first credits arrive. ||| Появится, когда поступят первые кредиты.
+Bad result ||| Плохой результат
+Balance could not be refreshed. ||| Не удалось обновить баланс.
+Base URL ||| Базовый URL
+Batch limit reached ||| Достигнут лимит пакета
+Bayer 2 by 2 ||| Байер 2×2
+Bayer 4 by 4 ||| Байер 4×4
+Bayer 8 by 8 ||| Байер 8×8
+Before ||| До
+Below ($) ||| Ниже ($)
+Billed in USD, separate from your hours and plan. ||| Оплачивается в USD отдельно от ваших часов и тарифа.
+Both steps are done. ||| Оба шага выполнены.
+Bought hours expire one year after purchase. ||| Купленные часы сгорают через год после покупки.
+Browser access ||| Доступ браузера
+Buffy pays with these. You approve each payment on your own device, and Freebuff never sees a card number. ||| Buffy платит ими. Вы подтверждаете каждый платёж на своём устройстве, а Freebuff никогда не видит номер карты.
+Buy hours ||| Купить часы
+Buying hours isn’t available in this environment. ||| Покупка часов недоступна в этой среде.
+Cache read ||| Чтение из кэша
+Cache write ||| Запись в кэш
+Caches and logs ||| Кэши и журналы
+Campaign assistant ||| Помощник кампаний
+Can’t run ||| Не удаётся запустить
+Cancel any subscriptions before deleting your account. ||| Отмените все подписки перед удалением аккаунта.
+Cancel download ||| Отменить загрузку
+Cancel plan now ||| Отменить тариф сейчас
+Cancel replacement ||| Отменить замену
+Cancelling takes effect immediately. ||| Отмена действует сразу.
+Card ||| Карта
+Card saved for your plan. ||| Карта сохранена для вашего тарифа.
+Cards ||| Карты
+Catch errors before your users do ||| Ловите ошибки раньше пользователей
+Change card ||| Сменить карту
+Change email ||| Сменить почту
+Changed ||| Изменено
+Changes are committed to each chat’s branch first, and opening a chat brings its worktree back. Worktrees used today stay. ||| Изменения сначала коммитятся в ветку каждого чата, а открытие чата возвращает его рабочую копию. Копии, использованные сегодня, остаются.
+Charge ||| Списание
+Check again ||| Проверить снова
+Check connection ||| Проверить подключение
+Check deployment activity before trying again. ||| Проверьте активность развёртывания перед повтором.
+Check on your agents and reply from your phone. ||| Следите за агентами и отвечайте с телефона.
+Checking account… ||| Проверка аккаунта…
+Checking connection… ||| Проверка подключения…
+Checking for updates ||| Проверка обновлений
+Checking installation… ||| Проверка установки…
+Checking linked accounts and devices ||| Проверка связанных аккаунтов и устройств
+Checking request history ||| Проверка истории запросов
+Checking sign-in… ||| Проверка входа…
+Checking suspension records ||| Проверка записей о блокировках
+Checking theme access… ||| Проверка доступа к теме…
+Choose a PNG, JPEG, or WebP image. ||| Выберите изображение PNG, JPEG или WebP.
+Choose a reason ||| Выберите причину
+Choose a theme file smaller than 4 MB. ||| Выберите файл темы меньше 4 МБ.
+Choose an image smaller than 20 MB. ||| Выберите изображение меньше 20 МБ.
+Choose an image smaller than 40 megapixels. ||| Выберите изображение меньше 40 мегапикселей.
+Choose between 1 and 100 models. ||| Выберите от 1 до 100 моделей.
+Choose image ||| Выбрать изображение
+Choose these under Claude Code in the model picker. ||| Выбирайте их в разделе Claude Code в выборе модели.
+Choose these under Codex in the model picker. With a sign-in they also run the Freebuff agent. ||| Выбирайте их в разделе Codex в выборе модели. При входе они также запускают агента Freebuff.
+Choose wallpaper image ||| Выбрать изображение обоев
+Chose the wrong country? You can request a review of your region. ||| Ошиблись со страной? Вы можете запросить проверку вашего региона.
+Claude Code and Codex ||| Claude Code и Codex
+Claude Code, Codex, Cursor and Antigravity ||| Claude Code, Codex, Cursor и Antigravity
+Clean up ||| Очистить
+Clear ||| Очистить
+Clear all answers ||| Очистить все ответы
+Clear filters ||| Сбросить фильтры
+Clearing your answers stops sponsors being matched to them. ||| Очистка ответов отключает подбор рекламодателей по ним.
+Click a shortcut to change it. ||| Нажмите на сочетание клавиш, чтобы изменить его.
+Code from Claude ||| Код от Claude
+Code from Google ||| Код от Google
+Code sent to ||| Код отправлен на
+Codebase contributions ||| Вклад в кодовую базу
+Codex model ID ||| ID модели Codex
+Codex models ||| Модели Codex
+Codex sign-in ||| Вход в Codex
+Codex sign-in code ||| Код входа в Codex
+Coding untested ||| Программирование не проверено
+Color levels ||| Уровни цвета
+Concurrent requests ||| Одновременные запросы
+Configured context window ||| Настроенное контекстное окно
+Configured maximum output tokens ||| Настроенный максимум выходных токенов
+Confirm cancellation ||| Подтвердить отмену
+Confirm change ||| Подтвердить изменение
+Confirm country ||| Подтвердить страну
+Confirm delete preset ||| Подтвердить удаление набора
+Confirm each rule. These are the rules accounts are suspended for. ||| Подтвердите каждое правило. За нарушение этих правил блокируют аккаунты.
+Confirm every rule to continue. ||| Подтвердите все правила, чтобы продолжить.
+Confirm your email ||| Подтвердите вашу почту
+Confirming your payment… ||| Подтверждение вашей оплаты…
+Connect Claude Code ||| Подключить Claude Code
+Connect Codex ||| Подключить Codex
+Connect your GitHub account ||| Подключите аккаунт GitHub
+Connected with Google ||| Подключено через Google
+Connection name ||| Название подключения
+Connection unconfirmed ||| Подключение не подтверждено
+Consent to identity verification ||| Согласие на проверку личности
+Context window tokens ||| Токены контекстного окна
+Continue to verification ||| Перейти к проверке
+Continue verification ||| Продолжить проверку
+Copy .env lines ||| Копировать строки .env
+Copy JSON ||| Копировать JSON
+Copy key ||| Копировать ключ
+Copy prompt ||| Копировать промпт
+Copy the exact ID from your provider. ||| Скопируйте точный ID у вашего поставщика.
+Copy the sign-in link and open it in your browser. ||| Скопируйте ссылку для входа и откройте её в браузере.
+Could not accept the terms. ||| Не удалось принять условия.
+Could not check your join reward. ||| Не удалось проверить награду за присоединение.
+Could not confirm this purchase. Try again. ||| Не удалось подтвердить покупку. Повторите попытку.
+Could not confirm your country. ||| Не удалось подтвердить вашу страну.
+Could not confirm your new plan card. ||| Не удалось подтвердить новую карту тарифа.
+Could not confirm your saved card. Auto top-up was not changed. ||| Не удалось подтвердить сохранённую карту. Автопополнение не изменено.
+Could not copy the invite link. ||| Не удалось скопировать ссылку-приглашение.
+Could not copy theme. Export it instead. ||| Не удалось скопировать тему. Экспортируйте её.
+Could not copy. Select the prompt and copy it manually. ||| Не удалось скопировать. Выделите промпт и скопируйте вручную.
+Could not copy. Select the text and copy it manually. ||| Не удалось скопировать. Выделите текст и скопируйте вручную.
+Could not create key. ||| Не удалось создать ключ.
+Could not create this key. Check your account status and try again. ||| Не удалось создать этот ключ. Проверьте статус аккаунта и повторите.
+Could not download the wallpaper for export. ||| Не удалось скачать обои для экспорта.
+Could not export theme. ||| Не удалось экспортировать тему.
+Could not import image. ||| Не удалось импортировать изображение.
+Could not import theme. ||| Не удалось импортировать тему.
+Could not load auto-archive settings. ||| Не удалось загрузить настройки автоархивации.
+Could not load GitHub. Try again. ||| Не удалось загрузить GitHub. Повторите попытку.
+Could not load verification. ||| Не удалось загрузить проверку.
+Could not open card setup. ||| Не удалось открыть настройку карты.
+Could not save auto-archive settings. Try again. ||| Не удалось сохранить настройки автоархивации. Повторите попытку.
+Could not save automatic top-up. ||| Не удалось сохранить автопополнение.
+Could not save key. ||| Не удалось сохранить ключ.
+Could not save this key. Check your account status and try again. ||| Не удалось сохранить этот ключ. Проверьте статус аккаунта и повторите.
+Could not save this theme. ||| Не удалось сохранить эту тему.
+Could not save your answers. ||| Не удалось сохранить ваши ответы.
+Could not save your consent. ||| Не удалось сохранить согласие.
+Could not start checkout. ||| Не удалось начать оплату.
+Could not start verification. ||| Не удалось начать проверку.
+Could not write .env in this project. ||| Не удалось записать .env в этом проекте.
+Couldn’t change this hook. Try again ||| Не удалось изменить этот хук. Повторите попытку
+Couldn’t confirm deletion. Try again. ||| Не удалось подтвердить удаление. Повторите попытку.
+Couldn’t get a code. Try again. ||| Не удалось получить код. Повторите попытку.
+Couldn’t get a line. Try again. ||| Не удалось получить строку. Повторите попытку.
+Couldn’t import ||| Не удалось импортировать
+Couldn’t load more matches. Try again. ||| Не удалось загрузить больше совпадений. Повторите попытку.
+Couldn’t load the testers. ||| Не удалось загрузить тестировщиков.
+Couldn’t load this. Reopen Settings to try again. ||| Не удалось загрузить. Откройте настройки заново и повторите.
+Couldn’t load this. Try again. ||| Не удалось загрузить. Повторите попытку.
+Couldn’t load your account standing. ||| Не удалось загрузить статус вашего аккаунта.
+Couldn’t load your artifacts. ||| Не удалось загрузить ваши артефакты.
+Couldn’t load your hooks ||| Не удалось загрузить ваши хуки
+Couldn’t measure storage. ||| Не удалось измерить хранилище.
+Couldn’t open it. ||| Не удалось открыть.
+Couldn’t open the PDF. ||| Не удалось открыть PDF.
+Couldn’t open your scratchpad. ||| Не удалось открыть ваш блокнот.
+Couldn’t remove this worktree. ||| Не удалось удалить эту рабочую копию.
+Couldn’t restore your account. Try again. ||| Не удалось восстановить аккаунт. Повторите попытку.
+Couldn’t save shortcuts on this device. ||| Не удалось сохранить горячие клавиши на этом устройстве.
+Couldn’t save shortcuts. Please try again. ||| Не удалось сохранить горячие клавиши. Повторите попытку.
+Couldn’t save that change. Try again. ||| Не удалось сохранить это изменение. Повторите попытку.
+Couldn’t save that. Try again. ||| Не удалось сохранить. Повторите попытку.
+Couldn’t save. Try again. ||| Не удалось сохранить. Повторите попытку.
+Couldn’t scan this computer ||| Не удалось просканировать этот компьютер
+Couldn’t send it. Try again. ||| Не удалось отправить. Повторите попытку.
+Couldn’t show this artifact. ||| Не удалось показать этот артефакт.
+Couldn’t start checkout. Try again. ||| Не удалось начать оплату. Повторите попытку.
+Couldn’t submit the appeal. Try again. ||| Не удалось отправить апелляцию. Повторите попытку.
+Couldn’t unlink it. Try again. ||| Не удалось отвязать. Повторите попытку.
+Counted beside your real ones, so one send can meet the limit on chats at a time. ||| Считаются вместе с реальными, чтобы один запуск мог достичь лимита на одновременные чаты.
+Country ||| Страна
+Country saved. ||| Страна сохранена.
+Country verification isn’t available in this environment. ||| Подтверждение страны недоступно в этой среде.
+Country verified. ||| Страна подтверждена.
+Create a key ||| Создать ключ
+Create API key ||| Создать ключ API
+Create key ||| Создать ключ
+Create projects, branch databases and run SQL from chat. ||| Создавайте проекты, ветвите базы данных и выполняйте SQL из чата.
+Credit purchases awaiting completion. These funds have not been added to your available balance yet. ||| Покупки кредитов ожидают завершения. Эти средства ещё не добавлены в доступный баланс.
+Credits ||| Кредиты
+Credits appear after payment is verified. ||| Кредиты появятся после подтверждения оплаты.
+Current selection ||| Текущий выбор
+Current theme ||| Текущая тема
+Custom ads ||| Своя реклама
+Custom endpoint ||| Свой адрес API
+Custom MCP servers ||| Свои серверы MCP
+Custom OpenAI-compatible ||| Свой OpenAI-совместимый
+Custom servers ||| Свои серверы
+Cut ||| Вырезать
+Daily hours balance unavailable ||| Баланс дневных часов недоступен
+Daily spend ($) ||| Дневные траты ($)
+Daily spend cap ||| Дневной лимит трат
+Daily usage ||| Дневное использование
+Data too long ||| Слишком длинные данные
+Date ||| Дата
+Deciding the appeal ||| Рассмотрение апелляции
+Degree out of range ||| Значение вне диапазона
+Delete my account ||| Удалить мой аккаунт
+Delete preset ||| Удалить набор
+Deleted. Settled chats are archived here. ||| Удалено. Завершённые чаты архивируются здесь.
+Describe the issue or feature you’d like to see. ||| Опишите проблему или функцию, которую вы хотите видеть.
+Desktop ||| Компьютер
+Desktop notifications ||| Уведомления на компьютере
+Desktop only ||| Только для компьютера
+Developer API sections ||| Разделы API для разработчиков
+Development builds don’t update themselves. ||| Сборки для разработки не обновляются сами.
+Disable notifications when the app is focused ||| Отключать уведомления, когда окно приложения активно
+Discard unsaved settings? ||| Отменить несохранённые настройки?
+Discord account ||| Аккаунт Discord
+Discord disconnected. ||| Discord отключён.
+Discord isn’t available in this environment. ||| Discord недоступен в этой среде.
+Discord linking is not available right now. ||| Привязка Discord сейчас недоступна.
+Discover ||| Обзор
+Display name ||| Отображаемое имя
+Dithering ||| Дизеринг
+Drag in a chat from this project ||| Перетащите чат из этого проекта
+Drop-in auth, user profiles and organizations for React and Next.js. ||| Готовая авторизация, профили и организации для React и Next.js.
+Duplicate ||| Дублировать
+Each key lets an app make requests using your API credits. Paused keys count toward your key limit. ||| Каждый ключ позволяет приложению делать запросы за ваши кредиты API. Приостановленные ключи входят в лимит ключей.
+Earlier ||| Раньше
+Early-user plans ||| Тарифы для первых пользователей
+Edit display name ||| Изменить отображаемое имя
+Email sign-in ||| Вход по почте
+Enable automatic top-up ||| Включить автопополнение
+Enable notification permissions ||| Разрешите уведомления
+Encrypted with your Freebuff account and never shown again. ||| Зашифрован вашим аккаунтом Freebuff и больше не показывается.
+Errors, traces and replays for the app you are building, in one place. ||| Ошибки, трассировки и записи сессий вашего приложения в одном месте.
+Every message you send from this browser gets a line, whichever side of the experiment your account is on. ||| Каждое сообщение из этого браузера получает строку, независимо от того, в какой группе эксперимента ваш аккаунт.
+Everything else ||| Всё остальное
+Exit preview ||| Выйти из предпросмотра
+Export theme ||| Экспортировать тему
+Fade position ||| Позиция затухания
+Feedback sent. Thank you! ||| Отзыв отправлен. Спасибо!
+File changes ||| Изменения файлов
+File edits ||| Правки файлов
+File reads ||| Чтения файлов
+File writes ||| Записи файлов
+Filter by API key ||| Фильтр по ключу API
+Filter by model ||| Фильтр по модели
+Filter by status ||| Фильтр по статусу
+Filter themes ||| Фильтр тем
+Filters ||| Фильтры
+Final ban ||| Окончательная блокировка
+Finish paying in your browser. Your balance updates here once the payment completes. ||| Завершите оплату в браузере. Баланс обновится здесь после завершения платежа.
+Follow your remaining daily usage. ||| Следите за остатком дневного лимита.
+For auto top-up only. Your plan’s card is changed under your plan. ||| Только для автопополнения. Карта тарифа меняется в разделе тарифа.
+For crypto and more local payment options, choose Pay once. ||| Для крипты и других местных способов оплаты выберите «Разовый платёж».
+For crypto and more local payment options, choose Yearly, then Pay once. ||| Для крипты и других местных способов оплаты выберите «Год», затем «Разовый платёж».
+For example, Personal ||| Например, Personal
+Freebuff couldn’t check your GitHub connection. ||| Freebuff не смог проверить подключение GitHub.
+Freebuff Desktop runs the CLI installed on this computer for local chats. ||| Freebuff Desktop запускает CLI, установленный на этом компьютере, для локальных чатов.
+Friend’s Freebuff email ||| Почта друга в Freebuff
+From a template ||| Из шаблона
+From Claude Code, Codex, Cursor or Antigravity ||| Из Claude Code, Codex, Cursor или Antigravity
+Get a code ||| Получить код
+Get an API key ||| Получить ключ API
+Get verified ||| Пройти проверку
+GitHub connected ||| GitHub подключён
+GitHub connection ||| Подключение GitHub
+GitHub connections aren’t available in this environment. ||| Подключения GitHub недоступны в этой среде.
+Give every preview its own database branch, created in about a second. ||| Дайте каждому предпросмотру свою ветку базы данных, создаваемую примерно за секунду.
+Good result ||| Хороший результат
+Gradient ||| Градиент
+Gradient direction ||| Направление градиента
+Gradient style ||| Стиль градиента
+Grant repository access on GitHub to get started. ||| Разрешите доступ к репозиториям на GitHub, чтобы начать.
+Group ||| Группа
+Group by ||| Группировать по
+Grumpy grandpa, soft inside ||| Ворчливый дед, добрый внутри
+Half ||| Наполовину
+Has curly quotes or other special characters, so it can’t be turned on ||| Содержит фигурные кавычки или другие спецсимволы, поэтому не может включиться
+Hide answers ||| Скрыть ответы
+Hide API key ||| Скрыть ключ API
+Hide the model picker. ||| Скрыть выбор модели.
+Highlights ||| Света
+His texts ||| Его тексты
+Hook name ||| Название хука
+Hours and plan ||| Часы и тариф
+Hours aren’t available in this environment. ||| Часы недоступны в этой среде.
+How Buffy reaches you when you are away. ||| Как Buffy связывается с вами, когда вас нет.
+How much of the day’s limit is used, added to your real use. ||| Сколько дневного лимита использовано, плюс ваше реальное использование.
+How much of the day’s limit is used. Your use adds to it. ||| Сколько дневного лимита использовано. Ваше использование прибавляется.
+How to authenticate ||| Как авторизоваться
+Hue ||| Оттенок
+Hype guy, tries too hard ||| Хайповый парень, слишком старается
+I accept that my plan benefits end immediately, with no refund ||| Я принимаю, что преимущества тарифа закончатся сразу, без возврата денег
+I accept that my plan will not renew and the paid year is not refunded ||| Я принимаю, что тариф не продлится, а оплаченный год не возвращается
+I can't turn it off ||| Я не могу это отключить
+I consent to Freebuff and Didit processing my ID document and biometric data (facial geometry) as described above. ||| Я согласен на обработку Freebuff и Didit моего документа и биометрических данных (геометрии лица), как описано выше.
+I did this myself, from my own account. I understand it will be checked, and that fake proof can get my account banned. ||| Я сделал это сам со своего аккаунта. Я понимаю, что это проверят, а за подделку аккаунт могут заблокировать.
+Identity verification ||| Проверка личности
+Identity verification is not available right now. Please try again later. ||| Проверка личности сейчас недоступна. Повторите позже.
+Identity verified ||| Личность подтверждена
+Identity-lock terms ||| Условия привязки личности
+If you believe we made a mistake, contact support before creating another account. ||| Если вы считаете, что мы ошиблись, свяжитесь с поддержкой перед созданием другого аккаунта.
+If your plan ends, any new plan comes with less monthly bonus, and this deal is never offered again. ||| Если тариф закончится, любой новый тариф будет с меньшим месячным бонусом, а это предложение больше не появится.
+Image import is unavailable in this window. ||| Импорт изображений недоступен в этом окне.
+Import and export ||| Импорт и экспорт
+Import theme ||| Импортировать тему
+Import theme file ||| Импортировать файл темы
+Important context ||| Важный контекст
+Important context for Buffy ||| Важный контекст для Buffy
+In good standing ||| В хорошем статусе
+In progress ||| В процессе
+Include AGENTS.md ||| Включить AGENTS.md
+Includes models added later. ||| Включает модели, добавленные позже.
+Input ||| Ввод
+Input tokens ||| Входные токены
+Install Antigravity ||| Установить Antigravity
+Installed on this computer ||| Установлено на этом компьютере
+Instructions ||| Инструкции
+Introductory first month, then the list price; ||| Первый месяц по вводной цене, затем обычная цена;
+Invalid argument ||| Некорректный аргумент
+Invert image ||| Инвертировать изображение
+Join Discord ||| Вступить в Discord
+Join the Freebuff Discord to receive your subscriber role. ||| Вступите в Discord Freebuff, чтобы получить роль подписчика.
+Keep plan ||| Оставить тариф
+Keep plan with ||| Оставить тариф с
+Keep provider ||| Оставить поставщика
+Key ||| Ключ
+Key limits must fit within your account limits. ||| Лимиты ключа должны укладываться в лимиты аккаунта.
+Key replaced. Choose this provider again in a Cloud chat to continue. ||| Ключ заменён. Выберите этого поставщика снова в облачном чате, чтобы продолжить.
+Key replaced. Choose this provider again in the model picker to continue a task. ||| Ключ заменён. Выберите этого поставщика снова в выборе модели, чтобы продолжить задачу.
+Key saved for ||| Ключ сохранён для
+Key spending limits must fit within your account limits. ||| Лимиты трат ключа должны укладываться в лимиты аккаунта.
+Key verified. ||| Ключ проверен.
+Kind ||| Тип
+Last used ||| Последнее использование
+Leave a genuine comment in your own words. ||| Оставьте настоящий комментарий своими словами.
+Leave blank to detect your model’s context window automatically. Enter a number to set your own limit. ||| Оставьте пустым, чтобы определить контекстное окно модели автоматически. Введите число, чтобы задать свой лимит.
+Less than 16 minutes are left, so a pause would keep nothing. ||| Осталось меньше 16 минут, поэтому пауза ничего не сохранит.
+Like the post, repost it, and leave a genuine comment in your own words. ||| Поставьте лайк, сделайте репост и оставьте настоящий комментарий своими словами.
+Like the post. ||| Поставьте лайк посту.
+Like the post. That’s all. ||| Поставьте лайк посту. Это всё.
+Limited access ||| Ограниченный доступ
+Limits cannot exceed your account limits. Leave a spending cap blank only when the account has no cap. ||| Лимиты не могут превышать лимиты аккаунта. Оставляйте лимит трат пустым, только если у аккаунта его нет.
+Link another phone ||| Привязать другой телефон
+Link copied. ||| Ссылка скопирована.
+Link your Discord account. ||| Привяжите аккаунт Discord.
+Link your phone ||| Привязать телефон
+List my published sites ||| Показать мои опубликованные сайты
+List on community page ||| Показать на странице сообщества
+List price; ||| Обычная цена;
+List the Tester page in your own Settings. ||| Показать страницу тестировщика в ваших настройках.
+List view ||| Вид списком
+Live in a full-access country? ||| Живёте в стране с полным доступом?
+Load more projects ||| Загрузить ещё проекты
+Load older chats ||| Загрузить старые чаты
+Loading artifacts ||| Загрузка артефактов
+Loading artifacts… ||| Загрузка артефактов…
+Loading GitHub connection… ||| Загрузка подключения GitHub…
+Loading models… ||| Загрузка моделей…
+Loading older notifications ||| Загрузка старых уведомлений
+Loading providers… ||| Загрузка поставщиков…
+Loading your answers… ||| Загрузка ваших ответов…
+Look up issues, stack traces and releases without leaving the chat. ||| Ищите ошибки, трассировки и релизы, не выходя из чата.
+Low text contrast. ||| Низкий контраст текста.
+Manage API ||| Управление API
+Manage GitHub access ||| Управлять доступом GitHub
+Manage in ||| Управлять в
+Manage Redis databases and inspect keys from chat. ||| Управляйте базами Redis и смотрите ключи из чата.
+Mask value out of range ||| Значение вне диапазона
+Matching chats ||| Подходящие чаты
+Max and Ultra need a plan. High closes at half, Efficient at all. Low runs two chats at a time. ||| Max и Ultra требуют тариф. High закрывается на половине, Efficient — в конце. Low запускает два чата одновременно.
+Maximum API spending per day. This is a limit, not a charge. ||| Максимальные траты API в день. Это лимит, а не списание.
+Maximum API spending per month. This is a limit, not a charge. ||| Максимальные траты API в месяц. Это лимит, а не списание.
+Maximum number of API calls in one minute. ||| Максимальное число вызовов API в минуту.
+Maximum number of API calls that can run at the same time. ||| Максимальное число одновременных вызовов API.
+Maximum output tokens ||| Максимум выходных токенов
+Maximum token usage in one minute. Tokens are the pieces of text a model reads and generates. ||| Максимальное использование токенов в минуту. Токены — это части текста, которые модель читает и создаёт.
+MCP server ||| Сервер MCP
+Mesh ||| Сетка
+Middle ||| Средние тона
+Midtones ||| Средние тона
+Mise en place ||| Всё под рукой
+Mobile number from ||| Номер телефона из
+Model and plan ||| Модель и тариф
+Model ID ||| ID модели
+Model picker ||| Выбор модели
+Model providers ||| Поставщики моделей
+Monthly ceiling ($) ||| Месячный потолок ($)
+Monthly limit ||| Месячный лимит
+Monthly limit ($, optional) ||| Месячный лимит ($, необязательно)
+Monthly spend ($) ||| Месячные траты ($)
+Monthly spend cap ||| Месячный лимит трат
+More matches ||| Ещё совпадения
+Move Freebuff to Applications ||| Переместите Freebuff в «Программы»
+My access ||| Мой доступ
+My app ||| Моё приложение
+Name (optional) ||| Имя (необязательно)
+Name and email ||| Имя и почта
+Name it after the app that uses it, and limit its spend if you like. ||| Назовите его по приложению, которое им пользуется, и при желании ограничьте траты.
+Name the key. ||| Назовите ключ.
+Navigation history ||| История навигации
+Needs fixes ||| Нужно исправить
+Nerdy know-it-all ||| Умник-зануда
+Never ||| Никогда
+New API key ||| Новый ключ API
+New email ||| Новая почта
+New plans get ||| Новые тарифы получают
+Next.js with automatic OpenNext setup ||| Next.js с автоматической настройкой OpenNext
+Nice theme! ||| Хорошая тема!
+No answers yet. Freebuff asks a few quick questions while the agent works. ||| Ответов пока нет. Freebuff задаст несколько быстрых вопросов, пока агент работает.
+No API keys yet. ||| Ключей API пока нет.
+No API providers yet ||| Поставщиков API пока нет
+No cap ||| Без лимита
+No cards yet ||| Карт пока нет
+No chats in this project yet ||| В этом проекте пока нет чатов
+No country matches. ||| Страна не найдена.
+No hooks ||| Нет хуков
+No hours returned ||| Часы не возвращены
+No limit ||| Без лимита
+No line: the request to the model failed. ||| Нет строки: запрос к модели не удался.
+No matches on this page. ||| На этой странице нет совпадений.
+No matching branches ||| Подходящих веток нет
+No matching chats ||| Подходящих чатов нет
+No models are available yet. ||| Модели пока недоступны.
+No models found. ||| Модели не найдены.
+No new notifications ||| Нет новых уведомлений
+No payments yet. ||| Платежей пока нет.
+No plan ||| Без тарифа
+No project ||| Без проекта
+No providers found. Try “Custom”. ||| Поставщики не найдены. Попробуйте «Свой».
+No requests match these filters. ||| Ни один запрос не подходит под фильтры.
+No reselling or token misuse ||| Без перепродажи и злоупотребления токенами
+No screenshot needed. We check with GitHub that your connected account starred it. ||| Скриншот не нужен. Мы проверим через GitHub, что ваш аккаунт поставил звезду.
+No settings found ||| Настройки не найдены
+No setup found ||| Настройки не найдены
+No shortcuts found. ||| Горячие клавиши не найдены.
+No worktrees ||| Нет рабочих копий
+None added ||| Ничего не добавлено
+None saved ||| Ничего не сохранено
+None yet. ||| Пока ничего.
+Not available in this environment. ||| Недоступно в этой среде.
+Not installed ||| Не установлено
+Not set ||| Не задано
+Not verified. Your allowance follows your current connection. ||| Не подтверждено. Ваш лимит зависит от текущего подключения.
+Note about the highlighted text ||| Заметка о выделенном тексте
+Nothing archived in the loaded history. ||| В загруженной истории ничего не архивировано.
+Nothing archived. Projects and chats you archive wait here until you restore or delete them. ||| Архив пуст. Проекты и чаты, которые вы архивируете, ждут здесь, пока вы их не восстановите или не удалите.
+Nothing has run in this session yet. End it instead to get the hour back. ||| В этой сессии ещё ничего не запускалось. Завершите её, чтобы вернуть час.
+Nothing matches these filters. ||| Ничего не подходит под фильтры.
+Nothing shared with you yet. ||| С вами пока ничем не поделились.
+Nothing to copy ||| Нечего копировать
+Nothing to import ||| Нечего импортировать
+Nothing to set for Buffy yet. ||| Для Buffy пока нечего настроить.
+Notification sounds ||| Звуки уведомлений
+Notify me about ||| Уведомлять о
+On, needs a card ||| Вкл., нужна карта
+On, needs attention ||| Вкл., требует внимания
+One account per person ||| Один аккаунт на человека
+One API key for models from Anthropic, OpenAI, Google and more. ||| Один ключ API для моделей Anthropic, OpenAI, Google и других.
+One connection for your Freebuff account, used by Cloud chats and every Freebuff Desktop you sign in to. ||| Одно подключение для вашего аккаунта Freebuff: его используют облачные чаты и все Freebuff Desktop, где вы вошли.
+One moment… ||| Минутку…
+One sentence on what the agent is about to do, shown while a turn waits for its first output. ||| Одно предложение о том, что агент собирается делать, показывается, пока ход ждёт первого вывода.
+One year, no renewal. More payment options, including crypto and mobile wallets. ||| Один год без продления. Больше способов оплаты, включая крипту и мобильные кошельки.
+Only admin accounts can see this page while we test it. ||| Эту страницу во время теста видят только админы.
+Only admin accounts see this page. You are signed in as ||| Эту страницу видят только админы. Вы вошли как
+Only images can be attached. ||| Прикреплять можно только изображения.
+Only in this browser. ||| Только в этом браузере.
+Open a project folder in Freebuff to add the key to its .env. ||| Откройте папку проекта в Freebuff, чтобы добавить ключ в её .env.
+Open Claude sign-in ||| Открыть вход в Claude
+Open Discord ||| Открыть Discord
+Open Freebuff Desktop to set up Antigravity on your computer. ||| Откройте Freebuff Desktop, чтобы настроить Antigravity на компьютере.
+Open Messages ||| Открыть сообщения
+Open sign-in page ||| Открыть страницу входа
+Open this artifact from the library. ||| Откройте этот артефакт в библиотеке.
+OpenAI API key ||| Ключ API OpenAI
+Opening GitHub… ||| Открытие GitHub…
+Opening PDF… ||| Открытие PDF…
+OpenRouter, OpenAI-compatible ||| OpenRouter, совместимый с OpenAI
+Opens it for you, without Skip. Records nothing. ||| Открывает его сам, без «Пропустить». Ничего не записывает.
+Optional ||| Необязательно
+Or open Google Play on this computer ||| Или откройте Google Play на этом компьютере
+Or open the App Store on this computer ||| Или откройте App Store на этом компьютере
+Orchestration and scripting ||| Оркестрация и скрипты
+Original ||| Оригинал
+Original colors ||| Исходные цвета
+Other chats running ||| Другие запущенные чаты
+Output ||| Вывод
+Output tokens ||| Выходные токены
+Overcommitted perfectionist ||| Перфекционист-трудоголик
+Own ||| Свой
+Paid upfront for one year ||| Оплата за год вперёд
+Panel blur ||| Размытие панели
+Panel transparency ||| Прозрачность панели
+Parallel requests ||| Параллельные запросы
+Paste the code ||| Вставьте код
+Paste the code or redirect URL ||| Вставьте код или URL перенаправления
+Paste the whole code Claude shows, with the part after the #. ||| Вставьте весь код, который показывает Claude, вместе с частью после #.
+Paste your API key ||| Вставьте ваш ключ API
+Pasted image ||| Вставленное изображение
+Pattern ||| Узор
+Pause session ||| Приостановить сессию
+Pause session? ||| Приостановить сессию?
+Pausing removes 15 mins due to cache. ||| Пауза отнимает 15 минут из-за кэша.
+Pay now ||| Оплатить сейчас
+Pay once ||| Разовый платёж
+Pay once for a year ||| Разово за год
+Pay once for the year, without auto-renewal ||| Разово за год, без автопродления
+Pay to restore this plan, or choose a different monthly plan below. A plan change takes effect only after payment succeeds. ||| Оплатите восстановление тарифа или выберите другой месячный тариф ниже. Смена тарифа вступает в силу только после успешной оплаты.
+Pay to restore this plan. Any card works. ||| Оплатите восстановление тарифа. Подойдёт любая карта.
+Payment history ||| История платежей
+Pending ||| Ожидает
+People with the link ||| Все, у кого есть ссылка
+Per 1M tokens. ||| За 1 млн токенов.
+Per 1M tokens. Same price as the provider. ||| За 1 млн токенов. Та же цена, что у поставщика.
+Pick a color from the screen ||| Выбрать цвет с экрана
+Pick from screen ||| Выбрать с экрана
+Pick one ||| Выберите один
+Picker ||| Выбор
+Pin ||| Закрепить
+Pixel size ||| Размер пикселя
+Plan cancelled. Paid perks have ended. ||| Тариф отменён. Платные привилегии закончились.
+Plan cancelled. The failed renewal will not be charged. ||| Тариф отменён. Неудавшееся продление не будет списано.
+Plan card ||| Карта тарифа
+Plan change scheduled for your next renewal. ||| Смена тарифа запланирована на следующее продление.
+Plan changes are not available yet ||| Смена тарифа пока недоступна
+Plan, build and fix code from your terminal. ||| Планируйте, создавайте и исправляйте код из терминала.
+Plans aren’t available in this environment. ||| Тарифы недоступны в этой среде.
+Plans on sale ||| Тарифы в продаже
+Point your phone’s camera at the code. ||| Наведите камеру телефона на код.
+Popular models ||| Популярные модели
+Postgres that branches like git ||| Postgres с ветками, как в git
+Pre-sync projects to Cloud ||| Предсинхронизировать проекты с облаком
+Prepaid credits ||| Предоплаченные кредиты
+Preparing sign-in… ||| Подготовка входа…
+Preset name ||| Название набора
+Presets ||| Наборы
+Press a key combination. Esc to cancel. ||| Нажмите сочетание клавиш. Esc — отмена.
+Press keys… ||| Нажмите клавиши…
+Preview the appeal flow ||| Предпросмотр подачи апелляции
+Preview this phase without spending your daily allowance. Your chats run on that phase’s model. ||| Попробуйте эту фазу без траты дневного лимита. Ваши чаты работают на модели этой фазы.
+Previous question ||| Предыдущий вопрос
+Price ||| Цена
+Price may change ||| Цена может измениться
+Prices match each provider’s published rates. ||| Цены соответствуют опубликованным тарифам поставщиков.
+Profile answers ||| Ответы профиля
+Profile answers aren’t available in this environment. ||| Ответы профиля недоступны в этой среде.
+Project chats ||| Чаты проекта
+Project folder missing ||| Папка проекта не найдена
+Project settings ||| Настройки проекта
+Projects and chats ||| Проекты и чаты
+Prompt copied. ||| Промпт скопирован.
+Provider added. ||| Поставщик добавлен.
+Provider API key ||| Ключ API поставщика
+Provider base URL ||| Базовый URL поставщика
+Provider connection name ||| Название подключения поставщика
+Provider model ID ||| ID модели поставщика
+Provider setup ||| Настройка поставщика
+Providers ||| Поставщики
+Proxy detected, verify country to unlock ||| Обнаружен прокси — подтвердите страну, чтобы открыть доступ
+Publish to our community ||| Опубликовать в сообществе
+Push to my phone ||| Отправить на телефон
+QR code that opens Messages with your code ||| QR-код, открывающий сообщения с вашим кодом
+QR code to get Freebuff on your phone ||| QR-код, чтобы установить Freebuff на телефон
+Quick status line ||| Краткая строка статуса
+Radial ||| Радиальный
+Random ||| Случайно
+Rate limits, caches and queues that scale to zero between requests. ||| Лимиты, кэши и очереди, которые обнуляются между запросами.
+Read ||| Чтение
+Read the docs yet? ||| Уже читали документацию?
+Ready ||| Готово
+Ready to confirm. ||| Готово к подтверждению.
+Reason ||| Причина
+Receipt ||| Квитанция
+Recent chats ||| Недавние чаты
+Recent requests ||| Недавние запросы
+Recent rewards ||| Недавние награды
+Recent signups ||| Недавние регистрации
+Recent usage ||| Недавнее использование
+Refill ($) ||| Пополнение ($)
+Refresh ||| Обновить
+Refresh connection ||| Обновить подключение
+Refreshing repositories… ||| Обновление репозиториев…
+Remote devices ||| Удалённые устройства
+Remove provider ||| Удалить поставщика
+Remove the blank lines from the command ||| Уберите пустые строки из команды
+Remove the spaces at the end of each line ||| Уберите пробелы в конце каждой строки
+Rename hook ||| Переименовать хук
+Renew for another year ||| Продлить ещё на год
+Renew or change plans from ||| Продлевайте или меняйте тариф из
+Replace card ||| Заменить карту
+Replace key ||| Заменить ключ
+Replaces Sites on the side rail with Community in this browser. ||| Заменяет «Сайты» на боковой панели на «Сообщество» в этом браузере.
+Repost it from your connected account. ||| Сделайте репост из подключённого аккаунта.
+Request a review ||| Запросить проверку
+Requests per minute ||| Запросов в минуту
+Requests spend a prepaid USD balance. Start with $10 or more. ||| Запросы тратят предоплаченный баланс в USD. Начните с $10 или больше.
+Requests stop once this key spends this much in a month. ||| Запросы остановятся, когда этот ключ потратит столько за месяц.
+Reserved ||| Зарезервировано
+Reset ||| Сбросить
+Reset all ||| Сбросить всё
+Resets ||| Сбросы
+Resize left sidebar ||| Изменить ширину левой панели
+Resize settings sidebar ||| Изменить ширину панели настроек
+Restart the Freebuff CLI or Desktop to pick it back up. ||| Перезапустите Freebuff CLI или Desktop, чтобы продолжить.
+Restore my account ||| Восстановить мой аккаунт
+Results ||| Результаты
+Resume ||| Продолжить
+Rethink ||| Переосмыслить
+Retry status check ||| Повторить проверку статуса
+Review complete ||| Проверка завершена
+Review MCP tools ||| Проверить инструменты MCP
+Review outcome ||| Результат проверки
+Reviewing your account ||| Проверка вашего аккаунта
+Revoke ||| Отозвать
+Revoke key ||| Отозвать ключ
+Rewards are extra Freebuff usage, not cash. Please follow each site’s own rules. ||| Награды — это дополнительное использование Freebuff, а не деньги. Соблюдайте правила каждого сайта.
+Role cards ||| Карты ролей
+Rules and appeals ||| Правила и апелляции
+Runs Claude Code in Cloud chats and in Freebuff Desktop, on your Claude subscription or an Anthropic API key. ||| Запускает Claude Code в облачных чатах и Freebuff Desktop по подписке Claude или ключу API Anthropic.
+Runs Codex in Cloud chats and in Freebuff Desktop, on your OpenAI sign-in or an OpenAI API key. ||| Запускает Codex в облачных чатах и Freebuff Desktop по входу в OpenAI или ключу API OpenAI.
+Runs the Antigravity CLI on this computer with your Google account. Choose it in the model picker for a local Code chat. ||| Запускает Antigravity CLI на этом компьютере с вашим аккаунтом Google. Выберите его в выборе модели для локального чата Code.
+Said STOP: Buffy won’t text first until it texts him again. ||| Вы ответили STOP: Buffy не напишет первым, пока вы снова не напишете ей.
+Saturation and brightness ||| Насыщенность и яркость
+Save 22% ||| Экономия 22%
+Save automatic top-up ||| Сохранить автопополнение
+Save name ||| Сохранить имя
+Save provider ||| Сохранить поставщика
+Save replacement key ||| Сохранить новый ключ
+Save your API key ||| Сохраните ваш ключ API
+Saved in this browser. Some keys are reserved by your browser. ||| Сохранено в этом браузере. Некоторые клавиши заняты браузером.
+Saved in your OS credential store, never in project files. ||| Сохраняется в хранилище учётных данных ОС, никогда — в файлах проекта.
+Saved on this computer. ||| Сохранено на этом компьютере.
+Saved on this device. ||| Сохранено на этом устройстве.
+Saved to your account. ||| Сохранено в вашем аккаунте.
+Saved to your Freebuff account. ||| Сохранено в вашем аккаунте Freebuff.
+Saving a card charges nothing and leaves auto top-up off. ||| Сохранение карты ничего не списывает и не включает автопополнение.
+Saving with automatic top-up enabled authorizes charges to your saved card, up to this monthly ceiling. ||| Сохранение с включённым автопополнением разрешает списания с сохранённой карты в пределах этого месячного потолка.
+Scan again ||| Сканировать снова
+Scan for app ||| Сканировать приложение
+Scan the code with your Android phone ||| Отсканируйте код телефоном Android
+Scan the code with your iPhone ||| Отсканируйте код iPhone
+Scan this computer ||| Просканировать этот компьютер
+Scan with your phone’s camera and send the text. Or text ||| Отсканируйте камерой телефона и отправьте текст. Или напишите
+Search artifacts ||| Поиск артефактов
+Search branches ||| Поиск веток
+Search countries ||| Поиск стран
+Search models ||| Поиск моделей
+Search providers… ||| Поиск поставщиков…
+Section ||| Раздел
+See all models ||| Все модели
+See the stack trace before your users report it ||| Увидьте трассировку раньше пользователей
+Select a preset ||| Выберите набор
+Select all ||| Выбрать всё
+Select matching items ||| Выбрать подходящие элементы
+Select your country ||| Выберите страну
+Selected models ||| Выбранные модели
+Selected target ||| Выбранная цель
+Self-service appeal unavailable ||| Самостоятельная апелляция недоступна
+Send codes ||| Отправить коды
+Send highlighted text ||| Отправить выделенный текст
+Send new codes ||| Отправить новые коды
+Serve this account as ||| Обслуживать этот аккаунт как
+Serverless Postgres that branches like git ||| Бессерверный Postgres с ветками, как в git
+Serverless Redis with a free tier ||| Бессерверный Redis с бесплатным тарифом
+Serverless Redis, pay per request ||| Бессерверный Redis, оплата за запросы
+Session paused ||| Сессия приостановлена
+Sessions by model ||| Сессии по моделям
+Show Community ||| Показать сообщество
+Show companion ||| Показать компаньона
+Show it for me ||| Показать мне
+Show it on my turns ||| Показывать в моих ходах
+Show older ||| Показать старые
+Show only the default model’s effort slider. ||| Показывать ползунок усилий только для модели по умолчанию.
+Show sponsor ||| Показать спонсора
+Show the Earn tab ||| Показать вкладку «Заработок»
+Show the effort slider with Choose model. ||| Показывать ползунок усилий при выборе модели.
+Show the line ||| Показать строку
+Show the picker as ||| Показывать выбор как
+Show the Tester page for me ||| Показать мне страницу тестировщика
+Show the welcome ||| Показать приветствие
+Sign and continue ||| Подписать и продолжить
+Sign in again ||| Войти снова
+Sign in to Claude, then paste the code Claude shows you here. ||| Войдите в Claude, затем вставьте сюда код, который он покажет.
+Sign in to send feedback ||| Войдите, чтобы отправить отзыв
+Sign in to view your sites. ||| Войдите, чтобы увидеть ваши сайты.
+Sign in with a code instead ||| Войти по коду
+Sign in with that provider using this account’s email before linking it. ||| Войдите к этому поставщику с почтой этого аккаунта, прежде чем привязать его.
+Sign out of Codex? Its models are removed too. ||| Выйти из Codex? Его модели тоже будут удалены.
+Sign-in link ||| Ссылка для входа
+Sign-in methods aren’t available in this environment. ||| Способы входа недоступны в этой среде.
+Signature recorded ||| Подпись записана
+Signed ||| Подписано
+Signed in. ||| Вы вошли.
+Signing out… ||| Выход…
+Signup status ||| Статус регистрации
+Silence my phone while I’m at my computer ||| Не уведомлять телефон, пока я за компьютером
+Sites usage limit reached. Try again later. ||| Достигнут лимит использования сайтов. Повторите позже.
+Skills, commands and instructions ||| Навыки, команды и инструкции
+Skip all these questions ||| Пропустить все вопросы
+Skip this question ||| Пропустить вопрос
+Skipped ||| Пропущено
+Something worked especially well ||| Что-то работало особенно хорошо
+Sort ||| Сортировка
+Source changed ||| Источник изменён
+Speech-to-text and text-to-speech APIs with streaming built in. ||| API распознавания и синтеза речи со встроенным потоковым режимом.
+Spend ||| Траты
+Spend by model ||| Траты по моделям
+Spend, abuse, advertisers, models and the rest. ||| Траты, злоупотребления, рекламодатели, модели и прочее.
+Sponsored posts landing page ||| Страница спонсорских постов
+Star the repository. That’s all. ||| Поставьте звезду репозиторию. Это всё.
+Start appeal ||| Начать апелляцию
+Start free ||| Начать бесплатно
+Start from ||| Начало
+Startup script ||| Стартовый скрипт
+Static website ||| Статический сайт
+Still not working? You can request a review of your region. ||| Всё ещё не работает? Вы можете запросить проверку вашего региона.
+Stop Buffy paying with these cards ||| Запретить Buffy платить этими картами
+Stop or finish the running turn before pausing. ||| Остановите или завершите текущий ход перед паузой.
+Storage by kind ||| Хранилище по типам
+Streak reward ||| Награда за серию
+Streak rewards ||| Награды за серию
+Subscribe to ||| Подписаться на
+Subscriber role active. ||| Роль подписчика активна.
+Subscriptions are not available on this account. ||| Подписки недоступны для этого аккаунта.
+Suggested ||| Предложено
+Surface fade ||| Затухание поверхности
+Suspended ||| Заблокирован
+Switch at renewal ||| Сменить при продлении
+Talk it through with the team and other testers. ||| Обсудите с командой и другими тестировщиками.
+Tap one to continue ||| Нажмите на один, чтобы продолжить
+Tasks keep the old key until you choose this provider again in the model picker. ||| Задачи используют старый ключ, пока вы снова не выберете этого поставщика в выборе модели.
+Tasks using it stop before their next model request. Choose another model to continue the same conversation. ||| Задачи, использующие его, остановятся перед следующим запросом к модели. Выберите другую модель, чтобы продолжить тот же разговор.
+Tell us a little more ||| Расскажите подробнее
+Tell us more ||| Расскажите подробнее
+Tell us what went wrong or what you’d like to see. ||| Расскажите, что пошло не так или что вы хотели бы видеть.
+Templates only ||| Только шаблоны
+Terminal commands ||| Команды терминала
+Test A ||| Тест A
+Test B ||| Тест B
+Tester feedback ||| Отзыв тестировщика
+Testers ||| Тестировщики
+Text actions ||| Действия с текстом
+Text Buffy ||| Написать Buffy
+Thanks, we have it. ||| Спасибо, мы получили это.
+Thanks, your verification is complete. ||| Спасибо, проверка завершена.
+Thanks. We read every message. ||| Спасибо. Мы читаем каждое сообщение.
+That did not open. Try again. ||| Не открылось. Повторите попытку.
+That isn’t an Anthropic key (sk-ant-…). ||| Это не ключ Anthropic (sk-ant-…).
+That isn’t an OpenAI API key (sk-…). ||| Это не ключ API OpenAI (sk-…).
+That provider belongs to another Freebuff account. ||| Этот поставщик принадлежит другому аккаунту Freebuff.
+The advertiser side of Earn. Open to everyone; what it sells is delivered by Earn, which is admin only. ||| Рекламная сторона «Заработка». Открыта всем; то, что она продаёт, выполняет «Заработок», доступный только админам.
+The agent missed or broke something ||| Агент что-то упустил или сломал
+The agreement you signed still applies: this was the account’s one appeal. ||| Подписанное соглашение всё ещё действует: это была единственная апелляция аккаунта.
+The appeal flow as a suspended account sees it. Nothing is signed, sent or charged. ||| Подача апелляции глазами заблокированного аккаунта. Ничего не подписывается, не отправляется и не списывается.
+The Developer API isn’t available in this environment. ||| API для разработчиков недоступен в этой среде.
+The image could not be saved. ||| Не удалось сохранить изображение.
+The image took too long to load. Try downloading it and choosing the file. ||| Изображение загружалось слишком долго. Скачайте его и выберите файл.
+The import was interrupted ||| Импорт был прерван
+The key was created, but its secret was not returned. Revoke it and create another. ||| Ключ создан, но его секрет не получен. Отзовите его и создайте новый.
+The key was created, but its secret was not returned. Revoke it in API keys and try again. ||| Ключ создан, но его секрет не получен. Отзовите его в разделе ключей API и повторите.
+The latest 50, newest first. ||| Последние 50, сначала новые.
+The model list and Daily hours. ||| Список моделей и дневные часы.
+The monthly ceiling must cover at least one refill. ||| Месячный потолок должен покрывать хотя бы одно пополнение.
+The new sidebar… ||| Новая боковая панель…
+The plans page and Billing show this plan as yours. Buying is off while it is set. ||| Страница тарифов и «Оплата» показывают этот тариф как ваш. Покупка отключена, пока он установлен.
+The plans page and Billing show your own plan. ||| Страница тарифов и «Оплата» показывают ваш собственный тариф.
+The preview went blank after I renamed a file ||| Предпросмотр стал пустым после переименования файла
+The slider for everyone: no model list, no hours. ||| Ползунок для всех: без списка моделей и часов.
+The slider, the plans page and Billing treat you as having no plan. ||| Ползунок, страница тарифов и «Оплата» считают, что у вас нет тарифа.
+The theme couldn’t be shared. Try again. ||| Не удалось поделиться темой. Повторите попытку.
+Theme colors ||| Цвета темы
+There is nothing to verify on this account right now. ||| Сейчас для этого аккаунта нечего проверять.
+These limits apply to the combined activity of all your API keys. Each key can have lower limits, but cannot exceed these. ||| Эти лимиты применяются к общей активности всех ваших ключей API. У каждого ключа могут быть меньшие лимиты, но не больше этих.
+Third-party clients ||| Сторонние клиенты
+This account has been suspended because the identity verified on it is already used on another Freebuff account. ||| Аккаунт заблокирован: подтверждённая личность уже используется в другом аккаунте Freebuff.
+This account has used all of its verification attempts. Contact support if you need another. ||| Аккаунт исчерпал все попытки проверки. Свяжитесь с поддержкой, если нужна ещё.
+This account is no longer an admin. ||| Этот аккаунт больше не админ.
+This account isn’t suspended. Accounts that break the rules below are. ||| Этот аккаунт не заблокирован. Блокируют аккаунты, нарушающие правила ниже.
+This account needs to verify its identity. ||| Этому аккаунту нужно подтвердить личность.
+This account requires ID verification before it can start a free session. ||| Этому аккаунту нужна проверка документа, прежде чем начать бесплатную сессию.
+This artifact was deleted, or you no longer have access to it. ||| Этот артефакт удалён или у вас больше нет к нему доступа.
+This can’t be undone. Files on your computer aren’t touched. ||| Это нельзя отменить. Файлы на вашем компьютере не затрагиваются.
+This chat has no running session to pause. ||| В этом чате нет активной сессии для паузы.
+This closes your account and signs you out everywhere. Your data is kept, and support can restore the account if you ask. ||| Это закроет аккаунт и выйдет из него везде. Данные сохраняются, и поддержка может восстановить аккаунт по запросу.
+This connection goes through a proxy. Turn it off, or verify your country from home internet or mobile data, to unlock full access. ||| Подключение идёт через прокси. Отключите его или подтвердите страну через домашний интернет или мобильные данные, чтобы открыть полный доступ.
+This connection looks like a VPN or proxy, so a smaller allowance applies while you use it. ||| Подключение похоже на VPN или прокси, поэтому при нём действует меньший лимит.
+This connection looks like a VPN. Turn it off, or verify your country from home internet or mobile data, to unlock full access. ||| Подключение похоже на VPN. Отключите его или подтвердите страну через домашний интернет или мобильные данные, чтобы открыть полный доступ.
+This Discord account claimed its join reward on another Freebuff account. ||| Этот аккаунт Discord уже получил награду за присоединение в другом аккаунте Freebuff.
+This feature is not available on the shared staging services. ||| Эта функция недоступна на общих тестовых сервисах.
+This image could not be opened. Try a PNG, JPEG, or WebP file. ||| Не удалось открыть изображение. Попробуйте файл PNG, JPEG или WebP.
+This image is too detailed to save. Try a smaller image. ||| Изображение слишком детальное для сохранения. Попробуйте изображение меньше.
+This key is shown once. Keep it out of browser code and source control. ||| Этот ключ показывается один раз. Не храните его в коде браузера и системе контроля версий.
+This network is listed as a proxy, often because of a bandwidth-sharing app on a device here. Verify your country to unlock full access. ||| Эта сеть указана как прокси, часто из-за приложения для обмена трафиком на устройстве здесь. Подтвердите страну, чтобы открыть полный доступ.
+This permanently disables the key. ||| Это навсегда отключит ключ.
+This reward was already paid to another Freebuff account on this device. ||| Эта награда уже выплачена другому аккаунту Freebuff на этом устройстве.
+This sign-in link expired. Sign in again to get a fresh link. ||| Ссылка для входа истекла. Войдите снова, чтобы получить новую.
+This site does not allow image imports. Download the image, then choose the file instead. ||| Этот сайт не разрешает импорт изображений. Скачайте изображение и выберите файл.
+This site is unavailable. ||| Этот сайт недоступен.
+This suspension can't be appealed here. If you believe it's a mistake, email support from the address you sign in with. ||| Эту блокировку нельзя обжаловать здесь. Если вы считаете это ошибкой, напишите в поддержку с адреса, под которым входите.
+This wallpaper source is not supported. ||| Этот источник обоев не поддерживается.
+This week ||| На этой неделе
+Tier 1 ||| Уровень 1
+Tier 2 ||| Уровень 2
+Tier 3 ||| Уровень 3
+Time ||| Время
+Timeout in seconds ||| Тайм-аут в секундах
+Timeout in seconds (optional) ||| Тайм-аут в секундах (необязательно)
+Timeout is 1 to 60 seconds ||| Тайм-аут от 1 до 60 секунд
+To ||| Кому
+To do ||| Сделать
+To-do list ||| Список дел
+Today’s usage ||| Сегодняшнее использование
+Toggle overview ||| Переключить обзор
+Toggle scratchpad ||| Переключить блокнот
+Tokens ||| Токены
+Tokens per minute ||| Токенов в минуту
+Too long to show for approval ||| Слишком длинно для показа на одобрение
+Tool ||| Инструмент
+Tool name ||| Название инструмента
+Tools ||| Инструменты
+Top-up amount ||| Сумма пополнения
+Try a different typeface and lighter type on the workspace. Only you see it, in this browser. ||| Попробуйте другой шрифт и более лёгкое начертание в рабочей области. Это видите только вы, в этом браузере.
+Try a message ||| Попробуйте сообщение
+Try again, or download the latest installer. ||| Повторите попытку или скачайте новый установщик.
+Try him out ||| Попробовать
+Try Neon ||| Попробовать Neon
+Try the new slider and the plans page in each state: a group, how much of today is used, other chats running, and a plan. ||| Попробуйте новый ползунок и страницу тарифов в разных состояниях: группа, сколько использовано сегодня, другие запущенные чаты и тариф.
+Turn it on under Credits to refill automatically when your balance runs low. ||| Включите его в разделе «Кредиты», чтобы пополнять автоматически при низком балансе.
+Turn off your VPN or proxy first ||| Сначала отключите VPN или прокси
+Type your full legal name to sign ||| Введите ваше полное настоящее имя для подписи
+Type your full name to sign. ||| Введите полное имя для подписи.
+Ultra closes at 40% on Premium and 30% on Ultra, Max at half, High at all; then one chat at a time. Buying is off while a plan is set. ||| Ultra закрывается на 40% на Premium и 30% на Ultra, Max — на половине, High — в конце; затем по одному чату. Покупка отключена, пока установлен тариф.
+Ultra needs a plan. Max closes at half, High at all; then Efficient and Instant run one chat at a time. ||| Ultra требует тариф. Max закрывается на половине, High — в конце; затем Efficient и Instant работают по одному чату.
+Unassigned ||| Без назначения
+Unavailable ||| Недоступно
+Unified ||| Единый
+Unlimited usage ||| Безлимитное использование
+Unlink ||| Отвязать
+Unlock API keys ||| Разблокировать ключи API
+Unpin ||| Открепить
+Unreachable ||| Недоступно
+Update Antigravity ||| Обновить Antigravity
+Update available ||| Доступно обновление
+Update available for the Antigravity CLI. ||| Доступно обновление Antigravity CLI.
+Update Desktop ||| Обновить Desktop
+Update Freebuff Desktop to set up Antigravity. ||| Обновите Freebuff Desktop, чтобы настроить Antigravity.
+Update Freebuff Desktop to sign in with Google. ||| Обновите Freebuff Desktop, чтобы войти через Google.
+Updates are unavailable ||| Обновления недоступны
+Updates aren’t available in development builds ||| Обновления недоступны в сборках для разработки
+Upgrades start a new month. Stripe shows the credit for unused paid time and the total before you pay. ||| Повышение тарифа начинает новый месяц. Stripe покажет зачёт за неиспользованное оплаченное время и итог до оплаты.
+Usage agreement ||| Соглашение об использовании
+Usage rules ||| Правила использования
+USD per 1M tokens, the price each request is charged at. ||| USD за 1 млн токенов — цена каждого запроса.
+Use a hook name without special control characters ||| Используйте имя хука без специальных управляющих символов
+Use a public HTTPS endpoint. ||| Используйте публичный HTTPS-адрес.
+Use a public HTTPS image link without a password or custom port. ||| Используйте публичную HTTPS-ссылку на изображение без пароля и нестандартного порта.
+Use at most 8 spaces in a row ||| Используйте не больше 8 пробелов подряд
+Use Freebuff as a limited-access or a full-access account would. ||| Используйте Freebuff как аккаунт с ограниченным или полным доступом.
+Use HTTPS, or HTTP for a server on this computer. ||| Используйте HTTPS или HTTP для сервера на этом компьютере.
+Use it in a project ||| Использовать в проекте
+Use limits your model supports. ||| Используйте лимиты, которые поддерживает ваша модель.
+Use your GitHub repositories in cloud chats on web and desktop. ||| Используйте репозитории GitHub в облачных чатах в вебе и на компьютере.
+Used today ||| Использовано сегодня
+Used yesterday ||| Использовано вчера
+Username ||| Имя пользователя
+Value out of range ||| Значение вне диапазона
+Verification is busy right now, so you can continue for now. We may ask again later. ||| Проверка сейчас загружена, поэтому пока можно продолжить. Позже мы можем спросить снова.
+Verification required ||| Требуется проверка
+Verified ||| Подтверждено
+Verified country ||| Подтверждённая страна
+Verify a mobile number from there to restore full access. It can take a few minutes to apply everywhere. ||| Подтвердите номер телефона оттуда, чтобы вернуть полный доступ. Это может занять несколько минут.
+Verify my identity ||| Подтвердить личность
+Verify your ID next. ||| Далее подтвердите документ.
+Verify your identity with a photo of your ID and a short selfie to get a verified badge. ||| Подтвердите личность фото документа и коротким селфи, чтобы получить значок проверки.
+Verify your phone ||| Подтвердить телефон
+Version ||| Версия
+View community listing ||| Посмотреть в сообществе
+View receipt ||| Посмотреть квитанцию
+We could not verify this account: Freebuff allows one free account per person. If you think this is a mistake, contact support. ||| Мы не смогли проверить этот аккаунт: Freebuff разрешает один бесплатный аккаунт на человека. Если это ошибка, свяжитесь с поддержкой.
+We couldn’t confirm your region yet. Keep using Freebuff from your usual home or mobile connection and try again later. ||| Мы пока не смогли подтвердить ваш регион. Пользуйтесь Freebuff через обычный домашний или мобильный интернет и повторите позже.
+Web ||| Веб
+Welcome ||| Добро пожаловать
+What Buffy pays with when he shops for you. ||| Чем Buffy платит, когда покупает для вас.
+What I’m working on ||| Над чем я работаю
+What kind of feedback is this? ||| Что это за отзыв?
+What works, what doesn’t, what you’d change. It goes straight to the team. ||| Что работает, что нет, что бы вы изменили. Это попадёт прямо к команде.
+When ||| Когда
+When a running chat outlasts its hour, buy the next hour so it keeps going. ||| Когда запущенный чат превышает час, купите следующий час, чтобы он продолжил работу.
+When on, a site you publish to Production is listed on the community page. One already listed stays until you remove it from its page. ||| Если включено, сайт, опубликованный в Production, попадает на страницу сообщества. Уже добавленный остаётся, пока вы не уберёте его со страницы сайта.
+Where a new advertiser starts. Public. ||| С чего начинает новый рекламодатель. Публично.
+Which country are you in? ||| В какой вы стране?
+Why hours, not Freebucks ||| Почему часы, а не Freebucks
+Work with your local files, run commands and build apps. ||| Работайте с локальными файлами, запускайте команды и создавайте приложения.
+Working on ||| В работе
+Workspace design ||| Дизайн рабочей области
+Worktrees ||| Рабочие копии
+Write ||| Запись
+Write anything for Buffy to see, or type / for blocks ||| Напишите что-нибудь для Buffy или введите / для блоков
+Write your own post in the community the campaign names. ||| Напишите свой пост в сообществе, указанном в кампании.
+Wrong region? You can request a review. ||| Не тот регион? Вы можете запросить проверку.
+Yearly ||| Год
+Yearly payment ||| Годовая оплата
+You can keep your plan with ||| Вы можете сохранить тариф с
+You earned every streak theme. They’re yours to keep. ||| Вы заработали все темы за серию. Они остаются вашими.
+You have 50 hooks, the most there can be ||| У вас 50 хуков — это максимум
+You joined before the new-member reward began. ||| Вы присоединились до начала награды для новых участников.
+You just unlocked ||| Вы только что открыли
+You see this page because you test the new design. Switch to it at the foot of Appearance. Your feedback is kept with your account. ||| Вы видите эту страницу, потому что тестируете новый дизайн. Переключиться на него можно внизу раздела «Внешний вид». Ваш отзыв сохраняется в аккаунте.
+You will lose your special rate for good. ||| Вы навсегда потеряете свою особую цену.
+You’re on the latest version ||| У вас последняя версия
+You’re up to date ||| Обновления не требуются
+Your account ||| Ваш аккаунт
+Your account already has different instructions ||| В вашем аккаунте уже есть другие инструкции
+Your account cannot access Sites. ||| Ваш аккаунт не имеет доступа к «Сайтам».
+Your account has limited access. If you think this is wrong, you can request a review of your region. ||| У вашего аккаунта ограниченный доступ. Если это ошибка, запросите проверку региона.
+Your account is reinstated ||| Ваш аккаунт восстановлен
+Your account’s API providers ||| Поставщики API вашего аккаунта
+Your API providers ||| Ваши поставщики API
+Your coding companion. It watches Freebuff work while you get on with other things. ||| Ваш компаньон для кода. Он следит за работой Freebuff, пока вы занимаетесь другим.
+Your companion ||| Ваш компаньон
+Your connection ||| Ваше подключение
+Your Discord account was less than 7 days old when you joined. This reward is not available. ||| Вашему аккаунту Discord было меньше 7 дней на момент вступления. Эта награда недоступна.
+Your draft will stay here while you finish signing in. ||| Ваш черновик останется здесь, пока вы завершаете вход.
+Your early-user plan ||| Ваш тариф для первых пользователей
+Your existing setup was kept ||| Ваша текущая настройка сохранена
+Your ID couldn't be used for this account. ||| Ваш документ нельзя использовать для этого аккаунта.
+Your identity is verified and locked to this account. ||| Ваша личность подтверждена и привязана к этому аккаунту.
+Your identity verification. ||| Ваша проверка личности.
+Your invite ||| Ваше приглашение
+Your last verification was not finished in time. You can start a new one. ||| Прошлая проверка не была завершена вовремя. Вы можете начать новую.
+Your name ||| Ваше имя
+Your number isn’t verified yet. Enter the code we sent. ||| Ваш номер ещё не подтверждён. Введите код, который мы отправили.
+Your own access, as decided by your connection and country. ||| Ваш доступ, определённый подключением и страной.
+Your own account’s group, else limited’s. ||| Группа вашего аккаунта, иначе — ограниченная.
+Your own account’s picker. ||| Выбор модели вашего аккаунта.
+Your own AI providers aren’t available in this environment. ||| Ваши собственные поставщики ИИ недоступны в этой среде.
+Your plan renews on this card. Auto top-up has its own. ||| Ваш тариф продлевается на эту карту. У автопополнения своя.
+Your plan stays active ||| Ваш тариф остаётся активным
+Your question for the agent ||| Ваш вопрос агенту
+Your region is confirmed; full access is back. It can take up to an hour to apply everywhere. ||| Ваш регион подтверждён, полный доступ вернулся. На применение везде может уйти до часа.
+Your region is confirmed. It can take up to an hour to apply everywhere. ||| Ваш регион подтверждён. На применение везде может уйти до часа.
+Your renewal payment didn’t go through ||| Платёж за продление не прошёл
+Your repositories are available in cloud chats on web and desktop. ||| Ваши репозитории доступны в облачных чатах в вебе и на компьютере.
+Your skills ||| Ваши навыки
+Your verification could not be completed. ||| Не удалось завершить проверку.
+Your verification is being reviewed. This page will update when it is done. ||| Ваша проверка рассматривается. Страница обновится, когда она завершится.
+Your verification is waiting for you to finish it. ||| Ваша проверка ждёт, пока вы её завершите.
+Your wallet hours balance is not available yet. ||| Баланс часов кошелька пока недоступен.
+Yours ||| Ваше
+Zero tolerance ||| Нулевая терпимость
 '@
 
 $webTranslatorText = @'
@@ -1901,7 +2952,7 @@ const vm = require('vm');
 const [asarPath, dictPath, translatorPath, backupPath] = process.argv.slice(2);
 const START = '/* === ru-freebuff: начало локализации веб-интерфейса === */';
 const END = '/* === ru-freebuff: конец локализации веб-интерфейса === */';
-const VER = '/* ru-freebuff: web-translator v2 */';
+const VER = '/* ru-freebuff: web-translator v3 */';
 
 function state(s) { console.log('STATE=' + s); }
 
