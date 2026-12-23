@@ -1,0 +1,2160 @@
+﻿# ru-freebuff.ps1
+# Локализация интерфейса Freebuff Desktop на русский язык (кодировка UTF-8).
+#
+# Скрипт находит локализуемые JS-файлы установленного Freebuff Desktop,
+# заменяет английские строки интерфейса на русский перевод и не трогает
+# имена переменных, ключи JSON и логику кода.
+# Повторный запуск безопасен: уже переведённые строки не заменяются снова.
+
+$ErrorActionPreference = 'Stop'
+try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
+
+# --- Поиск установленного Freebuff Desktop ---
+$resourcesCandidates = @(
+    (Join-Path $env:LOCALAPPDATA 'Programs\@codebufffreebuff-desktop\resources'),
+    (Join-Path $env:LOCALAPPDATA 'Programs\freebuff-desktop\resources')
+)
+$resources = $null
+foreach ($candidate in $resourcesCandidates) {
+    if (Test-Path -LiteralPath (Join-Path $candidate 'orchestrator\orchestrator.js')) {
+        $resources = $candidate
+        break
+    }
+}
+if (-not $resources) {
+    Write-Host "Не найдена установка Freebuff Desktop." -ForegroundColor Red
+    exit 1
+}
+
+$shippedUiDir          = Join-Path $resources 'orchestrator\ui\assets'
+$shippedOrchestrator   = Join-Path $resources 'orchestrator\orchestrator.js'
+$bundlesRoot           = Join-Path $env:APPDATA 'Freebuff\orchestrator-bundles'
+$backupDir             = Join-Path $env:APPDATA 'Freebuff\ru-freebuff-backup'
+$utf8NoBom             = New-Object System.Text.UTF8Encoding($false)
+
+# --- Словарь: английская строка интерфейса ||| русский перевод ---
+$dictText = @'
+# --- Freebuff Desktop UI (resources/orchestrator/ui/assets/index-*.js) ---
+Couldn’t open Freebuff ||| Не удалось открыть Freebuff
+Sign in to Freebuff ||| Вход в Freebuff
+Try again ||| Повторить
+Open browser again ||| Открыть браузер снова
+Continue in browser ||| Продолжить в браузере
+Copy sign-in link ||| Копировать ссылку для входа
+Copied ||| Скопировано
+Could not copy the link. ||| Не удалось скопировать ссылку.
+Could not start sign-in. ||| Не удалось начать вход.
+Could not start sign-in — Freebuff’s local service is not responding. Restart the app. ||| Не удалось начать вход — локальная служба Freebuff не отвечает. Перезапустите приложение.
+Freebuff couldn’t open your browser. Copy the sign-in link and paste it into your browser. ||| Freebuff не смог открыть браузер. Скопируйте ссылку для входа и вставьте её в браузер.
+Freebuff took too long to load on this connection. ||| Freebuff слишком долго загружается при этом подключении.
+Freebuff’s servers didn’t answer this computer in time. Check your connection, then try again. ||| Серверы Freebuff не ответили этому компьютеру вовремя. Проверьте подключение и повторите попытку.
+This computer couldn’t look up Freebuff’s servers. Check your internet connection, VPN or DNS settings. ||| Компьютер не смог найти серверы Freebuff. Проверьте подключение к интернету, настройки VPN и DNS.
+Something on this computer or network, such as a proxy or an antivirus web shield, is intercepting Freebuff’s secure connection. ||| Что-то на этом компьютере или в сети — например, прокси или веб-щит антивируса — перехватывает защищённое соединение Freebuff.
+Your Desktop sign-in has expired. Sign out, then sign in again. ||| Срок входа в приложение истёк. Выйдите из аккаунта и войдите снова.
+Loading Freebuff ||| Загрузка Freebuff
+Sign out ||| Выйти
+Get help ||| Получить помощь
+Report the issue ||| Сообщить о проблеме
+Join the Discord ||| Присоединиться к Discord
+By continuing, you agree to the ||| Продолжая, вы соглашаетесь с
+Terms ||| Условиями
+ and |||  и
+Privacy Policy ||| Политикой конфиденциальности
+Native workspace unavailable ||| Локальное рабочее пространство недоступно
+connection failed ||| не удалось подключиться
+Opening your saved workspace took too long. ||| Открытие сохранённого рабочего пространства заняло слишком много времени.
+Close window ||| Закрыть окно
+Close ||| Закрыть
+Minimize window ||| Свернуть окно
+Minimize ||| Свернуть
+Maximize window ||| Развернуть окно
+Maximize ||| Развернуть
+Restore window ||| Восстановить окно
+Restore ||| Восстановить
+Cancel ||| Отмена
+Dark ||| Тёмная
+Light ||| Светлая
+After rain ||| После дождя
+Alpine ||| Альпы
+Aurora ||| Аврора
+Blossom ||| Цветение
+Carbon ||| Карбон
+Daybreak ||| Рассвет
+Dune ||| Дюна
+Dusk ||| Сумерки
+Ember ||| Уголёк
+Frost ||| Мороз
+Graphite ||| Графит
+Kanagawa ||| Канагава
+Lilac ||| Сирень
+Midnight ||| Полночь
+Mirage ||| Мираж
+Nebula ||| Туманность
+Orbit ||| Орбита
+Paper ||| Бумага
+Peach ||| Персик
+Phosphor ||| Фосфор
+Seafoam ||| Морская пена
+Sherbet ||| Щербет
+Tide ||| Прилив
+Violet hour ||| Фиолетовый час
+Blue Fire ||| Синий огонь
+Blue Streak ||| Синяя молния
+Gold Fire ||| Золотой огонь
+Gold Streak ||| Золотая молния
+Orange Fire ||| Оранжевый огонь
+Plasma Fire ||| Плазменный огонь
+Plasma Streak ||| Плазменная молния
+Rainbow Fire ||| Радужный огонь
+Rainbow Streak ||| Радужная молния
+Streak Fire ||| Огненная молния
+White Fire ||| Белый огонь
+White Streak ||| Белая молния
+Theme IDs must be unique. ||| Идентификаторы тем должны быть уникальными.
+Custom theme IDs must start with custom-. ||| Идентификаторы пользовательских тем должны начинаться с custom-.
+The selected custom theme is missing from your theme collection. ||| Выбранная пользовательская тема отсутствует в вашей коллекции тем.
+Import wallpaper bytes into the local image library before saving this theme. ||| Импортируйте изображение обоев в локальную библиотеку изображений перед сохранением этой темы.
+Use a six-digit hex color, such as #759e58. ||| Используйте шестизначный шестнадцатеричный цвет, например #759e58.
+Use an imported PNG, JPEG or WebP image, a bundled wallpaper, or a gradient. ||| Используйте импортированное изображение PNG, JPEG или WebP, встроенные обои или градиент.
+1M context ||| Контекст 1M
+Deep reasoning ||| Глубокое рассуждение
+Fast and light ||| Быстрая и лёгкая
+Strong all-around ||| Сильная универсальная
+Strong reasoning ||| Сильные рассуждения
+Smart & Fast ||| Умная и быстрая
+Fastest ||| Самая быстрая
+Fast ||| Быстрая
+Balanced ||| Сбалансированная
+Queue ||| Очередь
+Reasoning ||| Рассуждаю
+Anthropic's most intelligent model ||| Самая умная модель Anthropic
+Google flagship ||| Флагман Google
+Upstage flagship ||| Флагман Upstage
+Via CrofAI ||| Через CrofAI
+Novita route — evaluation only ||| Маршрут Novita — только оценка
+Stealth model. May change or be withdrawn without notice. ||| Скрытая модель. Может измениться или быть отключена без предупреждения.
+Runs on DeepSeek’s own API. ||| Работает на собственном API DeepSeek.
+Falls back when busy ||| Переключается при занятости
+Anonymous provider retains prompts ||| Анонимный провайдер сохраняет запросы
+May use data for AI training ||| Может использовать данные для обучения ИИ
+Limited-time trial ||| Временный пробный доступ
+Promotional ||| Акция
+Temporary price. It goes up when the promotion ends. ||| Временная цена. Она вырастет после окончания акции.
+1 per day ||| 1 в день
+2 per day ||| 2 в день
+A promotional price that goes up when the promotion ends. Open with a US connection or a paid plan. One session a day on every plan. ||| Рекламная цена, которая вырастет после окончания акции. Открывайте через подключение из США или с платным планом. Одна сессия в день на любом плане.
+Included with a paid plan (Pro on limited access). Two sessions a day on every plan. ||| Входит в платный план (Pro при ограниченном доступе). Две сессии в день на любом плане.
+If its provider is down, DeepSeek V4.1 Flash answers for the rest of the session. ||| Если провайдер недоступен, до конца сессии будет отвечать DeepSeek V4.1 Flash.
+On Google flex capacity. If it is down, DeepSeek V4.1 Flash answers for the rest of the session. ||| На гибких мощностях Google. Если они недоступны, до конца сессии будет отвечать DeepSeek V4.1 Flash.
+On OpenAI flex capacity, with a standard-tier backup when it’s busy. ||| На гибких мощностях OpenAI, с резервом стандартного уровня при высокой нагрузке.
+When it's busy, DeepSeek V4.1 Flash answers instead. ||| При высокой нагрузке вместо неё отвечает DeepSeek V4.1 Flash.
+Muse Spark 1.3 replaces Muse Spark 1.2 ||| Muse Spark 1.3 заменяет Muse Spark 1.2
+Switch to Muse Spark 1.3 ||| Перейти на Muse Spark 1.3
+OpenAI · 2 sessions a day ||| OpenAI · 2 сессии в день
+OpenAI flagship · 1 session a day ||| Флагман OpenAI · 1 сессия в день
+This model is leaving Freebuff soon. Pick another model to keep working without interruption. ||| Эта модель скоро покинет Freebuff. Выберите другую модель, чтобы работать без перерывов.
+Thinking ||| Думаю
+Aligning the stars ||| Выравниваю звёзды
+Almost having a eureka moment ||| Почти открыл истину
+Assembling brilliance ||| Собираю гениальную мысль
+Bending spacetime ||| Сгибаю пространство-время
+Brainstorming ||| Штурмую идеями
+Brewing ideas ||| Завариваю идеи
+Calibrating vibes ||| Настраиваю вайб
+Channeling genius ||| Призываю гения
+Chasing a hunch ||| Иду за догадкой
+Climbing back out ||| Выбираюсь обратно
+Cogitating ||| Раздумываю
+Compiling thoughts ||| Компилирую мысли
+Connecting the dots ||| Соединяю точки
+Considering everything ||| Учитываю всё
+Consulting the archives ||| Консультируюсь с архивом
+Consulting the rubber duck ||| Советуюсь с резиновой уточкой
+Contemplating the void ||| Созерцаю пустоту
+Crossing the t's ||| Перечёркиваю t
+Crunching numbers ||| Считаю цифры
+Daydreaming productively ||| Продуктивно мечтаю
+Debugging reality ||| Отлаживаю реальность
+Defragmenting ||| Дефрагментирую
+Deliberating ||| Взвешиваю
+Discombobulating ||| Сбиваю с толку
+Distilling ||| Дистиллирую
+Doing brain push-ups ||| Разминаю мозг
+Doing the math ||| Считаю
+Doodling in the margins ||| Рисую на полях
+Dotting the i's ||| Ставлю точки над i
+Double-checking the math ||| Перепроверяю расчёты
+Extrapolating ||| Экстраполирую
+Feeding the hamsters ||| Кормлю хомячков
+Finding the plot again ||| Снова ищу сюжет
+Flexing neurons ||| Напрягаю нейроны
+Following a hunch ||| Следую за догадкой
+Gathering thoughts ||| Собираю мысли
+Getting buff ||| Набираю форму
+Going down a rabbit hole ||| Ныряю в кроличью нору
+Hatching a plan ||| Вынашиваю план
+Herding cats ||| Собираю котов в кучу
+Herding thoughts ||| Собираю мысли в кучу
+Hypothesizing ||| Строю гипотезы
+Innovating ||| Изобретаю
+Juggling ideas ||| Жонглирую идеями
+Letting it cook ||| Даю мысли дозреть
+Looking at it sideways ||| Смотрю сбоку
+Losing the plot, briefly ||| Ненадолго теряю сюжет
+Loudly confident ||| Громко уверен
+Making it make sense ||| Придаю смысл
+Mapping the maze ||| Чертю лабиринт
+Marinating ||| Мариную
+Measuring twice ||| Меряю дважды
+Mulling it over ||| Обдумываю
+Noodling ||| Мудрю
+Optimizing the optimizer ||| Оптимизирую оптимизатор
+Overthinking it a little ||| Слегка перемудриваю
+Overthinking it a lot ||| Сильно перемудриваю
+Pacing the room ||| Меряю комнату шагами
+Percolating ||| Процеживаю
+Philosophizing ||| Философствую
+Polishing ideas ||| Шлифую идеи
+Pondering ||| Размышляю
+Putting on the thinking cap ||| Надеваю шапочку мыслителя
+Quietly confident ||| Тихо уверен
+Reading between the lines ||| Читаю между строк
+Rearranging neurons ||| Перестраиваю нейроны
+Reasoning an absurd amount ||| Рассуждаю до абсурда
+Reconsidering everything ||| Пересматриваю всё
+Refactoring the universe ||| Рефакторю вселенную
+Rethinking the box ||| Переосмысливаю коробку
+Ruminating ||| Раздумываю
+Rummaging for ideas ||| Роюсь в поисках идей
+Scheming, benignly ||| Строю безобидные планы
+Sharpening pencils ||| Точу карандаши
+Shifting paradigms ||| Меняю парадигмы
+Spinning up the hamster wheel ||| Раскручиваю колесо хомячка
+Squinting at the problem ||| Прищурившись, смотрю на задачу
+Staring out the window ||| Смотрю в окно
+Stroking an imaginary beard ||| Поглаживаю воображаемую бороду
+Summoning wisdom ||| Призываю мудрость
+Sweating the details ||| Вымеряю детали
+Synthesizing ||| Синтезирую
+Taking the scenic route ||| Иду живописным путём
+Thinking deeply ||| Глубоко думаю
+Thinking for two ||| Думаю за двоих
+Thinking in four dimensions ||| Думаю в четырёх измерениях
+Thinking inside the box ||| Думаю в коробке
+Thinking outside the box ||| Думаю вне коробки
+Thinking very hard ||| Очень усердно думаю
+Tracing the threads ||| Распутываю нити
+Turning it off and on again ||| Выключаю и снова включаю
+Turning it over ||| Верчу мысль так и сяк
+Unscrambling ||| Расшифровываю
+Untangling the spaghetti ||| Распутываю спагетти
+Untangling the yarn ||| Распутываю пряжу
+Untying knots ||| Развязываю узлы
+Warming up the synapses ||| Разогреваю синапсы
+Weighing more options ||| Взвешиваю больше вариантов
+Weighing options ||| Взвешиваю варианты
+Wrangling tokens ||| Упорядочиваю токены
+but why? ||| но почему?
+what if? ||| а что если?
+Unlock by referring friends ||| Разблокируйте, пригласив друзей
+# --- Freebuff Desktop orchestrator (resources/orchestrator/orchestrator.js) ---
+Restart Freebuff. ||| Перезапустите Freebuff.
+Quit Freebuff. ||| Завершите работу Freebuff.
+Could not reach Freebuff. ||| Не удалось связаться с Freebuff.
+Can't reach Freebuff ||| Не удалось связаться с Freebuff
+Freebuff could not answer. ||| Freebuff не смог ответить.
+Freebuff could not remove this worktree. ||| Freebuff не смог удалить это рабочее дерево.
+Another copy of Freebuff is running ||| Запущена другая копия Freebuff
+Another copy of Freebuff had your profile open ||| Другая копия Freebuff использовала ваш профиль
+Desktop cannot read its profile ||| Приложение не может прочитать свой профиль
+Desktop's profile is damaged ||| Профиль приложения повреждён
+Desktop's profile is healthy ||| Профиль приложения в порядке
+Desktop reset a damaged profile ||| Приложение сбросило повреждённый профиль
+Desktop state cannot be read ||| Не удалось прочитать состояние приложения
+Desktop folder was disconnected ||| Папка приложения была отключена
+Desktop is not connected ||| Приложение не подключено
+Desktop session changed ||| Сессия приложения изменилась
+Desktop tool failed ||| Инструмент приложения завершился с ошибкой
+Open this local project in Desktop first ||| Сначала откройте этот локальный проект в приложении
+Open the signed-in Desktop workspace first ||| Сначала откройте рабочее пространство после входа в приложение
+Open the hosted workspace first ||| Сначала откройте размещённое рабочее пространство
+Open the enrolled project first ||| Сначала откройте подключённый проект
+Update Desktop to create a project ||| Обновите приложение, чтобы создать проект
+Update Freebuff Desktop to fork shared chats. ||| Обновите Freebuff Desktop, чтобы создавать копии общих чатов.
+Project changed while opening it. Try again. ||| Проект изменился во время открытия. Повторите попытку.
+Project closed ||| Проект закрыт
+Project failed to load ||| Не удалось загрузить проект
+Project profile report failed ||| Не удалось построить отчёт о проекте
+Workspace changed ||| Рабочее пространство изменилось
+Chat is no longer available ||| Чат больше недоступен
+Chat owner changed ||| Владелец чата изменился
+Another chat transfer is in progress ||| Идёт перенос другого чата
+Thread is not open on the desktop ||| Чат не открыт в приложении
+This chat belongs to another project ||| Этот чат принадлежит другому проекту
+This chat is moving. Fork it once the move finishes. ||| Этот чат перемещается. Создайте его копию после завершения переноса.
+This chat was deleted ||| Этот чат удалён
+This conversation is no longer available. Nothing was started. ||| Этот диалог больше недоступен. Ничего не запущено.
+This local project changed. Restart Desktop to refresh local history. ||| Этот локальный проект изменился. Перезапустите приложение, чтобы обновить локальную историю.
+This folder is disconnected. Choose Open local folder to reconnect it, then retry. ||| Эта папка отключена. Выберите «Открыть локальную папку», чтобы подключить её, и повторите попытку.
+This folder is disconnected. Choose Open local folder to reconnect it. ||| Эта папка отключена. Выберите «Открыть локальную папку», чтобы подключить её.
+This folder is disconnected. Reconnect it and retry. ||| Эта папка отключена. Подключите её снова и повторите попытку.
+This folder is not connected ||| Эта папка не подключена
+This folder already belongs to a project. Open that project instead. ||| Эта папка уже принадлежит проекту. Откройте этот проект.
+The enrolled folder changed. Approve it again in Desktop. ||| Подключённая папка изменилась. Подтвердите её снова в приложении.
+The device enrollment changed. Reconnect this folder. ||| Настройки подключения устройства изменились. Подключите эту папку снова.
+The local folder changed. Choose it again to approve access. ||| Локальная папка изменилась. Выберите её снова, чтобы разрешить доступ.
+The local folder connection changed ||| Подключение к локальной папке изменилось
+This project has no profile yet. ||| У этого проекта ещё нет профиля.
+This project folder has no saved approval to connect its chats ||| Для этой папки проекта нет сохранённого разрешения на подключение чатов
+This sign-in has ended. Start a new sign-in to get another link. ||| Вход завершён. Начните новый вход, чтобы получить новую ссылку.
+This sign-in has ended. Start again. ||| Вход завершён. Начните заново.
+This sign-in link has expired. Start again from the app. ||| Срок ссылки для входа истёк. Начните снова из приложения.
+This sign-in link is incomplete ||| Ссылка для входа неполная
+Sign-in link expired ||| Срок ссылки для входа истёк
+Sign-in was restarted. ||| Вход был перезапущен.
+Sign in to Desktop first ||| Сначала войдите в приложение
+Sign in first ||| Сначала войдите
+Sign in to answer. ||| Войдите, чтобы ответить.
+Sign in to send feedback. ||| Войдите, чтобы отправить отзыв.
+Sign in to sync skills. ||| Войдите, чтобы синхронизировать навыки.
+The ChatGPT sign-in code expired. Start again. ||| Код входа ChatGPT истёк. Начните заново.
+This sign-in did not come from a request Freebuff made. Nothing was changed. ||| Этот вход не был запрошен Freebuff. Ничего не изменено.
+Cloud requires a signed-in Freebuff session ||| Облако требует активного входа в Freebuff
+Cloud chats use Freebuff models ||| В облачных чатах используются модели Freebuff
+Cloud currently runs on hosted Freebuff sessions only ||| Облако сейчас работает только на размещённых сессиях Freebuff
+A file was locked by another program ||| Файл заблокирован другой программой
+Another program held a file Freebuff needed. Antivirus scanners and OneDrive sync are the usual cause on Windows. ||| Другая программа заняла файл, нужный Freebuff. Обычно на Windows это антивирус или синхронизация OneDrive.
+Check your antivirus quarantine and restore any Freebuff files. ||| Проверьте карантин антивируса и восстановите файлы Freebuff.
+Add an antivirus exclusion for Freebuff and your project folders. ||| Добавьте Freebuff и папки проектов в исключения антивируса.
+The app window's settings files are damaged ||| Файлы настроек окна приложения повреждены
+Some of Desktop's own files are missing ||| Некоторые файлы приложения отсутствуют
+Two profiles claim the same project folder ||| Два профиля указывают на одну и ту же папку проекта
+No profile saved yet ||| Профиль ещё не сохранён
+No skills are installed, so there is nothing to load. ||| Навыки не установлены, загружать нечего.
+No MCP servers are connected and approved. ||| Нет подключённых и одобренных серверов MCP.
+No tools are available. ||| Нет доступных инструментов.
+The new project did not connect ||| Новый проект не подключился
+The new project folder changed ||| Папка нового проекта изменилась
+Reconnect this folder in Desktop before switching branches. ||| Подключите эту папку в приложении снова, прежде чем переключать ветки.
+Reconnect this local folder before opening its tools ||| Подключите эту локальную папку снова, прежде чем открывать её инструменты
+Reconnecting this folder when the connection is available. ||| Папка подключится снова, когда появится соединение.
+Re-link the chat to its own worktree. ||| Заново привяжите чат к его рабочему дереву.
+Chat databases open ||| Базы данных чатов открыты
+Open the hosts file as an administrator and delete those lines. ||| Откройте файл hosts от имени администратора и удалите эти строки.
+Your hosts file redirects Freebuff ||| Ваш файл hosts перенаправляет Freebuff
+A firewall, VPN or antivirus web shield may be interrupting it. Allow freebuff.com and codebuff.com. ||| Это может прерывать брандмауэр, VPN или веб-щит антивируса. Разрешите freebuff.com и codebuff.com.
+A firewall, VPN or proxy is blocking it. Allow freebuff.com and codebuff.com. ||| Это блокирует брандмауэр, VPN или прокси. Разрешите freebuff.com и codebuff.com.
+On a work network, ask IT to exempt freebuff.com and codebuff.com from TLS inspection. ||| В рабочей сети попросите ИТ-отдел исключить freebuff.com и codebuff.com из проверки TLS.
+Choose a local project folder ||| Выберите локальную папку проекта
+Choose a local project ||| Выберите локальный проект
+Choose a local project and chat ||| Выберите локальный проект и чат
+Choose a project from local history ||| Выберите проект из локальной истории
+Choose a project from the workspace ||| Выберите проект из рабочего пространства
+Choose a project in the native folder picker ||| Выберите проект в системном окне выбора папки
+Choose a browser profile ||| Выберите профиль браузера
+Choose a local directory ||| Выберите локальную папку
+Enter a command or a URL. ||| Введите команду или URL.
+Something went wrong (the page crashed) ||| Что-то пошло не так (страница аварийно завершилась)
+This page failed to load ||| Не удалось загрузить эту страницу
+This page needs a reload (a translator rewrote it) ||| Эту страницу нужно перезагрузить (её изменил переводчик)
+Browser tab did not attach within 15 seconds. Open the Desktop browser panel and retry. ||| Вкладка браузера не подключилась за 15 секунд. Откройте панель браузера в приложении и повторите попытку.
+Open a new tab to change its profile or private mode. ||| Откройте новую вкладку, чтобы изменить её профиль или режим инкогнито.
+Unknown browser profile. ||| Неизвестный профиль браузера.
+The screen driver stopped responding, so it was restarted. Try again. ||| Драйвер экрана перестал отвечать, поэтому его перезапустили. Повторите попытку.
+The dev server process exited. ||| Процесс сервера разработки завершился.
+The session ended before this response completed. Partial progress has been preserved. ||| Сессия завершилась до окончания ответа. Частичный прогресс сохранён.
+The new message is too large. Send a smaller excerpt or attach a file instead. ||| Новое сообщение слишком большое. Отправьте меньший фрагмент или прикрепите файл.
+The image is taking too long to generate. Try again later. ||| Изображение генерируется слишком долго. Повторите попытку позже.
+The integration call failed. Try again. ||| Вызов интеграции завершился ошибкой. Повторите попытку.
+The approval dialog was not answered in time. ||| Окно подтверждения не получило ответ вовремя.
+The copied chat has no Git history. Try again. ||| У скопированного чата нет истории Git. Повторите попытку.
+The copied chat was incomplete. Try again. ||| Скопированный чат неполный. Повторите попытку.
+The review was cancelled. ||| Проверка отменена.
+The project plan is ready for approval. ||| План проекта готов к утверждению.
+The leftover lock is removed. Git works in this folder again. ||| Оставшаяся блокировка удалена. Git снова работает в этой папке.
+A half-written profile file was left behind ||| Остался недописанный файл профиля
+A ChatGPT provider has no key or endpoint to change. Sign in with ChatGPT again to replace its sign-in. ||| У провайдера ChatGPT нет ключа или адреса для изменения. Войдите в ChatGPT снова, чтобы заменить данные входа.
+BYOK provider rate limit reached (HTTP 429). Wait, then retry the task. ||| Достигнут лимит запросов провайдера BYOK (HTTP 429). Подождите и повторите задачу.
+BYOK provider rejected the API key (HTTP 401). Check or replace the key. ||| Провайдер BYOK отклонил API-ключ (HTTP 401). Проверьте или замените ключ.
+BYOK provider stream failed ||| Поток провайдера BYOK прервался
+BYOK credential reference belongs to a different connection ||| Ссылка на учётные данные BYOK относится к другому подключению
+Reopen Model Providers to sign in with Google. ||| Откройте раздел «Провайдеры моделей» снова, чтобы войти через Google.
+This wallpaper cannot be imported. ||| Эти обои невозможно импортировать.
+Choose a valid static wallpaper image no larger than 2560 pixels. ||| Выберите подходящее статичное изображение обоев размером не более 2560 пикселей.
+Choose a wallpaper referenced by a saved desktop theme. ||| Выберите обои, указанные в сохранённой теме приложения.
+Settings file is not valid JSON ||| Файл настроек содержит некорректный JSON
+Settings response too large ||| Ответ с настройками слишком большой
+Invalid settings response ||| Некорректный ответ с настройками
+Session balance read failed ||| Не удалось прочитать баланс сессии
+Failed to fetch the chat response. ||| Не удалось получить ответ чата.
+Failed to apply patch. ||| Не удалось применить патч.
+The operation was aborted ||| Операция прервана
+The operation was aborted. ||| Операция прервана.
+Connection was closed while opening. ||| Соединение закрылось во время открытия.
+Connection lost while action was in flight ||| Соединение потеряно во время выполнения действия
+Connection cancelled. ||| Соединение отменено.
+Not connected ||| Не подключено
+Not a folder ||| Это не папка
+This thread moved on while it was being compacted. Try again. ||| Этот чат изменился во время сжатия. Повторите попытку.
+This variable no longer exists. Refresh the list. ||| Эта переменная больше не существует. Обновите список.
+This file no longer exists ||| Этот файл больше не существует
+This file is no longer in the changes list ||| Этот файл больше не в списке изменений
+This folder cannot connect its chats from here ||| Эта папка не может подключить свои чаты отсюда
+This session has no working directory. ||| У этой сессии нет рабочей папки.
+This proposal is no longer on offer. ||| Это предложение больше недоступно.
+This proposal is already being accepted. ||| Это предложение уже принимается.
+'@
+
+$pairs = New-Object System.Collections.Generic.List[object]
+foreach ($line in ($dictText -split "\r?\n")) {
+    if ([string]::IsNullOrWhiteSpace($line) -or $line.StartsWith('#')) { continue }
+    $idx = $line.IndexOf(' ||| ')
+    if ($idx -lt 0) { continue }
+    $en = $line.Substring(0, $idx)
+    $ru = $line.Substring($idx + 5)
+    if ($en.Length -gt 0 -and $ru.Length -gt 0) {
+        $pairs.Add(@($en, $ru))
+    }
+}
+
+function Update-JsStrings {
+    param([string]$Path)
+
+    if (-not (Test-Path -LiteralPath $Path)) {
+        Write-Host "  пропущено (нет файла): $Path" -ForegroundColor DarkGray
+        return $false
+    }
+
+    $bytes = [System.IO.File]::ReadAllBytes($Path)
+    $hasBom = ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF)
+    $offset = if ($hasBom) { 3 } else { 0 }
+    $text = $utf8NoBom.GetString($bytes, $offset, $bytes.Length - $offset)
+
+    $changed = $false
+    foreach ($pair in $pairs) {
+        $from = '"' + $pair[0] + '"'
+        if ($text.IndexOf($from, [System.StringComparison]::Ordinal) -ge 0) {
+            $to = '"' + $pair[1] + '"'
+            $updated = $text.Replace($from, $to)
+            if ($updated -cne $text) {
+                $text = $updated
+                $changed = $true
+            }
+        }
+    }
+
+    if (-not $changed) {
+        Write-Host "  без изменений: $Path" -ForegroundColor DarkGray
+        return $false
+    }
+
+    if (-not (Test-Path -LiteralPath $backupDir)) {
+        New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
+    }
+    $backupPath = Join-Path $backupDir (([System.IO.Path]::GetFileName($Path)) + '.orig')
+    Copy-Item -LiteralPath $Path -Destination $backupPath -Force
+
+    [System.IO.File]::WriteAllText($Path, $text, $utf8NoBom)
+    Write-Host "  переведён: $Path" -ForegroundColor Green
+    return $true
+}
+
+# --- Локализация веб-интерфейса (hosted workspace, файл app.asar) ---
+$webDictText = @'
+# ru-freebuff: словарь веб-интерфейса Freebuff (EN ||| RU)
+# --- Общие кнопки и элементы ---
+New chat ||| Новый чат
+Chats ||| Чаты
+New project ||| Новый проект
+New section ||| Новый раздел
+New thread ||| Новый чат
+New tab ||| Новая вкладка
+New page ||| Новая страница
+Search ||| Поиск
+Search chats ||| Поиск по чатам
+Search items ||| Поиск по элементам
+Search settings ||| Поиск по настройкам
+Search shortcuts ||| Поиск по горячим клавишам
+Search integrations ||| Поиск интеграций
+Search repositories ||| Поиск репозиториев
+Find ||| Найти
+Find in chat ||| Найти в чате
+Find files ||| Найти файлы
+Filter ||| Фильтр
+Filter files ||| Фильтр файлов
+Filter results ||| Фильтр результатов
+Retry ||| Повторить
+Try again ||| Попробовать снова
+Cancel ||| Отмена
+Close ||| Закрыть
+Close page ||| Закрыть страницу
+Close search ||| Закрыть поиск
+Close find ||| Закрыть поиск
+Close image ||| Закрыть изображение
+Close editor ||| Закрыть редактор
+Close sidebar ||| Закрыть боковую панель
+Close session ||| Закрыть сессию
+Close window ||| Закрыть окно
+Close feedback ||| Закрыть отзыв
+Close update dialog ||| Закрыть окно обновления
+Close legacy projects ||| Закрыть старые проекты
+Close new project ||| Закрыть новый проект
+Close custom MCP ||| Закрыть свой MCP
+Close custom snooze ||| Закрыть выбор отложенного времени
+Close Lab preview ||| Закрыть предпросмотр лаборатории
+Done ||| Готово
+Copied ||| Скопировано
+Copy ||| Копировать
+Copy code ||| Копировать код
+Copy link ||| Копировать ссылку
+Copy link ||| Копировать ссылку
+Copy message ||| Копировать сообщение
+Copy picture ||| Копировать изображение
+Copy email address ||| Копировать адрес почты
+Copy invite link ||| Копировать ссылку-приглашение
+Copy install command ||| Копировать команду установки
+Copy as Markdown ||| Копировать как Markdown
+Copy is not available here. ||| Копирование здесь недоступно.
+Copy a legacy project ||| Копировать старый проект
+Link copied ||| Ссылка скопирована
+Command copied ||| Команда скопирована
+Install command copied ||| Команда установки скопирована
+Already copying… ||| Уже копируется…
+Delete ||| Удалить
+Delete forever ||| Удалить навсегда
+Delete account ||| Удалить аккаунт
+Delete section ||| Удалить раздел
+Delete site ||| Удалить сайт
+Remove ||| Убрать
+Preview ||| Предпросмотр
+Open ||| Открыть
+Open link ||| Открыть ссылку
+Open copy ||| Открыть копию
+Open chats ||| Открытые чаты
+Open tabs ||| Открытые вкладки
+Open & sign in ||| Открыть и войти
+Open as artifact ||| Открыть как артефакт
+Open your walkthrough in Rill ||| Открыть обзор в Rill
+Save ||| Сохранить
+Saved ||| Сохранено
+Rename ||| Переименовать
+Edit ||| Изменить
+Edit prompt ||| Изменить запрос
+Add ||| Добавить
+Add account ||| Добавить аккаунт
+Add card ||| Добавить карточку
+Add model ||| Добавить модель
+Add project ||| Добавить проект
+Add repository ||| Добавить репозиторий
+Add to dictionary ||| Добавить в словарь
+Add credits ||| Пополнить баланс
+Add custom MCP ||| Добавить свой MCP
+Add your own repository ||| Добавить свой репозиторий
+Add a message to the queue… ||| Добавить сообщение в очередь…
+Continue ||| Продолжить
+Continue on web ||| Продолжить в браузере
+Continue in Desktop ||| Продолжить в приложении
+Back ||| Назад
+Back to latest ||| К последнему
+Back in my day ||| В моё время
+Next ||| Далее
+Previous ||| Назад
+Next match ||| Следующее совпадение
+Previous match ||| Предыдущее совпадение
+More ||| Ещё
+Show more ||| Показать больше
+Show less ||| Показать меньше
+Show all models ||| Показать все модели
+Hide other models ||| Скрыть другие модели
+Expand ||| Развернуть
+Collapse ||| Свернуть
+Expand sidebar ||| Развернуть боковую панель
+Collapse sidebar ||| Свернуть боковую панель
+Expand left sidebar ||| Развернуть левую панель
+Collapse left sidebar ||| Свернуть левую панель
+Expand checklist ||| Развернуть список
+Collapse checklist ||| Свернуть список
+Hide checklist ||| Скрыть список
+Hide ||| Скрыть
+Hide card ||| Скрыть карточку
+Hide trace ||| Скрыть трассировку
+Dismiss ||| Скрыть
+Dismiss ad ||| Скрыть рекламу
+Dismiss mission ||| Скрыть задание
+Dismiss policy update ||| Скрыть обновление правил
+Select ||| Выбрать
+Selected ||| Выбрано
+Clear all ||| Очистить всё
+Clear search ||| Очистить поиск
+Clear selection ||| Снять выделение
+Collapsed ||| Свёрнуто
+Share ||| Поделиться
+Download ||| Скачать
+Download file ||| Скачать файл
+Download desktop ||| Скачать приложение
+Download Desktop ||| Скачать приложение
+Download the app ||| Скачать приложение
+Download for ||| Скачать для
+Download for mobile ||| Скачать для телефона
+Download manually ||| Скачать вручную
+Download Freebuff for mobile ||| Скачать Freebuff для телефона
+Download started ||| Загрузка началась
+Other downloads ||| Другие загрузки
+Preparing download… ||| Подготовка загрузки…
+Upload ||| Загрузить
+Upload cancelled ||| Загрузка отменена
+Uploading ||| Загрузка…
+Upload failed. Try again. ||| Не удалось загрузить. Попробуйте снова.
+Upload interrupted. Try again. ||| Загрузка прервана. Попробуйте снова.
+Upload timed out. Try again. ||| Время загрузки истекло. Попробуйте снова.
+Cancel upload ||| Отменить загрузку
+Send ||| Отправить
+Send now ||| Отправить сейчас
+Send feedback ||| Отправить отзыв
+Send to agent ||| Отправить агенту
+Release to send ||| Отпустите, чтобы отправить
+Submit ||| Отправить
+Install ||| Установить
+Install now ||| Установить
+Install Freebuff ||| Установить Freebuff
+Install when idle ||| Установить, когда не занято
+Installation ||| Установка
+Get the app ||| Скачать приложение
+Get the mobile app ||| Скачать приложение для телефона
+Get desktop ||| Скачать приложение
+Get Freebuff ||| Скачать Freebuff
+Get Freebuff for your phone ||| Скачать Freebuff для телефона
+Get Freebuff on your phone ||| Скачать Freebuff на телефон
+Get the iPhone app ||| Скачать приложение для iPhone
+Update ||| Обновить
+Update Freebuff Desktop to fork chats in their own worktree. ||| Обновите Freebuff Desktop, чтобы ответвлять чаты в отдельной рабочей копии.
+Update Freebuff Desktop to fork shared chats. ||| Обновите Freebuff Desktop, чтобы ответвлять общие чаты.
+Update Freebuff Desktop to download this file. ||| Обновите Freebuff Desktop, чтобы скачать этот файл.
+Check for updates ||| Проверить обновления
+Retry image ||| Повторить загрузку изображения
+Reload preview ||| Обновить предпросмотр
+Reload ||| Обновить
+Undo ||| Отменить
+Redo ||| Повторить
+Replace ||| Заменить
+Paste ||| Вставить
+Pause ||| Пауза
+Stop ||| Остановить
+Stop response ||| Остановить ответ
+Stop ||| Стоп
+Resume queue ||| Возобновить очередь
+Start ||| Запустить
+Run ||| Запустить
+Continue ||| Продолжить
+Skip ||| Пропустить
+Confirm ||| Подтвердить
+Accept ||| Принять
+Approve ||| Одобрить
+Enable ||| Включить
+Disable ||| Отключить
+Turn on ||| Включить
+Off ||| Выкл.
+On ||| Вкл.
+Default ||| По умолчанию
+Custom ||| Свой
+Customize ||| Настроить
+Customized ||| Настроено
+Custom presets ||| Свои наборы
+Auto ||| Авто
+Automatic ||| Автоматически
+Automatic (remote default) ||| Автоматически (по умолчанию удалённо)
+Full ||| Полный
+None ||| Нет
+All ||| Все
+Other ||| Другое
+More ||| Подробнее
+Details ||| Подробности
+Overview ||| Обзор
+General ||| Общие
+Advanced ||| Дополнительно
+Continue ||| Далее
+Got it. ||| Понятно.
+Got it. We won't ask again. ||| Понятно. Больше не спросим.
+Not now ||| Не сейчас
+Don’t show again ||| Больше не показывать
+Learn more ||| Подробнее
+See plans ||| Посмотреть тарифы
+Upgrade ||| Улучшить тариф
+Explore more ||| Смотреть ещё
+Explore Freebuff ||| Смотреть Freebuff
+Show more ads ||| Показать больше рекламы
+Load more ads ||| Загрузить ещё рекламу
+Get started ||| Начало работы
+Get started with Desktop ||| Начало работы с приложением
+Get started with Freebuff Desktop ||| Начало работы с Freebuff Desktop
+Start ||| Начало
+Start building ||| Начать создавать
+Start a project ||| Начать проект
+Start from a template ||| Начать с шаблона
+Start implementation ||| Начать реализацию
+Start browsing ||| Начать просмотр
+Start a new session and send ||| Начать новую сессию и отправить
+Let’s get building. ||| Начнём создавать.
+Let’s get it ||| Начнём
+Let’s rock ||| Поехали
+# --- Боковая панель и аккаунт ---
+Daily hours ||| Часы за день
+Session remaining ||| Осталось сессии
+All caught up ||| Всё просмотрено
+Working ||| Работает
+Settled ||| Завершено
+Settled section ||| Раздел «Завершено»
+Active ||| Активные
+Active chats ||| Активные чаты
+Pinned ||| Закреплённые
+Snoozed ||| Отложенные
+Archived ||| Архив
+Archive ||| В архив
+Archive chat ||| Архивировать чат
+Archive project ||| Архивировать проект
+Archive project… ||| Архивировать проект…
+Unarchive ||| Вернуть из архива
+Snooze ||| Отложить
+Unsnooze ||| Вернуть из отложенных
+Restore ||| Восстановить
+Move to active ||| Вернуть в активные
+Move ||| Переместить
+Create ||| Создать
+Create project ||| Создать проект
+Create a project ||| Создайте проект
+Creating project… ||| Создание проекта…
+Creating the new project… ||| Создание нового проекта…
+Send your first message ||| Отправьте первое сообщение
+Get the mobile app ||| Приложение для телефона
+Unlock custom themes ||| Откройте свои темы
+Account ||| Аккаунт
+Account menu ||| Меню аккаунта
+Account changed ||| Аккаунт изменён
+Your account changed. Sign in again. ||| Аккаунт изменён. Войдите снова.
+Your account changed. Reopen Freebuff Desktop and sign in again. ||| Аккаунт изменён. Откройте Freebuff Desktop заново и войдите.
+Your account changed. Reopen Freebuff Desktop. ||| Аккаунт изменён. Откройте Freebuff Desktop заново.
+Use the account you just signed in with. ||| Используйте аккаунт, в который только что вошли.
+Sign in ||| Войти
+Sign out ||| Выйти
+Sign-in methods ||| Способы входа
+Open & sign in ||| Открыть и войти
+Add account ||| Добавить аккаунт
+Account deletion is in progress ||| Удаление аккаунта выполняется
+Delete account ||| Удалить аккаунт
+Your account is suspended ||| Ваш аккаунт заблокирован
+Email support ||| Поддержка по почте
+Email ||| Почта
+Name ||| Имя
+Project name ||| Название проекта
+Folder name ||| Название папки
+File name ||| Имя файла
+Title ||| Заголовок
+Subtitle ||| Подзаголовок
+Caption ||| Подпись
+Description ||| Описание
+Message ||| Сообщение
+Messages ||| Сообщения
+Your message ||| Ваше сообщение
+Comment ||| Комментарий
+Reply ||| Ответить
+Quote ||| Цитировать
+Forward ||| Переслать
+Copy message ||| Копировать сообщение
+Edit ||| Редактировать
+More ||| Ещё
+Settings ||| Настройки
+Full settings ||| Все настройки
+Interface size ||| Размер интерфейса
+Appearance ||| Оформление
+Theme ||| Тема
+Color themes ||| Цветовые темы
+Dark ||| Тёмная
+Light ||| Светлая
+System ||| Системная
+Font ||| Шрифт
+Zoom ||| Масштаб
+Zoom out ||| Уменьшить
+Zoom in ||| Увеличить
+Notifications ||| Уведомления
+Auto-archive chats ||| Автоархивация чатов
+Auto-archive cloud chats after ||| Автоархивация облачных чатов через
+Auto-archive settings unavailable ||| Настройки автоархивации недоступны
+Keyboard shortcuts ||| Горячие клавиши
+Navigation ||| Навигация
+Custom MCP ||| Свой MCP
+MCP name ||| Имя MCP
+Import setup ||| Импортировать настройки
+Import your setup ||| Импортировать ваши настройки
+Import ||| Импорт
+Import again ||| Импортировать снова
+Import results ||| Результаты импорта
+Imported ||| Импортировано
+Already imported ||| Уже импортировано
+Setup imported ||| Настройки импортированы
+Import browser data ||| Импортировать данные браузера
+Browser data ||| Данные браузера
+Browser settings ||| Настройки браузера
+Browser menu ||| Меню браузера
+Browser ||| Браузер
+Connected apps ||| Подключённые приложения
+Connect ||| Подключить
+Connect GitHub ||| Подключить GitHub
+Connect to GitHub… ||| Подключить GitHub…
+Connect your apps ||| Подключите приложения
+Disconnect ||| Отключить
+Reconnect ||| Переподключиться
+Reconnect folder ||| Переподключить папку
+Connect folder ||| Подключить папку
+Disconnect local folder ||| Отключить локальную папку
+Reconnect folder ||| Переподключить папку
+Not connected ||| Не подключено
+Connected ||| Подключено
+Connected just now ||| Подключено только что
+Connect it in Settings → Model Providers. ||| Подключите его в меню «Настройки → Поставщики моделей».
+Your providers ||| Ваши поставщики
+Your provider ||| Ваш поставщик
+API key ||| API-ключ
+API keys ||| API-ключи
+Anthropic API key ||| API-ключ Anthropic
+Secrets ||| Секреты
+Sign-in methods ||| Способы входа
+Authentication ||| Аутентификация
+People with access ||| Доступ у пользователей
+Owner ||| Владелец
+Full access ||| Полный доступ
+Can edit ||| Может редактировать
+Only people invited ||| Только приглашённые
+Invite ||| Пригласить
+Invite a friend ||| Пригласить друга
+Invite friends ||| Пригласить друзей
+Invite friends, earn rewards ||| Приглашайте друзей и получайте награды
+Friend’s email ||| Почта друга
+Copy invite link ||| Копировать ссылку-приглашение
+See your referrals ||| Ваши приглашения
+Rewards ||| Награды
+See all rewards ||| Все награды
+Earn ||| Заработать
+Earn, admin only ||| Заработок, только для админов
+Advertise ||| Реклама
+Advertise with Freebuff ||| Реклама на Freebuff
+Ad options ||| Параметры рекламы
+Advertiser ||| Рекламодатель
+Ads ||| Реклама
+Sponsored ||| Спонсор
+Sponsored by ||| Спонсор
+Sponsored skills ||| Спонсорские навыки
+Sponsored proposal ||| Спонсорское предложение
+Sponsored task ||| Спонсорское задание
+Ads Lab ||| Лаборатория рекламы
+Agentic Ads Lab ||| Лаборатория агентной рекламы
+Agentic Ads Lab preview ||| Предпросмотр лаборатории агентной рекламы
+Campaign ||| Кампания
+Campaigns ||| Кампании
+Change campaign ||| Сменить кампанию
+Budget ||| Бюджет
+Plans ||| Тарифы
+Models and pricing ||| Модели и цены
+See plans ||| Посмотреть тарифы
+Upgrade ||| Улучшить
+Wallet ||| Кошелёк
+Add credits ||| Пополнить баланс
+Payment cards ||| Платёжные карточки
+Payment card ||| Платёжная карточка
+Disconnect your cards ||| Отключить карточки
+Confirm disconnecting your cards ||| Подтвердите отключение карточек
+Couldn’t load your cards. ||| Не удалось загрузить карточки.
+Auto top-up ||| Автопополнение
+Automatic top-up ||| Автоматическое пополнение
+Monthly ||| Ежемесячно
+Daily ||| Ежедневно
+Hours ||| Часы
+Hours balances ||| Баланс часов
+Billing interval ||| Период оплаты
+Billing interval changes are not available yet ||| Смена периода оплаты пока недоступна
+Daily limit reached ||| Дневной лимит исчерпан
+Daily hours ||| Часы за день
+Best price ||| Лучшая цена
+Premium ||| Премиум
+Ultra ||| Ультра
+Free ||| Бесплатно
+Free and unlimited. ||| Бесплатно и без ограничений.
+Limited ||| Ограничено
+Limits ||| Лимиты
+Storage ||| Хранилище
+Total ||| Итого
+Order ||| Заказ
+History ||| История
+Receipts ||| Чеки
+Support ||| Поддержка
+Feedback ||| Отзыв
+Send feedback ||| Отправить отзыв
+Report issue or feature ||| Сообщить о проблеме или предложить идею
+Docs ||| Документация
+Blog ||| Блог
+Community ||| Сообщество
+Join our Discord ||| Вступить в Discord
+Discord ||| Discord
+Join the Discord ||| Вступить в Discord
+Show in Discord status ||| Показывать в статусе Discord
+About Show in Discord status ||| О показе в статусе Discord
+Notion ||| Notion
+Slack ||| Slack
+Linear ||| Linear
+Stripe ||| Stripe
+Supabase ||| Supabase
+Sentry ||| Sentry
+Vercel ||| Vercel
+Gmail ||| Gmail
+Google Calendar ||| Google Календарь
+Google Drive ||| Google Диск
+Outlook ||| Outlook
+Product Hunt ||| Product Hunt
+Unsplash ||| Unsplash
+Cloudflare ||| Cloudflare
+GitHub ||| GitHub
+Linux ||| Linux
+Windows ||| Windows
+Mac ||| Mac
+Android ||| Android
+iOS ||| iOS
+Mobile ||| Телефон
+Mobile app ||| Приложение для телефона
+Desktop app ||| Приложение для компьютера
+Freebuff CLI ||| Freebuff CLI
+Freebuff Cloud ||| Freebuff Cloud
+Freebuff Web ||| Freebuff Web
+Freebuff Sites ||| Freebuff Sites
+Freebuff on GitHub ||| Freebuff на GitHub
+Freebuff home ||| Главная Freebuff
+Freebuff address ||| Адрес Freebuff
+Developer API ||| API для разработчиков
+Developers ||| Разработчикам
+Developer tools ||| Инструменты разработчика
+Documentation ||| Документация
+Terms ||| Условия
+Privacy ||| Конфиденциальность
+# --- Чат и ввод сообщений ---
+Code ||| Код
+Chat ||| Чат
+Explore Code ||| Обзор кода
+Explore Chat ||| Обзор чата
+Powerful ||| Мощная
+Balanced ||| Сбалансированная
+Local ||| Локально
+Cloud ||| Облако
+Remote ||| Удалённо
+This computer ||| Этот компьютер
+Another computer ||| Другой компьютер
+Model ||| Модель
+Models ||| Модели
+Model and reasoning ||| Модель и рассуждения
+Choose model ||| Выбрать модель
+Choose a model that supports images. ||| Выберите модель, которая поддерживает изображения.
+Choose a model that supports images, then resume the queue. ||| Выберите модель, которая поддерживает изображения, затем возобновите очередь.
+No models are available for this harness yet. ||| Для этого инструмента пока нет доступных моделей.
+Harness ||| Среда запуска
+Agent ||| Агент
+Agent working ||| Агент работает
+Ask agent ||| Спросить агента
+Ask Freebuff ||| Спросить Freebuff
+Ask Freebuff… ||| Спросить Freebuff…
+Ask anything. ||| Спросите что угодно.
+Ask your coworker… e.g. summarise my unread email ||| Спросите коллегу… например, кратко перескажи непрочитанную почту
+What can I help build? ||| Что помочь создать?
+How can I help? ||| Чем помочь?
+Describe the app or website you want to build… ||| Опишите приложение или сайт, который хотите создать…
+Type a message… ||| Введите сообщение…
+Type a message — added to the queue ||| Введите сообщение — оно добавится в очередь
+Add a message to the queue… ||| Добавить сообщение в очередь…
+Write a message… ||| Напишите сообщение…
+Message ||| Сообщение
+Send ||| Отправить
+Send now ||| Отправить сейчас
+Stop response ||| Остановить ответ
+Stop ||| Остановить
+Stopping ||| Остановка
+Composer disabled ||| Ввод сообщения недоступен
+Release to send ||| Отпустите, чтобы отправить
+Thinking ||| Думает
+Running ||| Выполняется
+Paused ||| На паузе
+Stopped ||| Остановлено
+Completed ||| Завершено
+Failed ||| Ошибка
+Delivered ||| Доставлено
+Waiting ||| Ожидание
+Waiting for your answer ||| Ждёт вашего ответа
+Queued for cloud execution… ||| В очереди на выполнение в облаке…
+Agent working ||| Агент работает
+Buffy is typing ||| Buffy печатает
+Unread response ||| Непрочитанный ответ
+Conversation turn ||| Ход диалога
+Compacted context ||| Контекст сжат
+Compressed archive ||| Сжатый архив
+You ||| Вы
+Freebuff ||| Freebuff
+Freebuff response ||| Ответ Freebuff
+Side chat ||| Боковой чат
+Open chats ||| Открытые чаты
+Fork chat ||| Ответвить чат
+Forked chat ||| Ответвлённый чат
+Fork this chat once its turn finishes. ||| Ответвление станет доступно после завершения ответа.
+This chat can’t be forked. ||| Этот чат нельзя ответвить.
+Couldn’t fork this chat. ||| Не удалось ответвить чат.
+Cloud chats can’t be forked yet. Only chats that run on this computer can. ||| Облачные чаты пока нельзя ответвлять. Это доступно только чатам на этом компьютере.
+Compact context ||| Сжать контекст
+Roll back to here ||| Откатить до этого места
+Scroll to latest ||| Вниз к последнему
+Wait for this chat to finish, then send your edit. ||| Дождитесь окончания ответа, затем отправьте изменение.
+Finish or stop the chat before archiving ||| Завершите или остановите чат перед архивацией
+Finish or stop the chat before ending its session. ||| Завершите или остановите чат перед окончанием сессии.
+Couldn’t stop this response. ||| Не удалось остановить ответ.
+Couldn’t send. ||| Не удалось отправить.
+Couldn’t send. Your message is saved. ||| Не удалось отправить. Сообщение сохранено.
+Could not send. Your message is saved. ||| Не удалось отправить. Сообщение сохранено.
+Couldn’t send your message. ||| Не удалось отправить сообщение.
+Couldn’t send the queued message. ||| Не удалось отправить сообщение из очереди.
+Could not stop. ||| Не удалось остановить.
+That did not go through. Try again. ||| Не получилось. Попробуйте снова.
+Couldn’t connect. Try again. ||| Не удалось подключиться. Попробуйте снова.
+Couldn’t send. Try again. ||| Не удалось отправить. Попробуйте снова.
+Couldn’t reach Freebuff. Try again. ||| Не удалось связаться с Freebuff. Попробуйте снова.
+Session limit reached ||| Лимит сессии исчерпан
+Context used ||| Контекст использован
+Runs per repository ||| Запусков на репозиторий
+Attach ||| Прикрепить
+Add files ||| Добавить файлы
+Attach files ||| Прикрепить файлы
+Attach up to 5 images. ||| Прикрепите до 5 изображений.
+Attach up to eight images and five documents. ||| Прикрепите до восьми изображений и пяти документов.
+Attach up to eight smaller images and five documents. ||| Прикрепите до восьми изображений меньшего размера и пяти документов.
+Attach up to nine files at a time. ||| Прикрепляйте до девяти файлов за раз.
+Attach up to nine files, including up to eight smaller image previews. ||| Прикрепляйте до девяти файлов, включая до восьми уменьшенных изображений.
+Attached images ||| Прикреплённые изображения
+Attach image ||| Прикрепить изображение
+Attach a file ||| Прикрепить файл
+Upload a file ||| Загрузить файл
+Drop files here ||| Перетащите файлы сюда
+Couldn’t attach this file. ||| Не удалось прикрепить файл.
+Could not attach this file. ||| Не удалось прикрепить файл.
+Images can’t be attached right now. ||| Сейчас нельзя прикреплять изображения.
+An image didn’t upload. Try adding it again. ||| Изображение не загрузилось. Попробуйте добавить его снова.
+Choose files ||| Выбрать файлы
+Choose files totaling 100 MB or less. ||| Выберите файлы общим размером до 100 МБ.
+Choose up to 4,000 files per project. ||| Выберите до 4000 файлов на проект.
+Choose items ||| Выбрать элементы
+Drag the row to reorder ||| Перетащите строку, чтобы изменить порядок
+Move to New Window ||| Переместить в новое окно
+Rename Tab ||| Переименовать вкладку
+Export as Markdown… ||| Экспортировать как Markdown…
+Close Tab ||| Закрыть вкладку
+Mark as unread ||| Отметить как непрочитанное
+Find in chat ||| Найти в чате
+Next match ||| Следующее совпадение
+Previous match ||| Предыдущее совпадение
+No matches ||| Совпадений нет
+Quote ||| Цитата
+Reply ||| Ответ
+Copy ||| Копировать
+Good response ||| Хороший ответ
+Bad response ||| Плохой ответ
+Retry ||| Повторить
+Feedback ||| Отзыв
+Regenerate ||| Сгенерировать заново
+Continue generating ||| Продолжить генерацию
+Share chat ||| Поделиться чатом
+Share link ||| Поделиться ссылкой
+Public link ||| Публичная ссылка
+Private ||| Приватный
+People with access ||| Доступ у пользователей
+Link ||| Ссылка
+Copy link ||| Копировать ссылку
+Link copied ||| Ссылка скопирована
+Couldn’t copy the link. ||| Не удалось скопировать ссылку.
+Delete chat ||| Удалить чат
+Couldn’t delete this chat. ||| Не удалось удалить чат.
+Couldn’t rename this chat. ||| Не удалось переименовать чат.
+Couldn’t archive this chat. ||| Не удалось архивировать чат.
+Couldn’t restore this chat. ||| Не удалось восстановить чат.
+Couldn’t start that chat. Try again. ||| Не удалось начать этот чат. Попробуйте снова.
+Archived chat ||| Архивный чат
+Archived chats ||| Архивные чаты
+Chats ||| Чаты
+Chat options ||| Параметры чата
+Chat pane ||| Панель чата
+Chat layout ||| Макет чата
+Chat sources ||| Источники чата
+Choose a chat ||| Выберите чат
+Open chat ||| Открыть чат
+Could not open existing chats. Try again. ||| Не удалось открыть существующие чаты. Попробуйте снова.
+Couldn’t load chats ||| Не удалось загрузить чаты
+Couldn’t load your chats. Try again. ||| Не удалось загрузить ваши чаты. Попробуйте снова.
+Couldn’t open a chat to put that in. Open a chat and try again. ||| Не удалось найти чат для этого. Откройте чат и попробуйте снова.
+Couldn’t load everything you archived. ||| Не удалось загрузить весь архив.
+Couldn’t discard this saved message. Try again. ||| Не удалось удалить сохранённое сообщение. Попробуйте снова.
+Discard saved message ||| Удалить сохранённое сообщение
+Could not save your message. Free up browser storage and try again. ||| Не удалось сохранить сообщение. Освободите место в браузере и попробуйте снова.
+Could not save settings. Please try again. ||| Не удалось сохранить настройки. Попробуйте снова.
+Could not save your answer. ||| Не удалось сохранить ответ.
+That did not save. Try again. ||| Не удалось сохранить. Попробуйте снова.
+Saved ||| Сохранено
+No changes ||| Без изменений
+Changes ||| Изменения
+# --- Проекты, файлы, редактор, терминал и предпросмотр ---
+Projects ||| Проекты
+Project ||| Проект
+Projects ||| Проекты
+Project actions ||| Действия с проектом
+Project name ||| Название проекта
+New project ||| Новый проект
+Add project ||| Добавить проект
+Create project ||| Создать проект
+Archive project ||| Архивировать проект
+Archive project… ||| Архивировать проект…
+Couldn’t archive this project. ||| Не удалось архивировать проект.
+Couldn’t restore this project. ||| Не удалось восстановить проект.
+Couldn’t delete this project. ||| Не удалось удалить проект.
+Couldn’t rename this project. ||| Не удалось переименовать проект.
+Couldn’t copy this project. Try again. ||| Не удалось скопировать проект. Попробуйте снова.
+Couldn’t load projects. ||| Не удалось загрузить проекты.
+Couldn’t load this project. ||| Не удалось загрузить проект.
+Could not open the local project. ||| Не удалось открыть локальный проект.
+Could not create the project on this computer. Try again. ||| Не удалось создать проект на этом компьютере. Попробуйте снова.
+Couldn’t create the project. Try again. ||| Не удалось создать проект. Попробуйте снова.
+Couldn’t create project. Try again. ||| Не удалось создать проект. Попробуйте снова.
+Couldn’t start your project. Try again. ||| Не удалось запустить проект. Попробуйте снова.
+Couldn’t finish setup. Try again. ||| Не удалось завершить настройку. Попробуйте снова.
+Couldn’t load templates. ||| Не удалось загрузить шаблоны.
+Couldn’t load local chats. ||| Не удалось загрузить локальные чаты.
+Could not load local chats. ||| Не удалось загрузить локальные чаты.
+Could not create the database ||| Не удалось создать базу данных
+Could not create the storage bucket ||| Не удалось создать хранилище
+Could not delete that item ||| Не удалось удалить элемент
+Could not edit that item: item is not queued ||| Не удалось изменить элемент: его нет в очереди
+Could not reorder the queue ||| Не удалось изменить порядок очереди
+Could not prepare the Sites request ||| Не удалось подготовить запрос Sites
+Could not send the site preparation program ||| Не удалось отправить программу подготовки сайта
+Could not read the site files ||| Не удалось прочитать файлы сайта
+Couldn’t load sites ||| Не удалось загрузить сайты
+Could not load Sites. ||| Не удалось загрузить Sites.
+Couldn’t reach Sites ||| Не удалось связаться с Sites
+Couldn’t reach Sites. Check your connection and try again. ||| Не удалось связаться с Sites. Проверьте подключение и попробуйте снова.
+Couldn’t publish to ||| Не удалось опубликовать в
+Couldn’t reach Freebuff to publish. Check your connection and try again. ||| Не удалось связаться с Freebuff для публикации. Проверьте подключение и попробуйте снова.
+Couldn’t reach Desktop to read local branches. ||| Не удалось связаться с приложением для чтения локальных веток.
+Couldn’t reach the admin panel. Try again. ||| Не удалось связаться с панелью управления. Попробуйте снова.
+Couldn’t load Lab settings ||| Не удалось загрузить настройки лаборатории
+Couldn’t load Lab settings. ||| Не удалось загрузить настройки лаборатории.
+Couldn’t load artifacts ||| Не удалось загрузить артефакты
+Couldn’t load this file. ||| Не удалось загрузить этот файл.
+Couldn’t attach this file ||| Не удалось прикрепить этот файл
+Couldn’t open local folder. ||| Не удалось открыть локальную папку.
+Couldn’t open local folder. Please try again. ||| Не удалось открыть локальную папку. Попробуйте снова.
+Couldn’t open verification. Please try again. ||| Не удалось открыть проверку. Попробуйте снова.
+Couldn’t pause this session. Try again. ||| Не удалось поставить сессию на паузу. Попробуйте снова.
+Couldn’t push to GitHub. Try again. ||| Не удалось отправить в GitHub. Попробуйте снова.
+Couldn’t switch branches. ||| Не удалось переключить ветки.
+Couldn’t undo. ||| Не удалось отменить.
+Couldn’t redo. ||| Не удалось повторить.
+Couldn’t reload. Try again. ||| Не удалось перезагрузить. Попробуйте снова.
+Couldn’t check for updates ||| Не удалось проверить обновления
+Couldn’t check the Desktop connection. ||| Не удалось проверить связь с приложением.
+Couldn’t check agents. Try again. ||| Не удалось проверить агентов. Попробуйте снова.
+Couldn’t check where this chat runs. Try again. ||| Не удалось проверить, где работает этот чат. Попробуйте снова.
+Couldn’t update Discord status. Try again. ||| Не удалось обновить статус Discord. Попробуйте снова.
+Couldn’t update the queue ||| Не удалось обновить очередь
+Couldn’t update this connection ||| Не удалось обновить подключение
+Couldn’t end this chat’s session. Try again. ||| Не удалось завершить сессию этого чата. Попробуйте снова.
+Couldn’t pause this session. Try again. ||| Не удалось поставить сессию на паузу. Попробуйте снова.
+Couldn’t stop the mission. Your message is still queued. ||| Не удалось остановить задание. Ваше сообщение осталось в очереди.
+Could not end an archived project’s chat session ||| Не удалось завершить сессию чата архивного проекта
+Couldn’t send your feedback. Try again. ||| Не удалось отправить отзыв. Попробуйте снова.
+Couldn’t send ad report ||| Не удалось отправить отчёт о рекламе
+Couldn’t load ads. ||| Не удалось загрузить рекламу.
+Couldn’t load the selected campaign ||| Не удалось загрузить выбранную кампанию
+Couldn’t load Buffy’s suggestions. Reopen Buffy to retry or type a message. ||| Не удалось загрузить подсказки Buffy. Откройте Buffy заново или напишите сообщение.
+Couldn’t open a side chat. ||| Не удалось открыть боковой чат.
+Couldn’t open this PDF as an artifact. ||| Не удалось открыть этот PDF как артефакт.
+Couldn’t copy. Select the command and copy it manually. ||| Не удалось скопировать. Выделите команду и скопируйте вручную.
+Couldn’t load this media file. ||| Не удалось загрузить медиафайл.
+Couldn’t reach Community. Check your connection and try again. ||| Не удалось связаться с сообществом. Проверьте подключение и попробуйте снова.
+Could not reach Desktop. Reopen the hosted workspace and try again. ||| Не удалось связаться с приложением. Откройте рабочее пространство заново.
+Could not load this data. ||| Не удалось загрузить данные.
+Could not connect the local chat ||| Не удалось подключить локальный чат
+Could not update your address. Try again. ||| Не удалось обновить адрес. Попробуйте снова.
+Could not start publishing. ||| Не удалось начать публикацию.
+Invalid publish request ||| Некорректный запрос публикации
+Invalid Sites request ||| Некорректный запрос Sites
+Invalid upload response. Try again. ||| Некорректный ответ сервера. Попробуйте снова.
+Invalid deploy manifest ||| Некорректный манифест деплоя
+Something went wrong ||| Что-то пошло не так
+unknown error ||| неизвестная ошибка
+Unknown country: ||| Неизвестная страна:
+Files ||| Файлы
+File ||| Файл
+Files & design ||| Файлы и дизайн
+Files to add ||| Файлы для добавления
+Files on this computer aren’t touched. ||| Файлы на этом компьютере не изменяются.
+All files ||| Все файлы
+Open file ||| Открыть файл
+Download file ||| Скачать файл
+Binary file. ||| Бинарный файл.
+Folder ||| Папка
+Choose a folder ||| Выбрать папку
+Choose a local project ||| Выбрать локальный проект
+Loading… ||| Загрузка…
+Loading project… ||| Загрузка проекта…
+Loading projects… ||| Загрузка проектов…
+Loading preview… ||| Загрузка предпросмотра…
+Loading diff… ||| Загрузка изменений…
+Loading image ||| Загрузка изображения
+Loading PDF ||| Загрузка PDF
+Preparing worktree… ||| Подготовка рабочей копии…
+Preparing download… ||| Подготовка загрузки…
+Worktree ||| Рабочая копия
+Branch ||| Ветка
+Branches ||| Ветки
+Detached HEAD ||| Отделённый HEAD
+Merged ||| Объединено
+Conflict ||| Конфликт
+Breadcrumb ||| Навигационная цепочка
+Terminal ||| Терминал
+Terminals ||| Терминалы
+Command line ||| Командная строка
+Toggle terminal ||| Показать терминал
+Toggle files ||| Показать файлы
+Toggle right panel ||| Показать правую панель
+Toggle left sidebar ||| Показать левую панель
+Panels ||| Панели
+Shell ||| Оболочка
+Reconnecting terminal… ||| Переподключение терминала…
+Cloud terminal connection interrupted. Reconnect to try again. ||| Связь с облачным терминалом прервана. Переподключитесь.
+Cloud terminal connection timed out. Reconnect to continue. ||| Время ожидания облачного терминала истекло. Переподключитесь, чтобы продолжить.
+Cloud terminal disconnected. Reconnect to continue. ||| Облачный терминал отключён. Переподключитесь, чтобы продолжить.
+Open terminal ||| Открыть терминал
+New terminal ||| Новый терминал
+Close terminal ||| Закрыть терминал
+Cloud terminal ||| Облачный терминал
+Terminal ||| Терминал
+Browser ||| Браузер
+Browser ||| Браузер
+Refresh browser ||| Обновить браузер
+Back ||| Назад
+Forward ||| Вперёд
+Reload ||| Обновить
+Stop loading ||| Остановить загрузку
+Address ||| Адрес
+Address bar ||| Адресная строка
+Link address ||| Адрес ссылки
+Preview address ||| Адрес предпросмотра
+Open in browser ||| Открыть в браузере
+Open externally ||| Открыть снаружи
+Cloud browser ||| Облачный браузер
+The cloud browser ended. ||| Облачный браузер закрылся.
+Incognito ||| Инкогнито
+Allow pop-ups for Freebuff, then try again. ||| Разрешите всплывающие окна для Freebuff и попробуйте снова.
+Allow browser storage to keep your message through sign in. ||| Разрешите хранилище браузера, чтобы сообщение сохранилось после входа.
+App preview ||| Предпросмотр приложения
+Preview ||| Предпросмотр
+Reload preview ||| Обновить предпросмотр
+Preview address ||| Адрес предпросмотра
+Fit to window ||| По размеру окна
+Your app preview will appear here. ||| Здесь появится предпросмотр приложения.
+That page could not be opened. ||| Не удалось открыть страницу.
+The browser tabs changed. Please try again. ||| Вкладки браузера изменились. Попробуйте снова.
+Browser menu ||| Меню браузера
+Browser settings ||| Настройки браузера
+Browser data ||| Данные браузера
+Start browsing ||| Начать просмотр
+Canvas is unavailable. ||| Холст недоступен.
+Image ||| Изображение
+Images ||| Изображения
+Video ||| Видео
+Audio ||| Аудио
+Document ||| Документ
+Doc ||| Документ
+Sheet ||| Таблица
+Slides ||| Слайды
+Slide ||| Слайд
+Deck ||| Презентация
+Artifacts ||| Артефакты
+Artifact ||| Артефакт
+Artifacts in this chat ||| Артефакты в этом чате
+Artifact preview version is unavailable ||| Версия предпросмотра артефакта недоступна
+Artifact preview does not match the card ||| Предпросмотр артефакта не совпадает с карточкой
+New artifact ||| Новый артефакт
+Open as artifact ||| Открыть как артефакт
+Download artifact ||| Скачать артефакт
+Delete artifact ||| Удалить артефакт
+Freebuff Sites deployment manifest ||| Манифест развёртывания Freebuff Sites
+Cannot ` ||| Не удаётся `
+This file is unavailable. ||| Этот файл недоступен.
+This file is on the computer this chat runs on. ||| Этот файл находится на компьютере, где работает чат.
+Files over 512 KB can’t be copied ||| Файлы больше 512 КБ нельзя скопировать
+Its files can’t be copied. Its data can move to your own Convex. ||| Его файлы нельзя скопировать. Данные можно перенести в ваш Convex.
+Its files can’t be copied. Its data is in your own Convex ||| Его файлы нельзя скопировать. Данные находятся в вашем Convex.
+Download exceeds the 256 MB limit. Download a smaller folder or file. ||| Загрузка превышает лимит 256 МБ. Выберите папку или файл меньше.
+Could not download this file. Try again. ||| Не удалось скачать файл. Попробуйте снова.
+No changed lines. ||| Изменённых строк нет.
+No diff was saved for this file. ||| Изменения для этого файла не сохранены.
+This diff was too large to save with the response. ||| Изменения слишком большие, чтобы сохранить их с ответом.
+Plain-text diff ||| Текстовые изменения
+Files & design ||| Файлы и дизайн
+No files yet ||| Файлов пока нет
+Could not load this data. ||| Не удалось загрузить данные.
+Code and chat on your phone. ||| Код и чат на телефоне.
+# --- Сайты, публикация и домены ---
+Sites ||| Сайты
+Sites is temporarily unavailable. ||| Сайты временно недоступны.
+Site ||| Сайт
+Site environment ||| Среда сайта
+Manage site ||| Управлять сайтом
+Visit site ||| Открыть сайт
+Delete site ||| Удалить сайт
+Publish ||| Опубликовать
+Publishing ||| Публикация
+Publishing is unavailable ||| Публикация недоступна
+Deploying site ||| Публикация сайта
+Deployment ||| Развёртывание
+Deploy ||| Развернуть
+Custom domain ||| Свой домен
+Domains ||| Домены
+Hosting ||| Хостинг
+Hosting usage is being checked ||| Проверка использования хостинга
+Choose where to publish ||| Выберите, куда опубликовать
+Unpublished ||| Не опубликовано
+Not deployed ||| Не развёрнуто
+Published ||| Опубликовано
+Production deploy key ||| Ключ развёртывания для продакшена
+Lab preview ||| Предпросмотр лаборатории
+Lab preview sidebar ||| Панель предпросмотра лаборатории
+Website Builder ||| Конструктор сайтов
+Build a website ||| Создать сайт
+Landing pages ||| Лендинги
+Portfolio ||| Портфолио
+Blog ||| Блог
+Store ||| Магазин
+Dashboard ||| Панель
+Web app ||| Веб-приложение
+Website ||| Сайт
+Build with AI. Sign-in, databases, and publishing built in. ||| Создавайте с ИИ. Вход, базы данных и публикация уже встроены.
+Cloudflare could not start the built Worker ||| Cloudflare не смог запустить Worker
+Cloudflare did not confirm the deployment. ||| Cloudflare не подтвердил развёртывание.
+Cloudflare did not confirm the deployment. Publish again in 10 minutes ||| Cloudflare не подтвердил развёртывание. Опубликуйте снова через 10 минут
+Cloudflare failed while taking the deployment ||| Cloudflare не смог принять развёртывание
+Cloudflare is rate limiting deployments ||| Cloudflare ограничил частоту развёртываний
+Cloudflare rejected the deployment. ||| Cloudflare отклонил развёртывание.
+Cloudflare usage data was temporarily unavailable ||| Данные об использовании Cloudflare временно недоступны
+Cloudflare Workers configuration ||| Настройки Cloudflare Workers
+Freebuff could not find a supported website ||| Freebuff не нашёл поддерживаемый сайт
+Freebuff was interrupted before it recorded the deployment ||| Freebuff прервался до завершения развёртывания
+Freebuff Sites does not support the compatibility flags ||| Freebuff Sites не поддерживает флаги совместимости
+A site may contain at most 20,000 files ||| В сайте может быть не более 20 000 файлов
+Each site file may be at most ||| Каждый файл сайта может быть не больше
+Each site environment includes one database ||| Каждая среда сайта включает одну базу данных
+Invalid value ||| Некорректное значение
+Invalid JSON body ||| Некорректное тело JSON
+Invalid Sites request ||| Некорректный запрос Sites
+Invalid upload response. Try again. ||| Некорректный ответ загрузки. Попробуйте снова.
+Asset paths may be at most ||| Пути ресурсов могут быть не длиннее
+Assets must contain only public build output ||| Ресурсы должны содержать только публичный результат сборки
+Asset headers and redirects must be valid UTF-8 ||| Заголовки и перенаправления ресурсов должны быть в UTF-8
+Asset headers and redirects must each be at most ||| Заголовки и перенаправления ресурсов могут быть не длиннее
+Freebuff Sites deployment manifest ||| Манифест развёртывания Freebuff Sites
+# --- Задания, режимы, лаборатория, прочее ---
+Mission ||| Задание
+Missions ||| Задания
+Mission configuration ||| Настройки задания
+End mission ||| Завершить задание
+Dismiss mission ||| Скрыть задание
+Quests ||| Задания
+Tasks ||| Задачи
+Task ||| Задача
+Workflow ||| Рабочий процесс
+Workflows ||| Рабочие процессы
+Hooks ||| Хуки
+Hook ||| Хук
+Hooks and MCP servers, turned off ||| Хуки и MCP-серверы отключены
+Skills ||| Навыки
+Skill ||| Навык
+Subagent ||| Субагент
+Agents ||| Агенты
+Agent instructions ||| Инструкции агента
+Agent to-do list ||| Список дел агента
+Integrations ||| Интеграции
+Featured integrations ||| Популярные интеграции
+Explore more integrations ||| Другие интеграции
+All integrations ||| Все интеграции
+Search integrations ||| Поиск интеграций
+Extensions ||| Расширения
+Connector ||| Коннектор
+Connectors ||| Коннекторы
+Model Providers ||| Поставщики моделей
+Provider ||| Поставщик
+Coding agent and model ||| Агент и модель
+Coding agent ||| Агент для кода
+CLI ||| CLI
+Terminal ||| Терминал
+IDE ||| IDE
+Open tabs ||| Открытые вкладки
+App navigation ||| Навигация по приложению
+Developer tools ||| Инструменты разработчика
+Debug ||| Отладка
+Diagnostics ||| Диагностика
+Logs ||| Журналы
+Usage ||| Использование
+Activity ||| Активность
+Analytics ||| Аналитика
+Requests ||| Запросы
+API ||| API
+APIs ||| API
+Repositories ||| Репозитории
+Repository ||| Репозиторий
+Add repository ||| Добавить репозиторий
+Search repositories ||| Поиск репозиториев
+Runs per repository ||| Запусков на репозиторий
+Branch checked out in this local folder ||| Ветка выбрана в этой локальной папке
+Add repository first. ||| Сначала добавьте репозиторий.
+Add a repository first. ||| Сначала добавьте репозиторий.
+Add more sources to your project ||| Добавьте в проект больше источников
+Set up ||| Настроить
+Setup ||| Настройка
+Configuration ||| Конфигурация
+Environment ||| Среда
+Environment variables ||| Переменные среды
+Variables ||| Переменные
+Secrets ||| Секреты
+Encryption ||| Шифрование
+Database ||| База данных
+Databases ||| Базы данных
+Data ||| Данные
+Storage ||| Хранилище
+Backups ||| Резервные копии
+Restore ||| Восстановить
+Backup ||| Резервная копия
+Import ||| Импорт
+Export ||| Экспорт
+Upload ||| Загрузка
+Download ||| Скачивание
+Templates ||| Шаблоны
+Template ||| Шаблон
+Start from a template ||| Начать с шаблона
+How should we customize the template? ||| Как изменить шаблон?
+Design ||| Дизайн
+Logo ||| Логотип
+Brand ||| Бренд
+Your brand ||| Ваш бренд
+Colors ||| Цвета
+Typography ||| Типографика
+Gradients ||| Градиенты
+Animation ||| Анимация
+Wallpaper ||| Обои
+Background ||| Фон
+Upload this wallpaper before saving the theme. ||| Загрузите обои перед сохранением темы.
+No models are available for this harness yet. ||| Для этой среды пока нет доступных моделей.
+Choose a model that supports images. ||| Выберите модель с поддержкой изображений.
+Show all models ||| Показать все модели
+Hide other models ||| Скрыть остальные модели
+Model and reasoning ||| Модель и рассуждения
+Reasoning ||| Рассуждения
+Effort ||| Усилие
+Recommended ||| Рекомендуется
+Free and low-cost models ||| Бесплатные и недорогие модели
+Most capable for your hardest and longest-running tasks ||| Самый мощный для сложных и долгих задач
+Best for everyday, complex tasks ||| Лучше всего для повседневных сложных задач
+Efficient for routine tasks ||| Эффективен для рутинных задач
+More speed, reasoning, & capabilities ||| Больше скорости, рассуждений и возможностей
+Frontier models like GPT-6.1 Sol and more ||| Передовые модели, например GPT-6.1 Sol, и другое
+Claude Code ||| Claude Code
+Codex ||| Codex
+Cursor ||| Cursor
+Antigravity ||| Antigravity
+OpenAI ||| OpenAI
+Anthropic ||| Anthropic
+Google ||| Google
+Gemini ||| Gemini
+GPT ||| GPT
+Claude ||| Claude
+DeepSeek ||| DeepSeek
+Qwen ||| Qwen
+Kimi ||| Kimi
+Grok ||| Grok
+Mistral ||| Mistral
+Meta ||| Meta
+Llama ||| Llama
+Skill ||| Навык
+Features ||| Возможности
+Coming soon ||| Скоро
+Beta ||| Бета
+New ||| Новое
+New! ||| Новинка!
+Beta features ||| Бета-функции
+Labs ||| Лаборатории
+Lab settings ||| Настройки лаборатории
+Experiments ||| Эксперименты
+Feedback ||| Обратная связь
+Send feedback ||| Отправить отзыв
+What’s new ||| Что нового
+Changelog ||| Список изменений
+Release notes ||| Примечания к выпуску
+# --- Дни недели и месяцы ---
+Mon ||| Пн
+Tue ||| Вт
+Wed ||| Ср
+Thu ||| Чт
+Fri ||| Пт
+Sat ||| Сб
+Sun ||| Вс
+Monday ||| Понедельник
+Tuesday ||| Вторник
+Wednesday ||| Среда
+Thursday ||| Четверг
+Friday ||| Пятница
+Saturday ||| Суббота
+Sunday ||| Воскресенье
+January ||| Январь
+February ||| Февраль
+March ||| Март
+April ||| Апрель
+May ||| Май
+June ||| Июнь
+July ||| Июль
+August ||| Август
+September ||| Сентябрь
+October ||| Октябрь
+November ||| Ноябрь
+December ||| Декабрь
+Jan ||| Янв
+Feb ||| Фев
+Mar ||| Мар
+Apr ||| Апр
+Jun ||| Июн
+Jul ||| Июл
+Aug ||| Авг
+Sep ||| Сен
+Oct ||| Окт
+Nov ||| Ноя
+Dec ||| Дек
+Just now ||| Только что
+Today ||| Сегодня
+Yesterday ||| Вчера
+Last active ||| Последняя активность
+Last completed ||| Последний завершённый
+Last updated ||| Последнее обновление
+Created ||| Создано
+Updated ||| Обновлено
+Expired ||| Истекло
+Ending soon ||| Скоро закончится
+# --- Аккаунт, планы, промо, письма ---
+Sign in to Freebuff ||| Вход в Freebuff
+Sign in to continue ||| Войдите, чтобы продолжить
+Sign in with Google ||| Войти через Google
+Sign in with GitHub ||| Войти через GitHub
+Sign in with email ||| Войти по почте
+Continue with Google ||| Продолжить через Google
+Continue with GitHub ||| Продолжить через GitHub
+Continue with email ||| Продолжить по почте
+Email address ||| Адрес почты
+Enter your email ||| Введите почту
+Password ||| Пароль
+Forgot password? ||| Забыли пароль?
+Don’t have an account? ||| Нет аккаунта?
+Already have an account? ||| Уже есть аккаунт?
+Create account ||| Создать аккаунт
+By continuing, you agree to the Terms and Privacy Policy. ||| Продолжая, вы соглашаетесь с Условиями и Политикой конфиденциальности.
+Account settings ||| Настройки аккаунта
+Profile ||| Профиль
+Plan ||| Тариф
+Plan and billing ||| Тариф и оплата
+Your plan ||| Ваш тариф
+Change plan ||| Сменить тариф
+Cancel plan ||| Отменить тариф
+Manage plan ||| Управлять тарифом
+Current plan ||| Текущий тариф
+Upgrade plan ||| Сменить тариф
+Get Pro ||| Получить Pro
+Try Pro ||| Попробовать Pro
+Pro ||| Pro
+Free plan ||| Бесплатный тариф
+Free: uses none of your balance. ||| Бесплатно: баланс не расходуется.
+Uses your balance ||| Расходует баланс
+Balance ||| Баланс
+Your balance ||| Ваш баланс
+Session ||| Сессия
+Sessions ||| Сессии
+Auto-renew sessions ||| Автопродление сессий
+About Auto-renew sessions ||| Об автопродлении сессий
+Automatically start the next session ||| Автоматически начинать следующую сессию
+A running session's hours count down as its hour runs. ||| Часы сессии расходуются, пока она идёт.
+Bought hours and your plan bonus. Spent after your daily hours. ||| Купленные часы и бонус тарифа. Расходуются после дневных часов.
+Each site environment includes one database ||| Каждая среда сайта включает одну базу данных
+Referrals ||| Приглашения
+Referral ||| Приглашение
+Your referral link ||| Ваша ссылка для приглашений
+Give your friends unlimited free coding ||| Дайте друзьям безлимитный бесплатный код
+Earn rewards ||| Получайте награды
+Rewards ||| Награды
+Reward ||| Награда
+XP ||| Опыт
+Streak ||| Серия
+Days streak ||| Дней подряд
+Promo ||| Акция
+Promotion ||| Акция
+Offer ||| Предложение
+Special offer ||| Специальное предложение
+Limited time ||| Ограниченное время
+Claim ||| Получить
+Claim reward ||| Получить награду
+Promo code ||| Промокод
+Discount ||| Скидка
+Subscribe ||| Подписаться
+Subscriptions ||| Подписки
+Trial ||| Пробный период
+Early-user price ||| Цена для ранних пользователей
+Exclusive early-user plan ||| Эксклюзивный тариф для ранних пользователей
+Need help? ||| Нужна помощь?
+Contact support ||| Связаться с поддержкой
+Help ||| Помощь
+FAQ ||| Частые вопросы
+Documentation ||| Документация
+Terms of Service ||| Условия использования
+Privacy Policy ||| Политика конфиденциальности
+Cookie policy ||| Политика cookie
+Report abuse ||| Сообщить о нарушении
+Your data ||| Ваши данные
+Download your data ||| Скачать ваши данные
+Sign out of all devices ||| Выйти на всех устройствах
+Close account ||| Закрыть аккаунт
+I understand my plan ends immediately ||| Я понимаю, что тариф заканчивается сразу
+Delete account ||| Удалить аккаунт
+Are you sure? ||| Вы уверены?
+This cannot be undone. ||| Это нельзя отменить.
+Type to confirm ||| Введите для подтверждения
+Give feedback ||| Оставить отзыв
+Rate Freebuff ||| Оценить Freebuff
+Send ||| Отправить
+Thanks! ||| Спасибо!
+Thank you! ||| Спасибо!
+Added to your wallet. Thanks! ||| Добавлено в кошелёк. Спасибо!
+Perfect ||| Отлично
+Great ||| Отлично
+Nice ||| Хорошо
+OK ||| ОК
+Okay ||| Хорошо
+Yes ||| Да
+No ||| Нет
+Maybe later ||| Может быть, позже
+Remind me later ||| Напомнить позже
+Skip for now ||| Пропустить пока
+Go to settings ||| Перейти в настройки
+Open settings ||| Открыть настройки
+View all ||| Показать все
+View details ||| Подробности
+See more ||| Показать ещё
+See less ||| Скрыть
+Learn more ||| Узнать больше
+Read more ||| Читать далее
+Show more ||| Показать больше
+Show less ||| Показать меньше
+Show ||| Показать
+Hide ||| Скрыть
+Dismiss ||| Скрыть
+Close ||| Закрыть
+Next ||| Далее
+Back ||| Назад
+Skip ||| Пропустить
+Finish ||| Завершить
+Complete ||| Завершить
+Done ||| Готово
+Continue ||| Продолжить
+Save changes ||| Сохранить изменения
+Changes saved ||| Изменения сохранены
+Changes could not be saved in this browser. ||| Не удалось сохранить изменения в этом браузере.
+Appearance is still syncing. Please wait before editing. ||| Оформление ещё синхронизируется. Подождите перед изменением.
+Your brand ||| Ваш бренд
+Pick a color ||| Выберите цвет
+Default theme ||| Тема по умолчанию
+Custom theme ||| Своя тема
+Create theme ||| Создать тему
+Delete theme ||| Удалить тему
+Theme name ||| Название темы
+Premade themes ||| Готовые темы
+Unlock custom themes ||| Откройте свои темы
+Install Freebuff Desktop ||| Установить Freebuff Desktop
+Download for Windows ||| Скачать для Windows
+Download for macOS ||| Скачать для macOS
+Download for Linux ||| Скачать для Linux
+Windows 64-bit ||| Windows 64-бит
+Windows Arm64 ||| Windows Arm64
+Apple Silicon ||| Apple Silicon
+Mac Intel ||| Mac Intel
+Linux .deb ||| Linux .deb
+Linux AppImage ||| Linux AppImage
+Other platforms ||| Другие платформы
+System requirements ||| Системные требования
+What’s included ||| Что входит
+Compare plans ||| Сравнить тарифы
+Frequently asked questions ||| Частые вопросы
+Is it free? ||| Это бесплатно?
+How does it work? ||| Как это работает?
+Get help ||| Получить помощь
+Status ||| Статус
+System status ||| Статус системы
+All systems operational ||| Все системы работают
+Service status ||| Статус сервисов
+Incident ||| Инцидент
+Maintenance ||| Обслуживание
+'@
+
+$webTranslatorText = @'
+/* ru-freebuff: перевод веб-интерфейса Freebuff (hosted workspace).
+   Код выполняется в preload-скрипте окна. Он не меняет структуру страницы,
+   а переводит текстовые узлы и атрибуты по словарю. */
+(function () {
+  'use strict';
+  try {
+  var DICT = /*__DICT__*/{};
+  var RX = [
+    [/^Get (\d+)x usage for \$([\d.]+)$/, 'Получить в $1 раз больше за $$$2'],
+    [/^Upgrade for (\d+)x more usage$/, 'Больше использования в $1 раз'],
+    [/^Upgrade to (.+)$/, 'Перейти на $1'],
+    [/^(\d+)x more premium usage$/, 'В $1 раз больше премиум-использования'],
+    [/^Daily hours: (.+)$/, 'Часы за день: $1'],
+    [/^Daily hours balance$/, 'Баланс часов за день'],
+    [/^(\d+) of (\d+) remaining$/, 'Осталось $1 из $2'],
+    [/^(\d+) left of today's (\d+)$/, 'Осталось $1 из $2 на сегодня'],
+    [/^(\d+) days? to go$/, 'Осталось $1 дн.'],
+    [/^(\d+) hours? on one project$/, '$1 ч. на один проект'],
+    [/^Upgrade for more usage$/, 'Больше использования'],
+    [/^Get started with (.+)$/, 'Начало работы: $1']
+  ];
+  var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+  var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1, TEXTAREA: 1, NOSCRIPT: 1, SVG: 1, MATH: 1, CANVAS: 1, TEMPLATE: 1 };
+  var started = false;
+
+  function has(obj, key) {
+    return Object.prototype.hasOwnProperty.call(obj, key);
+  }
+
+  function translateCore(core) {
+    if (has(DICT, core)) return DICT[core];
+    for (var i = 0; i < RX.length; i++) {
+      var re = RX[i][0];
+      if (re.test(core)) {
+        var out = core.replace(re, RX[i][1]);
+        if (out !== core) return out;
+      }
+    }
+    return null;
+  }
+
+  function translateValue(raw) {
+    if (typeof raw !== 'string' || !raw) return null;
+    var m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    if (!m) return null;
+    var core = m[2];
+    if (!core) return null;
+    var hit = translateCore(core);
+    if (hit === null) return null;
+    return m[1] + hit + m[3];
+  }
+
+  function skipElement(el) {
+    if (!el || el.nodeType !== 1) return true;
+    if (SKIP_TAGS[el.tagName]) return true;
+    if (el.isContentEditable) return true;
+    if (el.getAttribute && el.getAttribute('translate') === 'no') return true;
+    if (el.classList && el.classList.contains('notranslate')) return true;
+    return false;
+  }
+
+  function translateTextNode(node) {
+    if (!node || node.nodeType !== 3) return;
+    var parent = node.parentElement;
+    if (skipElement(parent)) return;
+    var next = translateValue(node.nodeValue);
+    if (next !== null && next !== node.nodeValue) node.nodeValue = next;
+  }
+
+  function translateAttrs(el) {
+    if (!el || el.nodeType !== 1) return;
+    for (var i = 0; i < ATTRS.length; i++) {
+      var name = ATTRS[i];
+      var val = el.getAttribute(name);
+      if (!val) continue;
+      var next = translateValue(val);
+      if (next !== null && next !== val) el.setAttribute(name, next);
+    }
+    if (el.tagName === 'INPUT') {
+      var type = (el.getAttribute('type') || '').toLowerCase();
+      if (type === 'button' || type === 'submit' || type === 'reset') {
+        var v = el.value;
+        var nv = translateValue(v);
+        if (nv !== null && nv !== v) el.value = nv;
+      }
+    }
+  }
+
+  var QUEUE = [];
+  var scheduled = false;
+
+  function flush() {
+    scheduled = false;
+    var items = QUEUE;
+    QUEUE = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      try {
+        if (it.kind === 'text') translateTextNode(it.node);
+        else if (it.kind === 'el') { translateTree(it.node); }
+        else if (it.kind === 'attr') translateAttrs(it.node);
+      } catch (e) { /* страница могла перерисоваться */ }
+    }
+  }
+
+  function schedule(item) {
+    QUEUE.push(item);
+    if (QUEUE.length > 4000) QUEUE.shift();
+    if (!scheduled) {
+      scheduled = true;
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(flush);
+      else setTimeout(flush, 16);
+    }
+  }
+
+  function translateTree(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { translateTextNode(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    if (root.nodeType === 1) {
+      if (skipElement(root)) return;
+      translateAttrs(root);
+    }
+    // Числовые константы NodeFilter: 1 = элемент, 4 = текст, 1 = принять, 2 = отклонить.
+    var walker = document.createTreeWalker(root, 5, {
+      acceptNode: function (n) {
+        if (n.nodeType === 1) return skipElement(n) ? 2 : 1;
+        return 1;
+      }
+    });
+    var node = walker.nextNode();
+    while (node) {
+      if (node.nodeType === 3) translateTextNode(node);
+      else if (node.nodeType === 1) translateAttrs(node);
+      node = walker.nextNode();
+    }
+  }
+
+  function start() {
+    if (started) return;
+    started = true;
+    // Первый проход после загрузки DOM и первичной отрисовки React.
+    setTimeout(function () {
+      try { translateTree(document.documentElement); } catch (e) { /* ignore */ }
+    }, 600);
+    setTimeout(function () {
+      try { translateTree(document.documentElement); } catch (e) { /* ignore */ }
+    }, 2500);
+
+    try {
+      var mo = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var m = mutations[i];
+          if (m.type === 'characterData') {
+            schedule({ kind: 'text', node: m.target });
+          } else if (m.type === 'attributes') {
+            schedule({ kind: 'attr', node: m.target });
+          } else if (m.type === 'childList') {
+            for (var j = 0; j < m.addedNodes.length; j++) {
+              var n = m.addedNodes[j];
+              if (n.nodeType === 3) schedule({ kind: 'text', node: n });
+              else if (n.nodeType === 1) schedule({ kind: 'el', node: n });
+            }
+          }
+        }
+      });
+      mo.observe(document.documentElement || document, {
+        childList: true, subtree: true, characterData: true, attributes: true,
+        attributeFilter: ATTRS
+      });
+    } catch (e) { /* ignore */ }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+  } catch (e) { /* переводчик не должен ломать окно */ }
+})();
+'@
+
+$asarPatchNodeJs = @'
+// Патчит app.asar: добавляет переводчик веб-интерфейса в electron/hosted-preload.cjs.
+// Аргументы: <app.asar> <файл словаря> <файл переводчика> <файл резервной копии asar>
+// Вывод: STATE=applied | STATE=already | STATE=locked | STATE=error:<текст>
+'use strict';
+const fs = require('fs');
+const crypto = require('crypto');
+const vm = require('vm');
+
+const [asarPath, dictPath, translatorPath, backupPath] = process.argv.slice(2);
+const START = '/* === ru-freebuff: начало локализации веб-интерфейса === */';
+const END = '/* === ru-freebuff: конец локализации веб-интерфейса === */';
+const VER = '/* ru-freebuff: web-translator v2 */';
+
+function state(s) { console.log('STATE=' + s); }
+
+function parseAsar(buf) {
+  const headerSize = buf.readUInt32LE(4);
+  const jsonSize = buf.readUInt32LE(12);
+  const header = JSON.parse(buf.slice(16, 16 + jsonSize).toString('utf8'));
+  const base = 8 + headerSize;
+  return { header, base };
+}
+
+function entryFor(header, rel) {
+  let node = header;
+  for (const part of rel.split('/')) node = node.files[part];
+  return node;
+}
+
+function buildPreload(orig, dictText, translatorTemplate) {
+  const dict = Object.create(null);
+  for (const line of dictText.split(/\r?\n/)) {
+    if (!line || line.startsWith('#')) continue;
+    const i = line.indexOf(' ||| ');
+    if (i < 0) continue;
+    const k = line.slice(0, i).trim();
+    const v = line.slice(i + 5).trim();
+    if (!k || !v) continue;
+    if (dict[k] === undefined) dict[k] = v;
+  }
+  if (!translatorTemplate.includes('/*__DICT__*/{}')) throw new Error('нет метки словаря');
+  const translator = translatorTemplate.replace('/*__DICT__*/{}', JSON.stringify(dict));
+  let base = orig;
+  const oldStart = base.indexOf(START);
+  if (oldStart >= 0) {
+    const oldEnd = base.indexOf(END, oldStart);
+    if (oldEnd >= 0) base = base.slice(0, oldStart) + base.slice(oldEnd + END.length);
+  }
+  // Точка с запятой обязательна: оригинальный preload кончается на "}))" без неё.
+  const code = base.replace(/\s+$/, '') + '\r\n;\r\n' + START + '\r\n' + translator + '\r\n' + VER + '\r\n' + END + '\r\n';
+  new vm.Script(code, { filename: 'hosted-preload.cjs' });
+  return code;
+}
+
+try {
+  const buf = fs.readFileSync(asarPath);
+  const { header, base } = parseAsar(buf);
+  const targetRel = 'electron/hosted-preload.cjs';
+  const target = entryFor(header, targetRel);
+  if (!target) { state('error:нет hosted-preload.cjs'); process.exit(1); }
+  const origPreload = buf.slice(base + Number(target.offset), base + Number(target.offset) + Number(target.size)).toString('utf8');
+  if (origPreload.includes(START) && origPreload.includes(VER)) { state('already'); process.exit(0); }
+
+  const dictText = fs.readFileSync(dictPath, 'utf8');
+  const translatorTemplate = fs.readFileSync(translatorPath, 'utf8');
+  const newPreload = Buffer.from(buildPreload(origPreload, dictText, translatorTemplate), 'utf8');
+
+  // Все файлы в порядке их смещений в asar.
+  const entries = [];
+  (function walk(node, rel) {
+    for (const [name, child] of Object.entries(node.files || {})) {
+      const p = rel ? rel + '/' + name : name;
+      if (child.files) walk(child, p);
+      else entries.push({ path: p, node: child });
+    }
+  })(header, '');
+  entries.sort((a, b) => Number(a.node.offset) - Number(b.node.offset));
+
+  let offset = 0;
+  const parts = [];
+  for (const { path: rel, node } of entries) {
+    let data;
+    if (rel === targetRel) {
+      data = newPreload;
+    } else {
+      const start = base + Number(node.offset);
+      data = buf.slice(start, start + Number(node.size));
+    }
+    node.size = data.length;
+    node.offset = String(offset);
+    if (node.integrity && node.integrity.algo === 'sha256') {
+      node.integrity.hash = crypto.createHash('sha256').update(data).digest('hex');
+    }
+    offset += data.length;
+    parts.push(data);
+  }
+
+  const json = Buffer.from(JSON.stringify(header), 'utf8');
+  const pad = (4 - ((json.length + 4) % 4)) % 4;
+  const headerPickleSize = 4 + 4 + json.length + pad;
+  const out = Buffer.alloc(8 + headerPickleSize + offset);
+  out.writeUInt32LE(4, 0);
+  out.writeUInt32LE(headerPickleSize, 4);
+  out.writeUInt32LE(headerPickleSize - 4, 8);
+  out.writeUInt32LE(json.length, 12);
+  json.copy(out, 16);
+  let pos = 8 + headerPickleSize;
+  for (const part of parts) { part.copy(out, pos); pos += part.length; }
+
+  // Резервная копия исходного asar (один раз).
+  if (!fs.existsSync(backupPath)) {
+    fs.mkdirSync(require('path').dirname(backupPath), { recursive: true });
+    fs.writeFileSync(backupPath, buf);
+  }
+
+  const tmp = asarPath + '.ru-new';
+  fs.writeFileSync(tmp, out);
+  try {
+    fs.renameSync(tmp, asarPath);
+    state('applied');
+  } catch (e) {
+    try { fs.unlinkSync(tmp); } catch (e2) {}
+    if (e.code === 'EPERM' || e.code === 'EBUSY' || e.code === 'EACCES') { state('locked'); process.exit(3); }
+    state('error:' + e.code); process.exit(1);
+  }
+} catch (e) {
+  state('error:' + (e && e.message ? e.message : String(e)));
+  process.exit(1);
+}
+'@
+
+function Invoke-AsarPatch {
+    param([string]$NodeExe, [string]$NodeJsFile, [string]$AppAsar, [string]$DictFile, [string]$TranslatorFile, [string]$BackupAsar)
+
+    $output = & $NodeExe $NodeJsFile $AppAsar $DictFile $TranslatorFile $BackupAsar 2>&1
+    $line = $output | Where-Object { $_ -match '^STATE=' } | Select-Object -Last 1
+    $state = 'error:нет ответа'
+    if ($line) { $state = $line.ToString().Substring(6) }
+    return $state
+}
+
+function Invoke-WebLocalization {
+    param([string]$Resources, [string]$BackupDir)
+
+    $asarPath = Join-Path $Resources 'app.asar'
+    if (-not (Test-Path -LiteralPath $asarPath)) {
+        Write-Host "  пропущено (нет app.asar)" -ForegroundColor DarkGray
+        return $false
+    }
+    $nodeExe = Join-Path $Resources 'node\node.exe'
+    if (-not (Test-Path -LiteralPath $nodeExe)) {
+        Write-Host "  пропущено (нет node.exe)" -ForegroundColor DarkGray
+        return $false
+    }
+    $tmpDir = Join-Path $env:TEMP ('ru-freebuff-' + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
+    try {
+        $dictFile = Join-Path $tmpDir 'web_dict.txt'
+        $transFile = Join-Path $tmpDir 'web_translator.js'
+        $nodeJsFile = Join-Path $tmpDir 'asar_patch_node.js'
+        [System.IO.File]::WriteAllText($dictFile, $webDictText, $utf8NoBom)
+        [System.IO.File]::WriteAllText($transFile, $webTranslatorText, $utf8NoBom)
+        [System.IO.File]::WriteAllText($nodeJsFile, $asarPatchNodeJs, $utf8NoBom)
+        if (-not (Test-Path -LiteralPath $BackupDir)) {
+            New-Item -ItemType Directory -Path $BackupDir -Force | Out-Null
+        }
+        $backupAsar = Join-Path $BackupDir 'app.asar.orig'
+
+        $state = Invoke-AsarPatch -NodeExe $nodeExe -NodeJsFile $nodeJsFile -AppAsar $asarPath -DictFile $dictFile -TranslatorFile $transFile -BackupAsar $backupAsar
+        if ($state -eq 'already') {
+            Write-Host "  веб-интерфейс уже переведён" -ForegroundColor DarkGray
+            return $false
+        }
+        if ($state -eq 'applied') {
+            Write-Host "  веб-интерфейс переведён (app.asar обновлён)" -ForegroundColor Green
+            if (-not (Get-Process -Name 'Freebuff' -ErrorAction SilentlyContinue)) {
+                $exe = Join-Path (Split-Path $Resources -Parent) 'Freebuff.exe'
+                if (Test-Path -LiteralPath $exe) {
+                    Start-Process -FilePath $exe
+                    Write-Host "  Freebuff запущен." -ForegroundColor Green
+                }
+            }
+            return $true
+        }
+        if ($state -ne 'locked') {
+            Write-Host "  ошибка перевода веб-интерфейса: $state" -ForegroundColor Red
+            return $false
+        }
+
+        Write-Host "  Freebuff запущен и держит app.asar." -ForegroundColor Yellow
+        Write-Host "  Закрываю Freebuff, чтобы применить перевод..." -ForegroundColor Yellow
+        try { Get-Process -Name 'Freebuff' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue } catch { }
+        $deadline = (Get-Date).AddSeconds(40)
+        $closed = $false
+        while ((Get-Date) -lt $deadline) {
+            Start-Sleep -Milliseconds 500
+            if (-not (Get-Process -Name 'Freebuff' -ErrorAction SilentlyContinue)) { $closed = $true; break }
+            try { Get-Process -Name 'Freebuff' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue } catch { }
+        }
+        if (-not $closed) {
+            Write-Host "  не удалось закрыть Freebuff. Закройте его вручную и запустите скрипт снова." -ForegroundColor Red
+            return $false
+        }
+        Start-Sleep -Milliseconds 1500
+        $state = Invoke-AsarPatch -NodeExe $nodeExe -NodeJsFile $nodeJsFile -AppAsar $asarPath -DictFile $dictFile -TranslatorFile $transFile -BackupAsar $backupAsar
+        if ($state -eq 'already' -or $state -eq 'applied') {
+            Write-Host "  веб-интерфейс переведён (app.asar обновлён)" -ForegroundColor Green
+            $exe = Join-Path (Split-Path $Resources -Parent) 'Freebuff.exe'
+            if (Test-Path -LiteralPath $exe) {
+                Start-Process -FilePath $exe
+                Write-Host "  Freebuff запущен." -ForegroundColor Green
+            }
+            return $true
+        }
+        Write-Host "  не удалось применить перевод: $state" -ForegroundColor Red
+        return $false
+    } finally {
+        Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+$changedFiles = 0
+
+Write-Host "Freebuff Desktop: $resources"
+Write-Host "1/2 Интерфейс и сервер (штатные файлы)..."
+
+$uiFiles = @()
+if (Test-Path -LiteralPath $shippedUiDir) {
+    $uiFiles = Get-ChildItem -LiteralPath $shippedUiDir -Filter 'index-*.js' -File
+}
+foreach ($uiFile in $uiFiles) {
+    if (Update-JsStrings -Path $uiFile.FullName) { $changedFiles++ }
+}
+if (Update-JsStrings -Path $shippedOrchestrator) { $changedFiles++ }
+
+Write-Host "2/2 Загруженные hot-bundle обновления..."
+if (Test-Path -LiteralPath $bundlesRoot) {
+    $bundleDirs = Get-ChildItem -LiteralPath $bundlesRoot -Directory | Where-Object {
+        Test-Path -LiteralPath (Join-Path $_.FullName 'orchestrator.js')
+    }
+    foreach ($bundle in $bundleDirs) {
+        $bundleOrchestrator = Join-Path $bundle.FullName 'orchestrator.js'
+        $marker = '/* ru-freebuff: localized UI is served from shipped resources */'
+        $raw = $utf8NoBom.GetString([System.IO.File]::ReadAllBytes($bundleOrchestrator))
+        if ($raw.Contains($marker)) {
+            Write-Host "  уже отключён: $($bundle.Name)" -ForegroundColor DarkGray
+            continue
+        }
+        # Подписанный hot-bundle проверяется по хэшу. Комментарий делает его
+        # недействительным, чтобы при следующем запуске приложение взяло
+        # переведённые штатные файлы из resources\orchestrator\ui.
+        [System.IO.File]::AppendAllText($bundleOrchestrator, "`n" + $marker + "`n", $utf8NoBom)
+        Write-Host "  помечен для отключения: $($bundle.Name)" -ForegroundColor Yellow
+        $changedFiles++
+    }
+}
+
+Write-Host "3/3 Веб-интерфейс (app.asar)..."
+if (Invoke-WebLocalization -Resources $resources -BackupDir $backupDir) { $changedFiles++ }
+
+Write-Host ""
+if ($changedFiles -gt 0) {
+    Write-Host "Готово. Изменено файлов: $changedFiles." -ForegroundColor Green
+    Write-Host "Резервные копии: $backupDir"
+    Write-Host "Если Freebuff не открылся сам, полностью закройте и снова запустите его."
+} else {
+    Write-Host "Изменений нет: перевод уже установлен." -ForegroundColor Yellow
+}
