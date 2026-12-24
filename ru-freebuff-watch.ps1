@@ -2,7 +2,7 @@
 # Сторож перевода: проверяет app.asar Freebuff Desktop.
 # Если обновление Freebuff сбросило перевод, запускает ru-freebuff.ps1.
 #
-#   -InstallTask  — добавить задачу планировщика Windows (каждые 3 минуты)
+#   -InstallTask  — добавить задачу планировщика Windows (раз в сутки)
 #   -RemoveTask   — удалить задачу
 
 param(
@@ -21,10 +21,10 @@ if ($InstallTask) {
         exit 1
     }
     $tr = 'powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $watchPath + '"'
-    & schtasks.exe /Create /F /SC MINUTE /MO 3 /TN $taskName /TR $tr | Out-Null
+    & schtasks.exe /Create /F /SC DAILY /MO 1 /TN $taskName /TR $tr | Out-Null
     if ($LASTEXITCODE -eq 0) {
-        Write-Host "Автоповтор включён: задача '$taskName' проверяет перевод каждые 3 минуты." -ForegroundColor Green
-        Write-Host "После обновления Freebuff перевод вернётся сам в течение ~3 минут."
+        Write-Host "Автоповтор включён: задача '$taskName' проверяет перевод раз в сутки." -ForegroundColor Green
+        Write-Host "После обновления Freebuff перевод вернётся сам (в течение суток)."
         exit 0
     }
     Write-Host "Не удалось создать задачу планировщика." -ForegroundColor Red
