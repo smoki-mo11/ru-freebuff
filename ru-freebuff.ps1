@@ -3516,6 +3516,26 @@ This proposal is no longer on offer. ||| Это предложение боль�
 This proposal is already being accepted. ||| Это предложение уже принимается.
 
 # --- Настройки: ревизия 3 ---
+Start dictation ||| Начать диктовку
+Stop dictation ||| Остановить диктовку
+Dictate ||| Диктовка
+Listening ||| Слушаю
+Listening… ||| Слушаю…
+Transcribing… ||| Распознаю…
+Transcribing, then sending ||| Распознаю и отправляю
+Transcribing ||| Распознаю
+Waiting for microphone permission ||| Жду разрешения на микрофон
+Cancel transcription ||| Отменить распознавание
+Cancel microphone request ||| Отменить запрос микрофона
+Click into the text you want to dictate into, then choose Dictate again. ||| Нажмите в текст, куда нужно вставить диктовку, и снова выберите «Диктовку».
+Listening… speak, then stop to insert the text. ||| Слушаю… говорите, потом остановите, чтобы вставить текст.
+Microphone access was denied. Allow microphone access in your browser or system settings, then try again. ||| Доступ к микрофону запрещён. Разрешите микрофон в браузере или параметрах системы и попробуйте снова.
+No microphone was found. Connect a microphone and try again. ||| Микрофон не найден. Подключите микрофон и попробуйте снова.
+The microphone is unavailable. Check whether another app is using it. ||| Микрофон недоступен. Проверьте, не использует ли его другое приложение.
+Dictation needs microphone access in a supported browser or the desktop app. ||| Для диктовки нужен доступ к микрофону в поддерживаемом браузере или приложении.
+No audio was recorded. Please try again. ||| Звук не записан. Попробуйте снова.
+The microphone stopped working. Please try dictating again. ||| Микрофон перестал работать. Попробуйте начать диктовку снова.
+Dictation failed. Please try again. ||| Не удалось распознать речь. Попробуйте снова.
 Buffy reminders Buffy could not run ||| Напоминания Buffy (Buffy не смогла запуститься)
 month ||| мес.
 Buy ||| Купить
@@ -3756,7 +3776,47 @@ const vm = require('vm');
 const [asarPath, dictPath, translatorPath, backupPath] = process.argv.slice(2);
 const START = '/* === ru-freebuff: начало локализации веб-интерфейса === */';
 const END = '/* === ru-freebuff: конец локализации веб-интерфейса === */';
-const VER = '/* ru-freebuff: web-translator v5 */';
+const VER = '/* ru-freebuff: web-translator v6 */';
+const MENU_REL = 'electron/companion/menu.cjs';
+const MENU_MARK = '/* ru-freebuff: companion menu ru */';
+// Перевод правой кнопки питомца Buffy (родное меню Electron, не веб).
+const MENU_PAIRS = [
+  ["idle: 'is idle', greeting: 'says hi', poked: 'is idle', dragged: 'is idle',", "idle: 'без дела', greeting: 'здоровается', poked: 'без дела', dragged: 'без дела',"],
+  ["thinking: 'is thinking', working: 'is working', running: 'is running a command', waiting: 'is waiting',", "thinking: 'думает', working: 'работает', running: 'выполняет команду', waiting: 'ждёт',"],
+  ["'needs-you': 'needs you', question: 'has a question', done: 'is done', celebrate: 'is celebrating',", "'needs-you': 'нужен вам', question: 'есть вопрос', done: 'закончил', celebrate: 'празднует',"],
+  ["stuck: 'is stuck', asleep: 'is asleep',", "stuck: 'застрял', asleep: 'спит',"],
+  ["const SLEEP_LABELS = [[5, '5 min'], [10, '10 min'], [30, '30 min'], [0, 'Never']]", "const SLEEP_LABELS = [[5, '5 мин'], [10, '10 мин'], [30, '30 мин'], [0, 'Никогда']]"],
+  ["const PRESENCE_LABELS = [['lively', 'Lively'], ['quiet', 'Quiet'], ['paused', 'Paused']]", "const PRESENCE_LABELS = [['lively', 'Активный'], ['quiet', 'Тихий'], ['paused', 'На паузе']]"],
+  ["STATUS_FOR_STATE[view.state] ?? 'is idle'", "STATUS_FOR_STATE[view.state] ?? 'без дела'"],
+  ["label: a.label, click: () => actions.answer(a.id, view.requestId ?? null)", "label: ({ Approve: 'Одобрить', Deny: 'Отклонить', Allow: 'Разрешить', 'Always allow': 'Разрешать всегда' }[a.label] ?? a.label), click: () => actions.answer(a.id, view.requestId ?? null)"],
+  ["label: 'Skip the intro',", "label: 'Пропустить знакомство',"],
+  ["label: 'Hide companion',", "label: 'Скрыть питомца',"],
+  ["label: 'Fall asleep after',", "label: 'Засыпать через',"],
+  ["toggle('Celebrate milestones', 'celebrate'),", "toggle('Отмечать достижения', 'celebrate'),"],
+  ["toggle('Sound when Freebuff needs you', 'sound'),", "toggle('Звук, когда вы нужны Freebuff', 'sound'),"],
+  ["toggle('Bounce the Dock icon when Freebuff needs you', 'badge')", "toggle('Подпрыгивать значку Dock, когда вы нужны Freebuff', 'badge')"],
+  ["toggle(`${view.shortcutLabel ?? '⌥Space'} shortcut`, 'shortcut'),", "toggle(`Горячая клавиша ${view.shortcutLabel ?? '⌥Space'}`, 'shortcut'),"],
+  ["label: 'Microphone',", "label: 'Микрофон',"],
+  ["label: 'System default',", "label: 'По умолчанию (система)',"],
+  ["'is not available here' : 'is taken by another app'", "'недоступно здесь' : 'занято другим приложением'"],
+  ["label: 'Following windows is not available here',", "label: 'Следование за окнами здесь недоступно',"],
+  ["label: 'Follow windows again',", "label: 'Снова следовать за окнами',"],
+  ["label: 'Open Freebuff',", "label: 'Открыть Freebuff',"],
+  ["label: 'Quit Freebuff',", "label: 'Выйти из Freebuff',"],
+];
+
+function buildMenu(orig) {
+  let code = orig;
+  let n = 0;
+  for (const [from, to] of MENU_PAIRS) {
+    if (code.includes(to)) { n++; continue; }
+    if (code.includes(from)) { code = code.split(from).join(to); n++; }
+  }
+  if (n === 0) return null;
+  if (!code.includes(MENU_MARK)) code = code.replace(/\s+$/, '') + '\r\n' + MENU_MARK + '\r\n';
+  new vm.Script(code, { filename: 'companion/menu.cjs' });
+  return Buffer.from(code, 'utf8');
+}
 
 function state(s) { console.log('STATE=' + s); }
 
@@ -3806,7 +3866,14 @@ try {
   const target = entryFor(header, targetRel);
   if (!target) { state('error:нет hosted-preload.cjs'); process.exit(1); }
   const origPreload = buf.slice(base + Number(target.offset), base + Number(target.offset) + Number(target.size)).toString('utf8');
-  if (origPreload.includes(START) && origPreload.includes(VER)) { state('already'); process.exit(0); }
+  const menuEntry = entryFor(header, MENU_REL);
+  let newMenuBuf = null;
+  if (menuEntry) {
+    const ms = base + Number(menuEntry.offset);
+    const origMenu = buf.slice(ms, ms + Number(menuEntry.size)).toString('utf8');
+    if (!(origMenu.includes(MENU_MARK) && origMenu.includes('Скрыть питомца'))) newMenuBuf = buildMenu(origMenu);
+  }
+  if (origPreload.includes(START) && origPreload.includes(VER) && !newMenuBuf) { state('already'); process.exit(0); }
 
   const dictText = fs.readFileSync(dictPath, 'utf8');
   const translatorTemplate = fs.readFileSync(translatorPath, 'utf8');
@@ -3829,6 +3896,8 @@ try {
     let data;
     if (rel === targetRel) {
       data = newPreload;
+    } else if (rel === MENU_REL && newMenuBuf) {
+      data = newMenuBuf;
     } else {
       const start = base + Number(node.offset);
       data = buf.slice(start, start + Number(node.size));

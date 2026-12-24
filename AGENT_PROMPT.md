@@ -33,10 +33,10 @@
    Появится задача планировщика `ru-freebuff-autoupdate` (проверка каждые 3 минуты).
 5. Проверь результат (без запуска лишних действий):
    ```powershell
-   # в app.asar должен быть маркер переводчика v5
+   # в app.asar должен быть маркер переводчика v6
    $asar = Join-Path $env:LOCALAPPDATA 'Programs\@codebufffreebuff-desktop\resources\app.asar'
    $t = [System.Text.Encoding]::GetEncoding(28591).GetString([System.IO.File]::ReadAllBytes($asar))
-   if ($t.Contains('/* ru-freebuff: web-translator v5 */')) { 'OK: перевод применён' } else { 'ОШИБКА: маркера нет' }
+   if ($t.Contains('/* ru-freebuff: web-translator v6 */')) { 'OK: перевод применён' } else { 'ОШИБКА: маркера нет' }
    # задача автоповтора должна существовать
    schtasks.exe /Query /TN ru-freebuff-autoupdate
    ```
@@ -56,7 +56,7 @@
 2. Добавь новые пары `EN ||| RU` в конец `$webDictText` (до закрывающей строки `'@`).
    Ключ должен точно совпадать с текстом на экране; пробелы по краям не важны.
 3. Подними версию переводчика: в `ru-freebuff.ps1` и `ru-freebuff-watch.ps1` замени
-   `web-translator v5` на следующую версию (например `v6`) — иначе приложение не обновит перевод.
+   `web-translator v6` на следующую версию (например `v7`) — иначе приложение не обновит перевод.
 4. Скопируй изменённый `ru-freebuff.ps1` в папку репозитория и при желании предложи пользователю
    запушить изменения на GitHub (только с его согласия).
 5. Снова запусти `ru-freebuff.ps1` (шаг 3) и проверь маркер новой версии.
