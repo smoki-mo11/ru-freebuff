@@ -47,7 +47,7 @@ $asar = Join-Path $resources 'app.asar'
 if (-not (Test-Path -LiteralPath $asar)) { exit 0 }
 
 $latin1 = [System.Text.Encoding]::GetEncoding(28591)
-$marker = '/* ru-freebuff: web-translator v3 */'
+$marker = '/* ru-freebuff: web-translator v4 */'
 
 function Test-Patched {
     $bytes = [System.IO.File]::ReadAllBytes($asar)

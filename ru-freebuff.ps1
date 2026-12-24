@@ -2755,6 +2755,765 @@ Your verification is waiting for you to finish it. ||| Ваша проверка
 Your wallet hours balance is not available yet. ||| Баланс часов кошелька пока недоступен.
 Yours ||| Ваше
 Zero tolerance ||| Нулевая терпимость
+
+# --- Настройки: ревизия 2 (вкладки настроек, подсказки, динамические строки) ---
+Companions ||| Компаньоны
+Billing ||| Оплата
+on this Mac ||| на этом Mac
+on this PC ||| на этом ПК
+on this computer ||| на этом компьютере
+About Worktrees ||| О рабочих копиях
+Removing a worktree commits its changes to its chat’s branch, and opening the chat brings it back. Freebuff removes one on its own after its chat sits idle for two weeks. Sizes count dependencies shared with other copies in full, so removing one can free less. ||| Удаление рабочей копии сохраняет её изменения в ветку чата, а открытие чата возвращает её. Freebuff сам удаляет копию после двух недель простоя чата. Размеры считают общие зависимости целиком, поэтому удаление может освободить меньше места.
+1 day ||| 1 день
+3 days ||| 3 дня
+7 days ||| 7 дней
+1 week ||| 1 неделя
+2 weeks ||| 2 недели
+Chats that finish ||| Завершённые чаты
+Questions from Freebuff ||| Вопросы от Freebuff
+Buffy reminders ||| Напоминания Buffy
+Buffy could not run ||| (Buffy не смогла запуститься)
+Streak reminders ||| Напоминания о серии
+This is the country I'm in, and I'm not using a VPN, proxy or iCloud Private Relay. If my connection is in a different country, my account may be set to that country's access. ||| Я нахожусь в этой стране и не использую VPN, прокси или iCloud Private Relay. Если моё подключение из другой страны, доступ к аккаунту может быть установлен по этой стране.
+Country calling code ||| Код страны
+Mobile number ||| Номер телефона
+Send code ||| Отправить код
+These choose which sponsors you see in Freebuff. They stay with Freebuff and are never sent to ad networks. Change or clear any of them; your reward hours are kept. ||| Они определяют, каких спонсоров вы видите в Freebuff. Данные хранятся в Freebuff и никогда не передаются в рекламные сети. Измените или очистите их — награды в часах сохранятся.
+Your answers to Freebuff's quick questions. They choose which sponsors you see in Freebuff, stay with Freebuff and are never sent to ad networks. ||| Ваши ответы на быстрые вопросы Freebuff. Они определяют, каких спонсоров вы видите в Freebuff, хранятся в Freebuff и никогда не передаются в рекламные сети.
+About Profile answers ||| Об ответах профиля
+Russia ||| Россия
+Show answers ||| Показать ответы
+Verify country ||| Подтвердить страну
+Refer friends to unlock themes ||| Приглашайте друзей, чтобы открыть темы
+Reach a 7-day streak to unlock ||| Достигните серии 7 дней, чтобы открыть
+Streak Fire preset ||| Тема «Огненная серия»
+Dark preset ||| Тёмная тема
+Light preset ||| Светлая тема
+OG Shine preset ||| Тема OG Shine
+Alpine preset ||| Тема «Альпы»
+Dune preset ||| Тема «Дюна»
+Tide preset ||| Тема «Прилив»
+Blossom preset ||| Тема «Цветение»
+Orbit preset ||| Тема «Орбита»
+After rain preset ||| Тема «После дождя»
+Ember preset ||| Тема «Уголёк»
+Kanagawa preset ||| Тема «Канагава»
+Aurora preset ||| Тема «Аврора»
+Violet hour preset ||| Тема «Фиолетовый час»
+Phosphor preset ||| Тема «Фосфор»
+Mirage preset ||| Тема «Мираж»
+Nebula preset ||| Тема «Туманность»
+Frost preset ||| Тема «Мороз»
+Paper preset ||| Тема «Бумага»
+Carbon preset ||| Тема «Уголь»
+Peach preset ||| Тема «Персик»
+Midnight preset ||| Тема «Полночь»
+Lilac preset ||| Тема «Сирень»
+Dusk preset ||| Тема «Сумерки»
+Seafoam preset ||| Тема «Морская пена»
+Graphite preset ||| Тема «Графит»
+Daybreak preset ||| Тема «Рассвет»
+Sherbet preset ||| Тема «Щербет»
+About Hours ||| О часах
+About Activity ||| Об активности
+About Last 7 days ||| О последних 7 днях
+About lifetime tokens ||| О токенах за всё время
+About the saving ||| Об экономии
+About cached tokens ||| О токенах из кэша
+Input and output tokens on Freebuff models, since your first message. ||| Входные и выходные токены на моделях Freebuff с вашего первого сообщения.
+What these tokens would have cost using Claude Code, at API prices. ||| Сколько эти токены стоили бы в Claude Code по ценам API.
+Included in input tokens. ||| Учитываются во входных токенах.
+Lifetime tokens ||| Токенов за всё время
+Peak day ||| Пиковый день
+Current streak ||| Текущая серия
+Longest streak ||| Самая длинная серия
+Active days ||| Активные дни
+Total tokens ||| Всего токенов
+Read from cache ||| Прочитано из кэша
+Last 7 days ||| Последние 7 дней
+Last 30 days ||| Последние 30 дней
+left of ||| из
+months ||| мес.
+wallet bonus each month ||| бонуса в кошелёк каждый месяц
+Share your year ||| Поделиться итогами года
+Sharing is unavailable right now ||| Сейчас поделиться нельзя
+Drawing your card… ||| Рисуем карточку…
+The card could not be drawn ||| Не удалось нарисовать карточку
+Recent totals are taking too long to load. ||| Итоги загружаются слишком долго.
+Lifetime tokens are taking too long to load. ||| Токены за всё время загружаются слишком долго.
+Freebuff models only. ||| Только модели Freebuff.
+Free sessions are used first. ||| Сначала расходуются бесплатные сессии.
+Free sessions today ||| Бесплатные сессии сегодня
+Plan sessions today ||| Сессии тарифа сегодня
+Premium sessions today ||| Премиум-сессии сегодня
+This billing period ||| Этот расчётный период
+This billing period ends ||| Расчётный период заканчивается
+Freebuff is unlimited, as long as you don't run too many agents at the same time. ||| Freebuff безлимитный, если не запускать слишком много агентов одновременно.
+Wallet hours ||| Часы кошелька
+Starter plan ||| Тариф Starter
+Plus plan ||| Тариф Plus
+Pro plan ||| Тариф Pro
+You are on a special rate: your plan keeps its larger monthly bonus for as long as you stay subscribed. New plans come with less, and if yours ends this rate is gone for good. ||| У вас особая цена: тариф сохраняет увеличенный месячный бонус, пока вы подписаны. У новых тарифов бонус меньше, а если ваш тариф закончится, эта цена пропадёт навсегда.
+You are on a special rate: your plan keeps today's monthly bonus for as long as you stay subscribed. New subscribers get less, and if your plan ends this rate is gone for good. ||| У вас особая цена: тариф сохраняет сегодняшний месячный бонус, пока вы подписаны. У новых подписчиков бонус меньше, а если ваш тариф закончится, эта цена пропадёт навсегда.
+We could not check your discount. Reload Billing to try again. ||| Не удалось проверить скидку. Перезагрузите раздел «Оплата» и повторите.
+About Cards ||| О картах
+About Claude Code ||| О Claude Code
+About authentication ||| Об аутентификации
+Claude Code signs you in with your Claude subscription (`claude setup-token`), on this computer or in a short-lived Cloud VM. Freebuff stores the long-lived token encrypted. Your own Claude Code login is left as it is. ||| Claude Code входит через вашу подписку Claude (`claude setup-token`) на этом компьютере или в кратковременной облачной виртуальной машине. Freebuff хранит долгосрочный токен в зашифрованном виде. Ваш собственный вход в Claude Code не меняется.
+Sign in with your OpenAI account. Your plan runs Codex, and its models run the Freebuff agent too. Requests use your plan’s limits, not your Freebuff hours. While an API key is saved, Codex uses the key. ||| Войдите через аккаунт OpenAI. Ваш тариф запускает Codex, а его модели работают и в агенте Freebuff. Запросы используют лимиты тарифа, а не часы Freebuff. Если сохранён ключ API, Codex использует его.
+An Anthropic API key runs Claude Code, and its models also run the Freebuff agent under API providers. Saving one replaces a subscription sign-in. ||| Ключ Anthropic API запускает Claude Code, а его модели также работают в агенте Freebuff среди поставщиков API. Сохранение ключа заменяет вход по подписке.
+An OpenAI API key runs Codex, and its models also run the Freebuff agent under API providers. While one is saved, Codex uses it instead of your sign-in. ||| Ключ OpenAI API запускает Codex, а его модели также работают в агенте Freebuff среди поставщиков API. Пока ключ сохранён, Codex использует его вместо входа по аккаунту.
+Saved on this computer and shared by Desktop and the CLI. Requests go straight to your provider, which bills you; tasks on your own key are ad-free. Auto-run and hosted research tools are unavailable on your own key. ||| Сохраняется на этом компьютере и используется в приложении и CLI. Запросы идут напрямую вашему поставщику, и он выставляет счёт; задачи на своём ключе без рекламы. Автозапуск и встроенные инструменты исследования недоступны на своём ключе.
+Saved with your Freebuff account for Cloud chats. Your provider bills you and no Freebuff hours are used. Keys never enter the Cloud VM, transcripts or traces. ||| Сохраняется в аккаунте Freebuff для облачных чатов. Счёт выставляет ваш поставщик, а часы Freebuff не расходуются. Ключи никогда не попадают в облачную ВМ, расшифровки и журналы.
+Spent · last 7 days ||| Потрачено · за 7 дней
+Spent · last 30 days ||| Потрачено · за 30 дней
+Spent · 30d ||| Потрачено · 30 дн.
+Set up with your agent ||| Настройка с помощью агента
+Enter a valid dollar amount. ||| Введите сумму в долларах.
+Enter a monthly limit above $0. ||| Введите месячный лимит больше $0.
+Refill when API credits fall below your threshold. Saving with automatic top-up enabled authorizes charges to your saved card, up to this monthly ceiling. ||| Пополнение, когда кредиты API опускаются ниже порога. Сохранение с включённым автопополнением разрешает списания с вашей карты до этого месячного предела.
+Set up Developer API credits on web. ||| Пополните кредиты API на сайте.
+Shared across all API keys ||| Общее для всех ключей API
+No requests in the last ||| Нет запросов за последние
+days. ||| дн.
+Funds held for requests in progress, already excluded from your available balance. Unused funds return when the request settles. ||| Средства, удержанные для выполняющихся запросов; они уже не входят в доступный баланс. Неиспользованные средства вернутся после завершения запроса.
+Enter this code on the sign-in page. Freebuff saves the sign-in when you approve it. ||| Введите этот код на странице входа. Freebuff сохранит вход после вашего подтверждения.
+New requests are blocked. ||| Новые запросы заблокированы.
+About the startup script ||| О стартовом скрипте
+Run once in each new Cloud chat workspace before the agent starts. Existing workspaces are unchanged. Failed scripts are retried; use an idempotent command. ||| Запускается один раз в новом облачном рабочем пространстве чата до старта агента. Существующие пространства не меняются. Неудачные скрипты повторяются; используйте идемпотентную команду.
+Secret name ||| Имя секрета
+Secret value ||| Значение секрета
+Value ||| Значение
+NAME ||| ИМЯ
+No secrets yet. ||| Секретов пока нет.
+Loading secrets… ||| Загрузка секретов…
+Project secrets ||| Секреты проекта
+Cloud project settings ||| Настройки облачного проекта
+About project secrets ||| О секретах проекта
+Environment variables for every chat in this project: its commands, terminals and dev server, and the app’s .env.local when Git ignores it. Freebuff keeps them sealed and never shows a value again. Chats get a change on their next turn. ||| Переменные окружения для каждого чата в проекте: его команд, терминалов и сервера разработки, а также .env.local приложения, если Git его игнорирует. Freebuff хранит их в тайне и больше не показывает значения. Чаты получат изменения со следующего хода.
+Search skills ||| Поиск навыков
+Account skills ||| Навыки аккаунта
+Installed skills ||| Установленные навыки
+Upload a SKILL.md, or a .zip with its supporting files ||| Загрузите SKILL.md или .zip с нужными файлами
+Synced across web and Desktop. Available in every project. Create skills or paste instructions from a SKILL.md. Save changes to apply them on the next turn. Disabled skills stay in your library. ||| Синхронизируется между сайтом и приложением. Доступно в каждом проекте. Создавайте навыки или вставляйте инструкции из SKILL.md. Сохраните изменения, чтобы применить их со следующего хода. Отключённые навыки остаются в библиотеке.
+Toggle changes ||| Показать изменения
+Toggle browser ||| Показать браузер
+Open project ||| Открыть проект
+Show keyboard shortcuts ||| Показать горячие клавиши
+Next chat needing attention ||| Следующий чат, требующий внимания
+Go to last tab ||| Перейти к последней вкладке
+Close tab ||| Закрыть вкладку
+Settle thread ||| Завершить чат
+Next tab ||| Следующая вкладка
+Previous tab ||| Предыдущая вкладка
+Reopen closed tab ||| Открыть закрытую вкладку
+Stop agent ||| Остановить агента
+Find next ||| Найти следующее
+Find previous ||| Найти предыдущее
+Close other tabs ||| Закрыть другие вкладки
+Open side chat ||| Открыть боковой чат
+Pin or unpin chat ||| Закрепить или открепить чат
+Mark chat unread ||| Отметить чат непрочитанным
+Copy chat link ||| Копировать ссылку на чат
+Reserved by your browser. Try adding another modifier. ||| Занято браузером. Добавьте другой модификатор.
+Reserved for editing or system navigation. ||| Занято для редактирования или системной навигации.
+Include Command or Control with a key. ||| Добавьте Command или Control к клавише.
+These settings could not be saved. ||| Не удалось сохранить эти настройки.
+Then run ||| Затем выполните
+in your project ||| в вашем проекте
+Afghanistan ||| Афганистан
+Åland Islands ||| Аландские о-ва
+Albania ||| Албания
+Algeria ||| Алжир
+American Samoa ||| Американское Самоа
+Andorra ||| Андорра
+Angola ||| Ангола
+Anguilla ||| Ангилья
+Antigua & Barbuda ||| Антигуа и Барбуда
+Argentina ||| Аргентина
+Armenia ||| Армения
+Aruba ||| Аруба
+Ascension Island ||| о-в Вознесения
+Australia ||| Австралия
+Austria ||| Австрия
+Azerbaijan ||| Азербайджан
+Bahamas ||| Багамы
+Bahrain ||| Бахрейн
+Bangladesh ||| Бангладеш
+Barbados ||| Барбадос
+Belarus ||| Беларусь
+Belgium ||| Бельгия
+Belize ||| Белиз
+Benin ||| Бенин
+Bermuda ||| Бермудские о-ва
+Bhutan ||| Бутан
+Bolivia ||| Боливия
+Bosnia & Herzegovina ||| Босния и Герцеговина
+Botswana ||| Ботсвана
+Brazil ||| Бразилия
+British Indian Ocean Territory ||| Британская территория в Индийском океане
+British Virgin Islands ||| Виргинские о-ва (Великобритания)
+Brunei ||| Бруней
+Bulgaria ||| Болгария
+Burkina Faso ||| Буркина-Фасо
+Burundi ||| Бурунди
+Cambodia ||| Камбоджа
+Cameroon ||| Камерун
+Canada ||| Канада
+Cape Verde ||| Кабо-Верде
+Caribbean Netherlands ||| Бонэйр, Синт-Эстатиус и Саба
+Cayman Islands ||| о-ва Кайман
+Central African Republic ||| Центрально-Африканская Республика
+Chad ||| Чад
+Chile ||| Чили
+China ||| Китай
+Christmas Island ||| о-в Рождества
+Cocos (Keeling) Islands ||| Кокосовые о-ва
+Colombia ||| Колумбия
+Comoros ||| Коморы
+Congo - Brazzaville ||| Конго - Браззавиль
+Congo - Kinshasa ||| Конго - Киншаса
+Cook Islands ||| о-ва Кука
+Costa Rica ||| Коста-Рика
+Côte d’Ivoire ||| Кот-д’Ивуар
+Croatia ||| Хорватия
+Cuba ||| Куба
+Curaçao ||| Кюрасао
+Cyprus ||| Кипр
+Czechia ||| Чехия
+Denmark ||| Дания
+Djibouti ||| Джибути
+Dominica ||| Доминика
+Dominican Republic ||| Доминиканская Республика
+Ecuador ||| Эквадор
+Egypt ||| Египет
+El Salvador ||| Сальвадор
+Equatorial Guinea ||| Экваториальная Гвинея
+Eritrea ||| Эритрея
+Estonia ||| Эстония
+Eswatini ||| Эсватини
+Ethiopia ||| Эфиопия
+Falkland Islands ||| Фолклендские о-ва
+Faroe Islands ||| Фарерские о-ва
+Fiji ||| Фиджи
+Finland ||| Финляндия
+France ||| Франция
+French Guiana ||| Французская Гвиана
+French Polynesia ||| Французская Полинезия
+Gabon ||| Габон
+Gambia ||| Гамбия
+Georgia ||| Грузия
+Germany ||| Германия
+Ghana ||| Гана
+Gibraltar ||| Гибралтар
+Greece ||| Греция
+Greenland ||| Гренландия
+Grenada ||| Гренада
+Guadeloupe ||| Гваделупа
+Guam ||| Гуам
+Guatemala ||| Гватемала
+Guernsey ||| Гернси
+Guinea ||| Гвинея
+Guinea-Bissau ||| Гвинея-Бисау
+Guyana ||| Гайана
+Haiti ||| Гаити
+Honduras ||| Гондурас
+Hong Kong SAR China ||| Гонконг (САР)
+Hungary ||| Венгрия
+Iceland ||| Исландия
+India ||| Индия
+Indonesia ||| Индонезия
+Iran ||| Иран
+Iraq ||| Ирак
+Ireland ||| Ирландия
+Isle of Man ||| о-в Мэн
+Israel ||| Израиль
+Italy ||| Италия
+Jamaica ||| Ямайка
+Japan ||| Япония
+Jersey ||| Джерси
+Jordan ||| Иордания
+Kazakhstan ||| Казахстан
+Kenya ||| Кения
+Kiribati ||| Кирибати
+Kosovo ||| Косово
+Kuwait ||| Кувейт
+Kyrgyzstan ||| Киргизия
+Laos ||| Лаос
+Latvia ||| Латвия
+Lebanon ||| Ливан
+Lesotho ||| Лесото
+Liberia ||| Либерия
+Libya ||| Ливия
+Liechtenstein ||| Лихтенштейн
+Lithuania ||| Литва
+Luxembourg ||| Люксембург
+Macao SAR China ||| Макао (САР)
+Madagascar ||| Мадагаскар
+Malawi ||| Малави
+Malaysia ||| Малайзия
+Maldives ||| Мальдивы
+Mali ||| Мали
+Malta ||| Мальта
+Marshall Islands ||| Маршалловы о-ва
+Martinique ||| Мартиника
+Mauritania ||| Мавритания
+Mauritius ||| Маврикий
+Mayotte ||| Майотта
+Mexico ||| Мексика
+Micronesia ||| Микронезия
+Moldova ||| Молдова
+Monaco ||| Монако
+Mongolia ||| Монголия
+Montenegro ||| Черногория
+Montserrat ||| Монтсеррат
+Morocco ||| Марокко
+Mozambique ||| Мозамбик
+Myanmar (Burma) ||| Мьянма (Бирма)
+Namibia ||| Намибия
+Nauru ||| Науру
+Nepal ||| Непал
+Netherlands ||| Нидерланды
+New Caledonia ||| Новая Каледония
+New Zealand ||| Новая Зеландия
+Nicaragua ||| Никарагуа
+Niger ||| Нигер
+Nigeria ||| Нигерия
+Niue ||| Ниуэ
+Norfolk Island ||| о-в Норфолк
+North Korea ||| Северная Корея
+North Macedonia ||| Северная Македония
+Northern Mariana Islands ||| Северные Марианские о-ва
+Norway ||| Норвегия
+Oman ||| Оман
+Pakistan ||| Пакистан
+Palau ||| Палау
+Palestinian Territories ||| Палестинские территории
+Panama ||| Панама
+Papua New Guinea ||| Папуа — Новая Гвинея
+Paraguay ||| Парагвай
+Peru ||| Перу
+Philippines ||| Филиппины
+Poland ||| Польша
+Portugal ||| Португалия
+Puerto Rico ||| Пуэрто-Рико
+Qatar ||| Катар
+Réunion ||| Реюньон
+Romania ||| Румыния
+Rwanda ||| Руанда
+Samoa ||| Самоа
+San Marino ||| Сан-Марино
+São Tomé & Príncipe ||| Сан-Томе и Принсипи
+Saudi Arabia ||| Саудовская Аравия
+Senegal ||| Сенегал
+Serbia ||| Сербия
+Seychelles ||| Сейшельские о-ва
+Sierra Leone ||| Сьерра-Леоне
+Singapore ||| Сингапур
+Sint Maarten ||| Синт-Мартен
+Slovakia ||| Словакия
+Slovenia ||| Словения
+Solomon Islands ||| Соломоновы о-ва
+Somalia ||| Сомали
+South Africa ||| Южно-Африканская Республика
+South Korea ||| Южная Корея
+South Sudan ||| Южный Судан
+Spain ||| Испания
+Sri Lanka ||| Шри-Ланка
+St. Barthélemy ||| Сен-Бартелеми
+St. Helena ||| о-в Св. Елены
+St. Kitts & Nevis ||| Сент-Китс и Невис
+St. Lucia ||| Сент-Люсия
+St. Martin ||| Сен-Мартен
+St. Pierre & Miquelon ||| Сен-Пьер и Микелон
+St. Vincent & Grenadines ||| Сент-Винсент и Гренадины
+Sudan ||| Судан
+Suriname ||| Суринам
+Svalbard & Jan Mayen ||| Шпицберген и Ян-Майен
+Sweden ||| Швеция
+Switzerland ||| Швейцария
+Syria ||| Сирия
+Taiwan ||| Тайвань
+Tajikistan ||| Таджикистан
+Tanzania ||| Танзания
+Thailand ||| Таиланд
+Timor-Leste ||| Восточный Тимор
+Togo ||| Того
+Tokelau ||| Токелау
+Tonga ||| Тонга
+Trinidad & Tobago ||| Тринидад и Тобаго
+Tristan da Cunha ||| Тристан-да-Кунья
+Tunisia ||| Тунис
+Türkiye ||| Турция
+Turkmenistan ||| Туркменистан
+Turks & Caicos Islands ||| Тёркс и Кайкос
+Tuvalu ||| Тувалу
+U.S. Virgin Islands ||| Виргинские о-ва (США)
+Uganda ||| Уганда
+Ukraine ||| Украина
+United Arab Emirates ||| ОАЭ
+United Kingdom ||| Великобритания
+United States ||| США
+Uruguay ||| Уругвай
+Uzbekistan ||| Узбекистан
+Vanuatu ||| Вануату
+Vatican City ||| Ватикан
+Venezuela ||| Венесуэла
+Vietnam ||| Вьетнам
+Wallis & Futuna ||| Уоллис и Футуна
+Western Sahara ||| Западная Сахара
+Yemen ||| Йемен
+Zambia ||| Замбия
+Zimbabwe ||| Зимбабве
+
+# --- Строки из основного словаря (веб) ---
+Couldn’t open Freebuff ||| Не удалось открыть Freebuff
+Open browser again ||| Открыть браузер снова
+Continue in browser ||| Продолжить в браузере
+Copy sign-in link ||| Копировать ссылку для входа
+Could not copy the link. ||| Не удалось скопировать ссылку.
+Could not start sign-in. ||| Не удалось начать вход.
+Could not start sign-in — Freebuff’s local service is not responding. Restart the app. ||| Не удалось начать вход — локальная служба Freebuff не отвечает. Перезапустите приложение.
+Freebuff couldn’t open your browser. Copy the sign-in link and paste it into your browser. ||| Freebuff не смог открыть браузер. Скопируйте ссылку для входа и вставьте её в браузер.
+Freebuff took too long to load on this connection. ||| Freebuff слишком долго загружается при этом подключении.
+Freebuff’s servers didn’t answer this computer in time. Check your connection, then try again. ||| Серверы Freebuff не ответили этому компьютеру вовремя. Проверьте подключение и повторите попытку.
+This computer couldn’t look up Freebuff’s servers. Check your internet connection, VPN or DNS settings. ||| Компьютер не смог найти серверы Freebuff. Проверьте подключение к интернету, настройки VPN и DNS.
+Something on this computer or network, such as a proxy or an antivirus web shield, is intercepting Freebuff’s secure connection. ||| Что-то на этом компьютере или в сети — например, прокси или веб-щит антивируса — перехватывает защищённое соединение Freebuff.
+Your Desktop sign-in has expired. Sign out, then sign in again. ||| Срок входа в приложение истёк. Выйдите из аккаунта и войдите снова.
+Loading Freebuff ||| Загрузка Freebuff
+Report the issue ||| Сообщить о проблеме
+By continuing, you agree to the ||| Продолжая, вы соглашаетесь с
+and ||| и
+Native workspace unavailable ||| Локальное рабочее пространство недоступно
+connection failed ||| не удалось подключиться
+Opening your saved workspace took too long. ||| Открытие сохранённого рабочего пространства заняло слишком много времени.
+Minimize window ||| Свернуть окно
+Minimize ||| Свернуть
+Maximize window ||| Развернуть окно
+Maximize ||| Развернуть
+Restore window ||| Восстановить окно
+After rain ||| После дождя
+Alpine ||| Альпы
+Aurora ||| Аврора
+Blossom ||| Цветение
+Carbon ||| Карбон
+Daybreak ||| Рассвет
+Dune ||| Дюна
+Dusk ||| Сумерки
+Ember ||| Уголёк
+Frost ||| Мороз
+Graphite ||| Графит
+Kanagawa ||| Канагава
+Lilac ||| Сирень
+Midnight ||| Полночь
+Mirage ||| Мираж
+Nebula ||| Туманность
+Orbit ||| Орбита
+Paper ||| Бумага
+Peach ||| Персик
+Phosphor ||| Фосфор
+Seafoam ||| Морская пена
+Sherbet ||| Щербет
+Tide ||| Прилив
+Violet hour ||| Фиолетовый час
+Blue Fire ||| Синий огонь
+Blue Streak ||| Синяя молния
+Gold Fire ||| Золотой огонь
+Gold Streak ||| Золотая молния
+Orange Fire ||| Оранжевый огонь
+Plasma Fire ||| Плазменный огонь
+Plasma Streak ||| Плазменная молния
+Rainbow Fire ||| Радужный огонь
+Rainbow Streak ||| Радужная молния
+Streak Fire ||| Огненная молния
+White Fire ||| Белый огонь
+White Streak ||| Белая молния
+Theme IDs must be unique. ||| Идентификаторы тем должны быть уникальными.
+Custom theme IDs must start with custom-. ||| Идентификаторы пользовательских тем должны начинаться с custom-.
+The selected custom theme is missing from your theme collection. ||| Выбранная пользовательская тема отсутствует в вашей коллекции тем.
+Import wallpaper bytes into the local image library before saving this theme. ||| Импортируйте изображение обоев в локальную библиотеку изображений перед сохранением этой темы.
+Use a six-digit hex color, such as #759e58. ||| Используйте шестизначный шестнадцатеричный цвет, например #759e58.
+Use an imported PNG, JPEG or WebP image, a bundled wallpaper, or a gradient. ||| Используйте импортированное изображение PNG, JPEG или WebP, встроенные обои или градиент.
+1M context ||| Контекст 1M
+Deep reasoning ||| Глубокое рассуждение
+Fast and light ||| Быстрая и лёгкая
+Strong all-around ||| Сильная универсальная
+Strong reasoning ||| Сильные рассуждения
+Smart & Fast ||| Умная и быстрая
+Fastest ||| Самая быстрая
+Fast ||| Быстрая
+Queue ||| Очередь
+Anthropic's most intelligent model ||| Самая умная модель Anthropic
+Google flagship ||| Флагман Google
+Upstage flagship ||| Флагман Upstage
+Via CrofAI ||| Через CrofAI
+Novita route — evaluation only ||| Маршрут Novita — только оценка
+Stealth model. May change or be withdrawn without notice. ||| Скрытая модель. Может измениться или быть отключена без предупреждения.
+Runs on DeepSeek’s own API. ||| Работает на собственном API DeepSeek.
+Falls back when busy ||| Переключается при занятости
+Anonymous provider retains prompts ||| Анонимный провайдер сохраняет запросы
+May use data for AI training ||| Может использовать данные для обучения ИИ
+Limited-time trial ||| Временный пробный доступ
+Promotional ||| Акция
+Temporary price. It goes up when the promotion ends. ||| Временная цена. Она вырастет после окончания акции.
+1 per day ||| 1 в день
+2 per day ||| 2 в день
+A promotional price that goes up when the promotion ends. Open with a US connection or a paid plan. One session a day on every plan. ||| Рекламная цена, которая вырастет после окончания акции. Открывайте через подключение из США или с платным планом. Одна сессия в день на любом плане.
+Included with a paid plan (Pro on limited access). Two sessions a day on every plan. ||| Входит в платный план (Pro при ограниченном доступе). Две сессии в день на любом плане.
+If its provider is down, DeepSeek V4.1 Flash answers for the rest of the session. ||| Если провайдер недоступен, до конца сессии будет отвечать DeepSeek V4.1 Flash.
+On Google flex capacity. If it is down, DeepSeek V4.1 Flash answers for the rest of the session. ||| На гибких мощностях Google. Если они недоступны, до конца сессии будет отвечать DeepSeek V4.1 Flash.
+On OpenAI flex capacity, with a standard-tier backup when it’s busy. ||| На гибких мощностях OpenAI, с резервом стандартного уровня при высокой нагрузке.
+When it's busy, DeepSeek V4.1 Flash answers instead. ||| При высокой нагрузке вместо неё отвечает DeepSeek V4.1 Flash.
+Muse Spark 1.3 replaces Muse Spark 1.2 ||| Muse Spark 1.3 заменяет Muse Spark 1.2
+Switch to Muse Spark 1.3 ||| Перейти на Muse Spark 1.3
+OpenAI · 2 sessions a day ||| OpenAI · 2 сессии в день
+OpenAI flagship · 1 session a day ||| Флагман OpenAI · 1 сессия в день
+This model is leaving Freebuff soon. Pick another model to keep working without interruption. ||| Эта модель скоро покинет Freebuff. Выберите другую модель, чтобы работать без перерывов.
+Aligning the stars ||| Выравниваю звёзды
+Almost having a eureka moment ||| Почти открыл истину
+Assembling brilliance ||| Собираю гениальную мысль
+Bending spacetime ||| Сгибаю пространство-время
+Brainstorming ||| Штурмую идеями
+Brewing ideas ||| Завариваю идеи
+Calibrating vibes ||| Настраиваю вайб
+Channeling genius ||| Призываю гения
+Chasing a hunch ||| Иду за догадкой
+Climbing back out ||| Выбираюсь обратно
+Cogitating ||| Раздумываю
+Compiling thoughts ||| Компилирую мысли
+Connecting the dots ||| Соединяю точки
+Considering everything ||| Учитываю всё
+Consulting the archives ||| Консультируюсь с архивом
+Consulting the rubber duck ||| Советуюсь с резиновой уточкой
+Contemplating the void ||| Созерцаю пустоту
+Crossing the t's ||| Перечёркиваю t
+Crunching numbers ||| Считаю цифры
+Daydreaming productively ||| Продуктивно мечтаю
+Debugging reality ||| Отлаживаю реальность
+Defragmenting ||| Дефрагментирую
+Deliberating ||| Взвешиваю
+Discombobulating ||| Сбиваю с толку
+Distilling ||| Дистиллирую
+Doing brain push-ups ||| Разминаю мозг
+Doing the math ||| Считаю
+Doodling in the margins ||| Рисую на полях
+Dotting the i's ||| Ставлю точки над i
+Double-checking the math ||| Перепроверяю расчёты
+Extrapolating ||| Экстраполирую
+Feeding the hamsters ||| Кормлю хомячков
+Finding the plot again ||| Снова ищу сюжет
+Flexing neurons ||| Напрягаю нейроны
+Following a hunch ||| Следую за догадкой
+Gathering thoughts ||| Собираю мысли
+Getting buff ||| Набираю форму
+Going down a rabbit hole ||| Ныряю в кроличью нору
+Hatching a plan ||| Вынашиваю план
+Herding cats ||| Собираю котов в кучу
+Herding thoughts ||| Собираю мысли в кучу
+Hypothesizing ||| Строю гипотезы
+Innovating ||| Изобретаю
+Juggling ideas ||| Жонглирую идеями
+Letting it cook ||| Даю мысли дозреть
+Looking at it sideways ||| Смотрю сбоку
+Losing the plot, briefly ||| Ненадолго теряю сюжет
+Loudly confident ||| Громко уверен
+Making it make sense ||| Придаю смысл
+Mapping the maze ||| Чертю лабиринт
+Marinating ||| Мариную
+Measuring twice ||| Меряю дважды
+Mulling it over ||| Обдумываю
+Noodling ||| Мудрю
+Optimizing the optimizer ||| Оптимизирую оптимизатор
+Overthinking it a little ||| Слегка перемудриваю
+Overthinking it a lot ||| Сильно перемудриваю
+Pacing the room ||| Меряю комнату шагами
+Percolating ||| Процеживаю
+Philosophizing ||| Философствую
+Polishing ideas ||| Шлифую идеи
+Pondering ||| Размышляю
+Putting on the thinking cap ||| Надеваю шапочку мыслителя
+Quietly confident ||| Тихо уверен
+Reading between the lines ||| Читаю между строк
+Rearranging neurons ||| Перестраиваю нейроны
+Reasoning an absurd amount ||| Рассуждаю до абсурда
+Reconsidering everything ||| Пересматриваю всё
+Refactoring the universe ||| Рефакторю вселенную
+Rethinking the box ||| Переосмысливаю коробку
+Ruminating ||| Раздумываю
+Rummaging for ideas ||| Роюсь в поисках идей
+Scheming, benignly ||| Строю безобидные планы
+Sharpening pencils ||| Точу карандаши
+Shifting paradigms ||| Меняю парадигмы
+Spinning up the hamster wheel ||| Раскручиваю колесо хомячка
+Squinting at the problem ||| Прищурившись, смотрю на задачу
+Staring out the window ||| Смотрю в окно
+Stroking an imaginary beard ||| Поглаживаю воображаемую бороду
+Summoning wisdom ||| Призываю мудрость
+Sweating the details ||| Вымеряю детали
+Synthesizing ||| Синтезирую
+Taking the scenic route ||| Иду живописным путём
+Thinking deeply ||| Глубоко думаю
+Thinking for two ||| Думаю за двоих
+Thinking in four dimensions ||| Думаю в четырёх измерениях
+Thinking inside the box ||| Думаю в коробке
+Thinking outside the box ||| Думаю вне коробки
+Thinking very hard ||| Очень усердно думаю
+Tracing the threads ||| Распутываю нити
+Turning it off and on again ||| Выключаю и снова включаю
+Turning it over ||| Верчу мысль так и сяк
+Unscrambling ||| Расшифровываю
+Untangling the spaghetti ||| Распутываю спагетти
+Untangling the yarn ||| Распутываю пряжу
+Untying knots ||| Развязываю узлы
+Warming up the synapses ||| Разогреваю синапсы
+Weighing more options ||| Взвешиваю больше вариантов
+Weighing options ||| Взвешиваю варианты
+Wrangling tokens ||| Упорядочиваю токены
+but why? ||| но почему?
+what if? ||| а что если?
+Unlock by referring friends ||| Разблокируйте, пригласив друзей
+Restart Freebuff. ||| Перезапустите Freebuff.
+Quit Freebuff. ||| Завершите работу Freebuff.
+Could not reach Freebuff. ||| Не удалось связаться с Freebuff.
+Can't reach Freebuff ||| Не удалось связаться с Freebuff
+Freebuff could not answer. ||| Freebuff не смог ответить.
+Freebuff could not remove this worktree. ||| Freebuff не смог удалить это рабочее дерево.
+Another copy of Freebuff is running ||| Запущена другая копия Freebuff
+Another copy of Freebuff had your profile open ||| Другая копия Freebuff использовала ваш профиль
+Desktop cannot read its profile ||| Приложение не может прочитать свой профиль
+Desktop's profile is damaged ||| Профиль приложения повреждён
+Desktop's profile is healthy ||| Профиль приложения в порядке
+Desktop reset a damaged profile ||| Приложение сбросило повреждённый профиль
+Desktop state cannot be read ||| Не удалось прочитать состояние приложения
+Desktop folder was disconnected ||| Папка приложения была отключена
+Desktop is not connected ||| Приложение не подключено
+Desktop session changed ||| Сессия приложения изменилась
+Desktop tool failed ||| Инструмент приложения завершился с ошибкой
+Open this local project in Desktop first ||| Сначала откройте этот локальный проект в приложении
+Open the signed-in Desktop workspace first ||| Сначала откройте рабочее пространство после входа в приложение
+Open the hosted workspace first ||| Сначала откройте размещённое рабочее пространство
+Open the enrolled project first ||| Сначала откройте подключённый проект
+Update Desktop to create a project ||| Обновите приложение, чтобы создать проект
+Project changed while opening it. Try again. ||| Проект изменился во время открытия. Повторите попытку.
+Project closed ||| Проект закрыт
+Project failed to load ||| Не удалось загрузить проект
+Project profile report failed ||| Не удалось построить отчёт о проекте
+Workspace changed ||| Рабочее пространство изменилось
+Chat is no longer available ||| Чат больше недоступен
+Chat owner changed ||| Владелец чата изменился
+Another chat transfer is in progress ||| Идёт перенос другого чата
+Thread is not open on the desktop ||| Чат не открыт в приложении
+This chat belongs to another project ||| Этот чат принадлежит другому проекту
+This chat is moving. Fork it once the move finishes. ||| Этот чат перемещается. Создайте его копию после завершения переноса.
+This chat was deleted ||| Этот чат удалён
+This conversation is no longer available. Nothing was started. ||| Этот диалог больше недоступен. Ничего не запущено.
+This local project changed. Restart Desktop to refresh local history. ||| Этот локальный проект изменился. Перезапустите приложение, чтобы обновить локальную историю.
+This folder is disconnected. Choose Open local folder to reconnect it, then retry. ||| Эта папка отключена. Выберите «Открыть локальную папку», чтобы подключить её, и повторите попытку.
+This folder is disconnected. Choose Open local folder to reconnect it. ||| Эта папка отключена. Выберите «Открыть локальную папку», чтобы подключить её.
+This folder is disconnected. Reconnect it and retry. ||| Эта папка отключена. Подключите её снова и повторите попытку.
+This folder is not connected ||| Эта папка не подключена
+This folder already belongs to a project. Open that project instead. ||| Эта папка уже принадлежит проекту. Откройте этот проект.
+The enrolled folder changed. Approve it again in Desktop. ||| Подключённая папка изменилась. Подтвердите её снова в приложении.
+The device enrollment changed. Reconnect this folder. ||| Настройки подключения устройства изменились. Подключите эту папку снова.
+The local folder changed. Choose it again to approve access. ||| Локальная папка изменилась. Выберите её снова, чтобы разрешить доступ.
+The local folder connection changed ||| Подключение к локальной папке изменилось
+This project has no profile yet. ||| У этого проекта ещё нет профиля.
+This project folder has no saved approval to connect its chats ||| Для этой папки проекта нет сохранённого разрешения на подключение чатов
+This sign-in has ended. Start a new sign-in to get another link. ||| Вход завершён. Начните новый вход, чтобы получить новую ссылку.
+This sign-in has ended. Start again. ||| Вход завершён. Начните заново.
+This sign-in link has expired. Start again from the app. ||| Срок ссылки для входа истёк. Начните снова из приложения.
+This sign-in link is incomplete ||| Ссылка для входа неполная
+Sign-in link expired ||| Срок ссылки для входа истёк
+Sign-in was restarted. ||| Вход был перезапущен.
+Sign in to Desktop first ||| Сначала войдите в приложение
+Sign in first ||| Сначала войдите
+Sign in to answer. ||| Войдите, чтобы ответить.
+Sign in to send feedback. ||| Войдите, чтобы отправить отзыв.
+Sign in to sync skills. ||| Войдите, чтобы синхронизировать навыки.
+The ChatGPT sign-in code expired. Start again. ||| Код входа ChatGPT истёк. Начните заново.
+This sign-in did not come from a request Freebuff made. Nothing was changed. ||| Этот вход не был запрошен Freebuff. Ничего не изменено.
+Cloud requires a signed-in Freebuff session ||| Облако требует активного входа в Freebuff
+Cloud chats use Freebuff models ||| В облачных чатах используются модели Freebuff
+Cloud currently runs on hosted Freebuff sessions only ||| Облако сейчас работает только на размещённых сессиях Freebuff
+A file was locked by another program ||| Файл заблокирован другой программой
+Another program held a file Freebuff needed. Antivirus scanners and OneDrive sync are the usual cause on Windows. ||| Другая программа заняла файл, нужный Freebuff. Обычно на Windows это антивирус или синхронизация OneDrive.
+Check your antivirus quarantine and restore any Freebuff files. ||| Проверьте карантин антивируса и восстановите файлы Freebuff.
+Add an antivirus exclusion for Freebuff and your project folders. ||| Добавьте Freebuff и папки проектов в исключения антивируса.
+The app window's settings files are damaged ||| Файлы настроек окна приложения повреждены
+Some of Desktop's own files are missing ||| Некоторые файлы приложения отсутствуют
+Two profiles claim the same project folder ||| Два профиля указывают на одну и ту же папку проекта
+No profile saved yet ||| Профиль ещё не сохранён
+No skills are installed, so there is nothing to load. ||| Навыки не установлены, загружать нечего.
+No MCP servers are connected and approved. ||| Нет подключённых и одобренных серверов MCP.
+No tools are available. ||| Нет доступных инструментов.
+The new project did not connect ||| Новый проект не подключился
+The new project folder changed ||| Папка нового проекта изменилась
+Reconnect this folder in Desktop before switching branches. ||| Подключите эту папку в приложении снова, прежде чем переключать ветки.
+Reconnect this local folder before opening its tools ||| Подключите эту локальную папку снова, прежде чем открывать её инструменты
+Reconnecting this folder when the connection is available. ||| Папка подключится снова, когда появится соединение.
+Re-link the chat to its own worktree. ||| Заново привяжите чат к его рабочему дереву.
+Chat databases open ||| Базы данных чатов открыты
+Open the hosts file as an administrator and delete those lines. ||| Откройте файл hosts от имени администратора и удалите эти строки.
+Your hosts file redirects Freebuff ||| Ваш файл hosts перенаправляет Freebuff
+A firewall, VPN or antivirus web shield may be interrupting it. Allow freebuff.com and codebuff.com. ||| Это может прерывать брандмауэр, VPN или веб-щит антивируса. Разрешите freebuff.com и codebuff.com.
+A firewall, VPN or proxy is blocking it. Allow freebuff.com and codebuff.com. ||| Это блокирует брандмауэр, VPN или прокси. Разрешите freebuff.com и codebuff.com.
+On a work network, ask IT to exempt freebuff.com and codebuff.com from TLS inspection. ||| В рабочей сети попросите ИТ-отдел исключить freebuff.com и codebuff.com из проверки TLS.
+Choose a local project folder ||| Выберите локальную папку проекта
+Choose a local project and chat ||| Выберите локальный проект и чат
+Choose a project from local history ||| Выберите проект из локальной истории
+Choose a project from the workspace ||| Выберите проект из рабочего пространства
+Choose a project in the native folder picker ||| Выберите проект в системном окне выбора папки
+Choose a browser profile ||| Выберите профиль браузера
+Choose a local directory ||| Выберите локальную папку
+Enter a command or a URL. ||| Введите команду или URL.
+Something went wrong (the page crashed) ||| Что-то пошло не так (страница аварийно завершилась)
+This page failed to load ||| Не удалось загрузить эту страницу
+This page needs a reload (a translator rewrote it) ||| Эту страницу нужно перезагрузить (её изменил переводчик)
+Browser tab did not attach within 15 seconds. Open the Desktop browser panel and retry. ||| Вкладка браузера не подключилась за 15 секунд. Откройте панель браузера в приложении и повторите попытку.
+Open a new tab to change its profile or private mode. ||| Откройте новую вкладку, чтобы изменить её профиль или режим инкогнито.
+Unknown browser profile. ||| Неизвестный профиль браузера.
+The screen driver stopped responding, so it was restarted. Try again. ||| Драйвер экрана перестал отвечать, поэтому его перезапустили. Повторите попытку.
+The dev server process exited. ||| Процесс сервера разработки завершился.
+The session ended before this response completed. Partial progress has been preserved. ||| Сессия завершилась до окончания ответа. Частичный прогресс сохранён.
+The new message is too large. Send a smaller excerpt or attach a file instead. ||| Новое сообщение слишком большое. Отправьте меньший фрагмент или прикрепите файл.
+The image is taking too long to generate. Try again later. ||| Изображение генерируется слишком долго. Повторите попытку позже.
+The integration call failed. Try again. ||| Вызов интеграции завершился ошибкой. Повторите попытку.
+The approval dialog was not answered in time. ||| Окно подтверждения не получило ответ вовремя.
+The copied chat has no Git history. Try again. ||| У скопированного чата нет истории Git. Повторите попытку.
+The copied chat was incomplete. Try again. ||| Скопированный чат неполный. Повторите попытку.
+The review was cancelled. ||| Проверка отменена.
+The project plan is ready for approval. ||| План проекта готов к утверждению.
+The leftover lock is removed. Git works in this folder again. ||| Оставшаяся блокировка удалена. Git снова работает в этой папке.
+A half-written profile file was left behind ||| Остался недописанный файл профиля
+A ChatGPT provider has no key or endpoint to change. Sign in with ChatGPT again to replace its sign-in. ||| У провайдера ChatGPT нет ключа или адреса для изменения. Войдите в ChatGPT снова, чтобы заменить данные входа.
+BYOK provider rate limit reached (HTTP 429). Wait, then retry the task. ||| Достигнут лимит запросов провайдера BYOK (HTTP 429). Подождите и повторите задачу.
+BYOK provider rejected the API key (HTTP 401). Check or replace the key. ||| Провайдер BYOK отклонил API-ключ (HTTP 401). Проверьте или замените ключ.
+BYOK provider stream failed ||| Поток провайдера BYOK прервался
+BYOK credential reference belongs to a different connection ||| Ссылка на учётные данные BYOK относится к другому подключению
+Reopen Model Providers to sign in with Google. ||| Откройте раздел «Провайдеры моделей» снова, чтобы войти через Google.
+This wallpaper cannot be imported. ||| Эти обои невозможно импортировать.
+Choose a valid static wallpaper image no larger than 2560 pixels. ||| Выберите подходящее статичное изображение обоев размером не более 2560 пикселей.
+Choose a wallpaper referenced by a saved desktop theme. ||| Выберите обои, указанные в сохранённой теме приложения.
+Settings file is not valid JSON ||| Файл настроек содержит некорректный JSON
+Settings response too large ||| Ответ с настройками слишком большой
+Invalid settings response ||| Некорректный ответ с настройками
+Session balance read failed ||| Не удалось прочитать баланс сессии
+Failed to fetch the chat response. ||| Не удалось получить ответ чата.
+Failed to apply patch. ||| Не удалось применить патч.
+The operation was aborted ||| Операция прервана
+The operation was aborted. ||| Операция прервана.
+Connection was closed while opening. ||| Соединение закрылось во время открытия.
+Connection lost while action was in flight ||| Соединение потеряно во время выполнения действия
+Connection cancelled. ||| Соединение отменено.
+Not a folder ||| Это не папка
+This thread moved on while it was being compacted. Try again. ||| Этот чат изменился во время сжатия. Повторите попытку.
+This variable no longer exists. Refresh the list. ||| Эта переменная больше не существует. Обновите список.
+This file no longer exists ||| Этот файл больше не существует
+This file is no longer in the changes list ||| Этот файл больше не в списке изменений
+This folder cannot connect its chats from here ||| Эта папка не может подключить свои чаты отсюда
+This session has no working directory. ||| У этой сессии нет рабочей папки.
+This proposal is no longer on offer. ||| Это предложение больше недоступно.
+This proposal is already being accepted. ||| Это предложение уже принимается.
 '@
 
 $webTranslatorText = @'
@@ -2765,6 +3524,14 @@ $webTranslatorText = @'
   'use strict';
   try {
   var DICT = /*__DICT__*/{};
+  function tr(x) { return has(DICT, x) ? DICT[x] : x; }
+  function ruPlural(n, one, few, many) {
+    n = Math.abs(Number(n));
+    var m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return one;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+    return many;
+  }
   var RX = [
     [/^Get (\d+)x usage for \$([\d.]+)$/, 'Получить в $1 раз больше за $$$2'],
     [/^Upgrade for (\d+)x more usage$/, 'Больше использования в $1 раз'],
@@ -2777,6 +3544,28 @@ $webTranslatorText = @'
     [/^(\d+) days? to go$/, 'Осталось $1 дн.'],
     [/^(\d+) hours? on one project$/, '$1 ч. на один проект'],
     [/^Upgrade for more usage$/, 'Больше использования'],
+    /* rx2 */
+    [/^Auto-archive cloud chats after: (.+)$/, function (m, a) { return 'Автоархивация облачных чатов через: ' + tr(a); }],
+    [/^Which country are you in\?: (.+)$/, function (m, a) { return 'В какой вы стране?: ' + tr(a); }],
+    [/^Connect and join the Freebuff Discord to earn ([\d,]+) XP as a new member\.$/, 'Подключитесь и вступите в Discord Freebuff, чтобы получить $1 XP как новый участник.'],
+    [/^Refer (\d+) friends? or earn ([\d,]+) XP to unlock themes$/, 'Пригласите $1 друзей или заработайте $2 XP, чтобы открыть темы'],
+    [/^Send a message (\d+) days? in a row to unlock Streak Fire\.$/, 'Отправляйте сообщения $1 дн. подряд, чтобы открыть «Огненную серию».'],
+    [/^(\d+) hours? a day$/, function (m, n) { return n + ' ' + ruPlural(n, 'час', 'часа', 'часов') + ' в день'; }],
+    [/^(\d+) hours? wallet bonus each month, not rolled over$/, function (m, n) { return n + ' ' + ruPlural(n, 'час', 'часа', 'часов') + ' бонуса в кошелёк каждый месяц, без переноса'; }],
+    [/^Top-up amount: (.+?) for (.+?) hours?$/, 'Сумма пополнения: $1 за $2 ч.'],
+    [/^Buy (.+)$/, 'Купить $1'],
+    [/^Charges your card (.+?) for (.+?) hours automatically when your hours run low \(under (.+?) hours\), with (.+?)% extra\. Separate from your plan\.$/, 'Автоматически спишет $1 за $2 ч., когда часы заканчиваются (меньше $3 ч.), с бонусом $4%. Отдельно от тарифа.'],
+    [/^(\d+(?:\.\d+)?) hrs?$/, '$1 ч.'],
+    [/^(\d+:\d+) left of (\d+:\d+)$/, '$1 из $2'],
+    [/^(\d+:\d+) of (\d+:\d+) hours used, (\d+:\d+) left$/, 'Использовано $1 из $2 ч., осталось $3'],
+    [/^Peak day, (.+)$/, 'Пиковый день, $1'],
+    [/^(\d+) days?$/, function (m, n) { return n + ' ' + ruPlural(n, 'день', 'дня', 'дней'); }],
+    [/^Daily activity over (\d+) days, in (.+) time$/, 'Активность за $1 дн., часовой пояс $2'],
+    [/^(.+), locked, ([\d,]+) XP$/, '$1 — закрыт, $2 XP'],
+    [/^Go to tab (\d)$/, 'Перейти к вкладке $1'],
+    [/^Cloud project: (.+)$/, 'Облачный проект: $1'],
+    [/^Show answers \((\d+)\)$/, 'Показать ответы ($1)'],
+    [/^([\d.,]+) bytes?$/, function (m, n) { var v = Number(String(n).replace(/,/g, '')); return n + ' ' + (v === 0 ? 'байт' : ruPlural(Math.floor(v), 'байт', 'байта', 'байтов')); }],
     [/^Get started with (.+)$/, 'Начало работы: $1']
   ];
   var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
@@ -2952,7 +3741,7 @@ const vm = require('vm');
 const [asarPath, dictPath, translatorPath, backupPath] = process.argv.slice(2);
 const START = '/* === ru-freebuff: начало локализации веб-интерфейса === */';
 const END = '/* === ru-freebuff: конец локализации веб-интерфейса === */';
-const VER = '/* ru-freebuff: web-translator v3 */';
+const VER = '/* ru-freebuff: web-translator v4 */';
 
 function state(s) { console.log('STATE=' + s); }
 
