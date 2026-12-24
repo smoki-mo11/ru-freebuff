@@ -16,38 +16,37 @@ ul { padding-left: 20px; }
 .cat {
   position: fixed;
   bottom: 20px;
-  left: -120px;
-  width: 100px;
+  right: 20px;
+  width: 80px;
   height: 80px;
-  animation: run 12s linear infinite;
   z-index: 9999;
+  animation: breathe 3s ease-in-out infinite;
 }
-@keyframes run {
-  0% { left: -120px; transform: scaleX(1); }
-  49% { transform: scaleX(1); }
-  50% { left: calc(100% - 100px); transform: scaleX(-1); }
-  100% { left: -120px; transform: scaleX(-1); }
+@keyframes breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.05); }
 }
 .cat svg {
-  animation: tail 0.5s ease-in-out infinite alternate;
+  animation: tail 1s ease-in-out infinite alternate;
+  transform-origin: center bottom;
 }
 @keyframes tail {
-  from { transform: rotate(-10deg); }
-  to { transform: rotate(10deg); }
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
 }
 .cat .mur {
   position: absolute;
-  top: -25px;
+  top: -20px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 14px;
+  font-size: 12px;
   color: #2E7D32;
   font-weight: bold;
-  animation: mur 2s ease-in-out infinite;
+  animation: mur 3s ease-in-out infinite;
 }
 @keyframes mur {
   0%, 100% { opacity: 0; transform: translateX(-50%) translateY(0); }
-  50% { opacity: 1; transform: translateX(-50%) translateY(-5px); }
+  50% { opacity: 1; transform: translateX(-50%) translateY(-3px); }
 }
 </style>
 </head>
@@ -93,16 +92,28 @@ ul { padding-left: 20px; }
 <p>Статья подготовлена сообществом ru-freebuff. Не является официальным продуктом Freebuff.</p>
 </div>
 <div class="cat">
-  <svg viewBox="0 0 100 80" width="100" height="80">
-    <ellipse cx="50" cy="45" rx="35" ry="25" fill="#4CAF50"/>
-    <circle cx="30" cy="25" r="12" fill="#4CAF50"/>
-    <circle cx="70" cy="25" r="12" fill="#4CAF50"/>
-    <circle cx="25" cy="22" r="5" fill="#2E7D32"/>
-    <circle cx="75" cy="22" r="5" fill="#2E7D32"/>
-    <circle cx="40" cy="40" r="4" fill="#333"/>
-    <circle cx="60" cy="40" r="4" fill="#333"/>
-    <path d="M 45 50 Q 50 55 55 50" stroke="#333" stroke-width="2" fill="none"/>
-    <path d="M 85 45 Q 95 35 90 25" stroke="#4CAF50" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <svg viewBox="0 0 100 100" width="80" height="80">
+    <!-- body -->
+    <ellipse cx="50" cy="55" rx="30" ry="28" fill="#4CAF50"/>
+    <!-- ears -->
+    <path d="M 25 35 L 18 18 L 35 28 Z" fill="#4CAF50"/>
+    <path d="M 75 35 L 82 18 L 65 28 Z" fill="#4CAF50"/>
+    <path d="M 26 32 L 22 22 L 33 28 Z" fill="#81C784"/>
+    <path d="M 74 32 L 78 22 L 67 28 Z" fill="#81C784"/>
+    <!-- eyes -->
+    <ellipse cx="38" cy="48" rx="8" ry="10" fill="#fff"/>
+    <ellipse cx="62" cy="48" rx="8" ry="10" fill="#fff"/>
+    <circle cx="40" cy="50" r="5" fill="#333"/>
+    <circle cx="60" cy="50" r="5" fill="#333"/>
+    <circle cx="41" cy="48" r="2" fill="#fff"/>
+    <circle cx="61" cy="48" r="2" fill="#fff"/>
+    <!-- blush -->
+    <ellipse cx="28" cy="58" rx="6" ry="4" fill="#81C784" opacity="0.6"/>
+    <ellipse cx="72" cy="58" rx="6" ry="4" fill="#81C784" opacity="0.6"/>
+    <!-- mouth -->
+    <path d="M 42 62 Q 50 68 58 62" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- tail -->
+    <path d="M 78 60 Q 90 50 85 40" stroke="#4CAF50" stroke-width="6" fill="none" stroke-linecap="round"/>
   </svg>
   <span class="mur">бафи</span>
 </div>

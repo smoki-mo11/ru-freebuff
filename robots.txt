@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://smoki-mo11.github.io/ru-freebuff/sitemap.xml
