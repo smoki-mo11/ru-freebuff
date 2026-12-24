@@ -29,15 +29,11 @@ Freebuff — это настольное приложение с AI-ассист
 
 ## Как начать
 
-1. Скачайте Freebuff Desktop с официального сайта.
+1. Скачайте Freebuff Desktop с официального сайта. [freebuff.com](https://freebuff.com/?ref=ref-a11a80ee-6a9f-41ea-8814-36273b55e5ba&via=sidebar_link)
 2. Установите приложение.
-3. Запустите скрипт перевода (он лежит в репозитории).
+3. Запустите скрипт перевода (https://github.com/smoki-mo11/ru-freebuff).
 4. Пользуйтесь Freebuff на русском.
 
-## Ссылки
-
-- Реферальная ссылка для регистрации: https://freebuff.com/?ref=ref-a11a80ee-6a9f-41ea-8814-36273b55e5ba&via=sidebar_link
-- Репозиторий перевода: https://github.com/smoki-mo11/ru-freebuff
 
 ## Заключение
 
