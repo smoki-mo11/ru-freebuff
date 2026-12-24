@@ -107,7 +107,7 @@ Plasma Fire ||| Плазменный огонь
 Plasma Streak ||| Плазменная молния
 Rainbow Fire ||| Радужный огонь
 Rainbow Streak ||| Радужная молния
-Streak Fire ||| Огненная молния
+Streak Fire ||| Огненная серия
 White Fire ||| Белый огонь
 White Streak ||| Белая молния
 Theme IDs must be unique. ||| Идентификаторы тем должны быть уникальными.
@@ -2805,7 +2805,7 @@ Mirage preset ||| Тема «Мираж»
 Nebula preset ||| Тема «Туманность»
 Frost preset ||| Тема «Мороз»
 Paper preset ||| Тема «Бумага»
-Carbon preset ||| Тема «Уголь»
+Carbon preset ||| Тема «Карбон»
 Peach preset ||| Тема «Персик»
 Midnight preset ||| Тема «Полночь»
 Lilac preset ||| Тема «Сирень»
@@ -3225,7 +3225,7 @@ Plasma Fire ||| Плазменный огонь
 Plasma Streak ||| Плазменная молния
 Rainbow Fire ||| Радужный огонь
 Rainbow Streak ||| Радужная молния
-Streak Fire ||| Огненная молния
+Streak Fire ||| Огненная серия
 White Fire ||| Белый огонь
 White Streak ||| Белая молния
 Theme IDs must be unique. ||| Идентификаторы тем должны быть уникальными.
@@ -3514,6 +3514,11 @@ This folder cannot connect its chats from here ||| Эта папка не мож
 This session has no working directory. ||| У этой сессии нет рабочей папки.
 This proposal is no longer on offer. ||| Это предложение больше недоступно.
 This proposal is already being accepted. ||| Это предложение уже принимается.
+
+# --- Настройки: ревизия 3 ---
+Buffy reminders Buffy could not run ||| Напоминания Buffy (Buffy не смогла запуститься)
+month ||| мес.
+Buy ||| Купить
 '@
 
 $webTranslatorText = @'
@@ -3558,6 +3563,10 @@ $webTranslatorText = @'
     [/^(\d+(?:\.\d+)?) hrs?$/, '$1 ч.'],
     [/^(\d+:\d+) left of (\d+:\d+)$/, '$1 из $2'],
     [/^(\d+:\d+) of (\d+:\d+) hours used, (\d+:\d+) left$/, 'Использовано $1 из $2 ч., осталось $3'],
+    [/^Peak day, ([A-Z][a-z]{2}) (\d{1,2}), (\d{4})$/, function (m, mo, d, y) {
+      var mn = { Jan: 'янв.', Feb: 'февр.', Mar: 'мар.', Apr: 'апр.', May: 'мая', Jun: 'июн.', Jul: 'июл.', Aug: 'авг.', Sep: 'сент.', Oct: 'окт.', Nov: 'нояб.', Dec: 'дек.' };
+      return 'Пиковый день, ' + d + ' ' + (mn[mo] || mo) + ' ' + y;
+    }],
     [/^Peak day, (.+)$/, 'Пиковый день, $1'],
     [/^(\d+) days?$/, function (m, n) { return n + ' ' + ruPlural(n, 'день', 'дня', 'дней'); }],
     [/^Daily activity over (\d+) days, in (.+) time$/, 'Активность за $1 дн., часовой пояс $2'],
@@ -3566,6 +3575,12 @@ $webTranslatorText = @'
     [/^Cloud project: (.+)$/, 'Облачный проект: $1'],
     [/^Show answers \((\d+)\)$/, 'Показать ответы ($1)'],
     [/^([\d.,]+) bytes?$/, function (m, n) { var v = Number(String(n).replace(/,/g, '')); return n + ' ' + (v === 0 ? 'байт' : ruPlural(Math.floor(v), 'байт', 'байта', 'байтов')); }],
+    /* rx3 */
+    [/^(.+?) for ([\d.,]+) hours?$/, '$1 за $2 ч.'],
+    [/^Peak day, (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}), (\d{4})$/, function (m, mo, d, y) {
+      var mn = { Jan: 'янв.', Feb: 'февр.', Mar: 'мар.', Apr: 'апр.', May: 'мая', Jun: 'июн.', Jul: 'июл.', Aug: 'авг.', Sep: 'сент.', Oct: 'окт.', Nov: 'нояб.', Dec: 'дек.' };
+      return 'Пиковый день, ' + d + ' ' + mn[mo] + ' ' + y;
+    }],
     [/^Get started with (.+)$/, 'Начало работы: $1']
   ];
   var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
@@ -3741,7 +3756,7 @@ const vm = require('vm');
 const [asarPath, dictPath, translatorPath, backupPath] = process.argv.slice(2);
 const START = '/* === ru-freebuff: начало локализации веб-интерфейса === */';
 const END = '/* === ru-freebuff: конец локализации веб-интерфейса === */';
-const VER = '/* ru-freebuff: web-translator v4 */';
+const VER = '/* ru-freebuff: web-translator v5 */';
 
 function state(s) { console.log('STATE=' + s); }
 
