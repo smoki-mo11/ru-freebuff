@@ -3539,6 +3539,12 @@ Dictation failed. Please try again. ||| Не удалось распознать
 Buffy reminders Buffy could not run ||| Напоминания Buffy (Buffy не смогла запуститься)
 month ||| мес.
 Buy ||| Купить
+
+# --- Настройки: тултипы и подписи (ревизия 4) ---
+About the Freebuff URL ||| О ссылке Freebuff
+About the primary domain ||| О главном домене
+Your Freebuff URL redirects to your primary domain. It becomes the default again if you remove that domain. ||| Ссылка Freebuff перенаправляет на главный домен. Она снова станет основной, если удалить этот домен.
+Production deployments keep this address. HTTPS renews automatically. Hosting limits and publication settings still apply. ||| Рабочие сайты сохраняют этот адрес. HTTPS продлевается автоматически. Лимиты хостинга и настройки публикации по-прежнему действуют.
 '@
 
 $webTranslatorText = @'
@@ -3601,7 +3607,9 @@ $webTranslatorText = @'
       var mn = { Jan: 'янв.', Feb: 'февр.', Mar: 'мар.', Apr: 'апр.', May: 'мая', Jun: 'июн.', Jul: 'июл.', Aug: 'авг.', Sep: 'сент.', Oct: 'окт.', Nov: 'нояб.', Dec: 'дек.' };
       return 'Пиковый день, ' + d + ' ' + mn[mo] + ' ' + y;
     }],
-    [/^Get started with (.+)$/, 'Начало работы: $1']
+    [/^Get started with (.+)$/, 'Начало работы: $1'],
+    /* rx4 */
+    [/^Change (.+) shortcut$/, 'Изменить сочетание клавиш: $1']
   ];
   var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
   var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1, TEXTAREA: 1, NOSCRIPT: 1, SVG: 1, MATH: 1, CANVAS: 1, TEMPLATE: 1 };
@@ -3776,7 +3784,7 @@ const vm = require('vm');
 const [asarPath, dictPath, translatorPath, backupPath] = process.argv.slice(2);
 const START = '/* === ru-freebuff: начало локализации веб-интерфейса === */';
 const END = '/* === ru-freebuff: конец локализации веб-интерфейса === */';
-const VER = '/* ru-freebuff: web-translator v6 */';
+const VER = '/* ru-freebuff: web-translator v7 */';
 const MENU_REL = 'electron/companion/menu.cjs';
 const MENU_MARK = '/* ru-freebuff: companion menu ru */';
 // Перевод правой кнопки питомца Buffy (родное меню Electron, не веб).
@@ -3815,6 +3823,113 @@ function buildMenu(orig) {
   if (n === 0) return null;
   if (!code.includes(MENU_MARK)) code = code.replace(/\s+$/, '') + '\r\n' + MENU_MARK + '\r\n';
   new vm.Script(code, { filename: 'companion/menu.cjs' });
+  return Buffer.from(code, 'utf8');
+}
+
+// Перевод питомца Buffy: реплики, надписи пузыря и подсказки диктовки (отдельные файлы Electron).
+const COMP_FILES = [
+  {
+    rel: 'electron/companion/voice.cjs',
+    mark: '/* ru-freebuff: companion voice ru */',
+    check: true,
+    pairs: [
+      ["'Hi, I’m Buffy'", "'Привет, я Бафи'"],
+      ["'Hey!', 'Hi again', 'Ready when you are'", "'Привет!', 'Снова привет', 'Готова, когда ты готов'"],
+      ["'Hey', 'Hm?', 'That tickles', 'Yes?'", "'Эй', 'Гм?', 'Щекотно', 'Да?'"],
+      ["'I’m up', 'Welcome back', 'Oh, hi'", "'Я проснулась', 'С возвращением', 'О, привет'"],
+      ["'Done', 'All set', 'That’s that', 'Nice'", "'Готово', 'Всё сделано', 'Вот и всё', 'Отлично'"],
+      ["'Okay, okay', 'I’m awake!', 'Easy there'", "'Ладно, ладно', 'Я не сплю!', 'Полегче'"],
+      ["'We go again', 'Next one lands', 'Shake it off'", "'Пробуем снова', 'В следующий раз получится', 'Стряхнули и дальше'"],
+      ["'Doc here. I’ve read up on this'", "'Док на связи. Я всё изучил'"],
+      ["'Good to see you', 'Shall we begin?', 'Where were we?'", "'Рад тебя видеть', 'Начнём?', 'Где мы остановились?'"],
+      ["'Yes?', 'Noted', 'Hmm', 'Go on'", "'Да?', 'Записал', 'Хм', 'Продолжай'"],
+      ["'Back already?', 'Resuming', 'Just reading'", "'Уже вернулся?', 'Продолжаю', 'Просто читаю'"],
+      ["'As predicted', 'As I suspected', 'Clean result'", "'Как и предсказывал', 'Как я и подозревал', 'Чистый результат'"],
+      ["'That’s plenty', 'Please, I’m reading', 'Most irregular'", "'Достаточно', 'Пожалуйста, я читаю', 'Весьма необычно'"],
+      ["'Technically, that was expected', 'Fascinating', 'Back to the books'", "'Технически это ожидаемо', 'Любопытно', 'Возвращаюсь к книгам'"],
+      ["'Chef’s in. What are we cooking?'", "'Шеф на месте. Что готовим?'"],
+      ["'Kitchen’s open', 'Aprons on', 'Ready to cook'", "'Кухня открыта', 'Фартуки надели', 'Готовлю'"],
+      ["'Oui?', 'Taste this', 'Hands clean?', 'Mm'", "'Уи?', 'Попробуй это', 'Руки чистые?', 'Мм'"],
+      ["'Ovens on', 'Back to the line', 'Service!'", "'Печи включены', 'Возвращаюсь к плите', 'Заказ!'"],
+      ["'Order up', 'Plated', 'Chef’s kiss'", "'Заказ готов', 'В тарелке', 'Шефский поцелуй'"],
+      ["'Not the hat', 'Out of my kitchen', 'Too many cooks'", "'Не трогай колпак', 'С кухни долой', 'Слишком много поваров'"],
+      ["'Send it back', 'Burnt. Again', 'Fresh pan'", "'Верни на доработку', 'Сгорело. Опять', 'Чистая сковорода'"],
+      ["'Old Buff. Been doing this a while'", "'Старый Бафф. Занимаюсь этим давно'"],
+      ["'Ah, there you are', 'Back again', 'Pull up a chair'", "'А, вот и ты', 'Снова здесь', 'Присаживайся'"],
+      ["'Eh?', 'Easy now', 'Mm-hm', 'I’m listening'", "'А?', 'Полегче', 'Угу', 'Я слушаю'"],
+      ["'Just resting my eyes', 'Where was I', 'Still here'", "'Просто глаза прикрыл', 'На чём я остановился', 'Всё ещё здесь'"],
+      ["'Good work', 'There we go', 'Done and dusted'", "'Хорошая работа', 'Вот так-то', 'Сделано и закончено'"],
+      ["'My back', 'Alright, alright', 'Kids these days'", "'Спина моя', 'Ладно, ладно', 'Нынешняя молодёжь'"],
+      ["'Seen worse', 'Happens to the best', 'Try it again'", "'Видал и хуже', 'С лучшими бывает', 'Попробуй ещё раз'"],
+      ["'Rocky on stage. Let’s jam'", "'Рокки на сцене. Давай зажжём'"],
+      ["'Let’s rock', 'Mic check', 'Ready to play'", "'Зажигаем', 'Проверка микрофона', 'Готов играть'"],
+      ["'Yeah?', 'Rock on', 'Woo', 'Check'", "'Да?', 'Рок!', 'Ух', 'Проверка'"],
+      ["'Encore!', 'Back on stage', 'Tuned up'", "'На бис!', 'Снова на сцене', 'Настроился'"],
+      ["'Nailed it', 'That’s a hit', 'Rock on'", "'В точку', 'Хит!', 'Рок!'"],
+      ["'Easy on the strings', 'Too loud!', 'Feedback!'", "'Полегче со струнами', 'Слишком громко!', 'Обратная связь!'"],
+      ["'Wrong chord', 'Off-key', 'Take two'", "'Не тот аккорд', 'Фальшиво', 'Дубль два'"],
+      ["1: 'I’ll wave when Freebuff needs you'", "1: 'Я помашу, когда понадоблюсь Freebuff'"],
+      ["2: 'Hover me to send a message'", "2: 'Наведи на меня, чтобы написать сообщение'"],
+      ["3: '⌥Space calls me from anywhere'", "3: '⌥Space вызывает меня из любого окна'"],
+    ],
+  },
+  {
+    rel: 'electron/companion/state.cjs',
+    mark: '/* ru-freebuff: companion state ru */',
+    check: true,
+    pairs: [
+      ["parts.push(`${t.done} done`)", "parts.push(`${t.done} готово`)"],
+      ["parts.push(`${t.failed} stuck`)", "parts.push(`${t.failed} застряло`)"],
+      ["`${waiting.length} ${waiting.length === 1 ? 'needs' : 'need'} you`", "`${waiting.length} ${waiting.length === 1 ? 'ждёт' : 'ждут'} тебя`"],
+      ["text: 'Freebuff needs your OK'", "text: 'Freebuff нужно твоё согласие'"],
+      ["label: 'Review'", "label: 'Проверить'"],
+    ],
+  },
+  {
+    rel: 'electron/companion/renderer/dist/companion.js',
+    mark: '/* ru-freebuff: companion ui ru */',
+    check: false,
+    pairs: [
+      ['"I’ll wave when Freebuff needs you"', '"Я помашу, когда понадоблюсь Freebuff"'],
+      ['"Hover me to send a message"', '"Наведи на меня, чтобы написать сообщение"'],
+      ['"⌥Space calls me from anywhere"', '"⌥Space вызывает меня из любого окна"'],
+      ['`Click or ${$} to type`', '`Клик или ${$} — написать`'],
+      ['"Message Buffy"', '"Написать Бафи"'],
+      ['"Couldn’t send. Press Enter to retry."', '"Не отправилось. Нажми Enter, чтобы повторить."'],
+      ['"Sent"', '"Отправлено"'],
+      ['"Queued"', '"В очереди"'],
+      ['"Start dictation"', '"Начать диктовку"'],
+      ['"Stop dictation"', '"Остановить диктовку"'],
+      ['"Cancel transcription"', '"Отменить расшифровку"'],
+      ['"Cancel microphone request"', '"Отменить запрос микрофона"'],
+      ['"Listening"', '"Слушаю"'],
+      ['"Transcribing"', '"Расшифровываю"'],
+      ['"Starting the mic"', '"Включаю микрофон"'],
+      ['"Didn’t hear anything, check your mic"', '"Ничего не слышно, проверь микрофон"'],
+      ['"Dictation failed. Please try again."', '"Диктовка не удалась. Попробуй ещё раз."'],
+      ['"Dictation needs microphone access in a supported browser or the desktop app."', '"Для диктовки нужен доступ к микрофону в браузере или приложении."'],
+      ['"No audio was recorded. Please try again."', '"Звук не записался. Попробуй ещё раз."'],
+      ['"No microphone was found. Connect a microphone and try again."', '"Микрофон не найден. Подключи микрофон и попробуй ещё раз."'],
+      ['"The microphone is unavailable. Check whether another app is using it."', '"Микрофон недоступен. Проверь, не занят ли он другим приложением."'],
+      ['"The microphone stopped working. Please try dictating again."', '"Микрофон перестал работать. Попробуй продиктовать ещё раз."'],
+      ['"The recording could not be read. Please try a shorter dictation."', '"Запись не читается. Попробуй продиктовать короче."'],
+      ['"Transcription took too long. Please try again."', '"Расшифровка заняла слишком много времени. Попробуй ещё раз."'],
+      ['`waiting ${U} min`', '`ждёт ${U} мин`'],
+      ['`waiting ${Math.floor(U/60)} h`', '`ждёт ${Math.floor(U/60)} ч`'],
+    ],
+  },
+];
+
+function buildTextFile(orig, spec) {
+  let code = orig;
+  let n = 0;
+  for (const [from, to] of spec.pairs) {
+    if (code.includes(to)) { n++; continue; }
+    if (code.includes(from)) { code = code.split(from).join(to); n++; }
+  }
+  if (n === 0) return null;
+  if (!code.includes(spec.mark)) code = code.replace(/\s+$/, '') + '\r\n' + spec.mark + '\r\n';
+  if (spec.check) new vm.Script(code, { filename: spec.rel });
   return Buffer.from(code, 'utf8');
 }
 
@@ -3866,14 +3981,26 @@ try {
   const target = entryFor(header, targetRel);
   if (!target) { state('error:нет hosted-preload.cjs'); process.exit(1); }
   const origPreload = buf.slice(base + Number(target.offset), base + Number(target.offset) + Number(target.size)).toString('utf8');
+  const patches = new Map();
   const menuEntry = entryFor(header, MENU_REL);
-  let newMenuBuf = null;
   if (menuEntry) {
     const ms = base + Number(menuEntry.offset);
     const origMenu = buf.slice(ms, ms + Number(menuEntry.size)).toString('utf8');
-    if (!(origMenu.includes(MENU_MARK) && origMenu.includes('Скрыть питомца'))) newMenuBuf = buildMenu(origMenu);
+    if (!(origMenu.includes(MENU_MARK) && origMenu.includes('Скрыть питомца'))) {
+      const nb = buildMenu(origMenu);
+      if (nb) patches.set(MENU_REL, nb);
+    }
   }
-  if (origPreload.includes(START) && origPreload.includes(VER) && !newMenuBuf) { state('already'); process.exit(0); }
+  for (const spec of COMP_FILES) {
+    const e = entryFor(header, spec.rel);
+    if (!e) continue;
+    const s = base + Number(e.offset);
+    const origFile = buf.slice(s, s + Number(e.size)).toString('utf8');
+    if (origFile.includes(spec.mark)) continue;
+    const nb = buildTextFile(origFile, spec);
+    if (nb) patches.set(spec.rel, nb);
+  }
+  if (origPreload.includes(START) && origPreload.includes(VER) && patches.size === 0) { state('already'); process.exit(0); }
 
   const dictText = fs.readFileSync(dictPath, 'utf8');
   const translatorTemplate = fs.readFileSync(translatorPath, 'utf8');
@@ -3896,8 +4023,8 @@ try {
     let data;
     if (rel === targetRel) {
       data = newPreload;
-    } else if (rel === MENU_REL && newMenuBuf) {
-      data = newMenuBuf;
+    } else if (patches.has(rel)) {
+      data = patches.get(rel);
     } else {
       const start = base + Number(node.offset);
       data = buf.slice(start, start + Number(node.size));
