@@ -3545,6 +3545,9 @@ About the Freebuff URL ||| О ссылке Freebuff
 About the primary domain ||| О главном домене
 Your Freebuff URL redirects to your primary domain. It becomes the default again if you remove that domain. ||| Ссылка Freebuff перенаправляет на главный домен. Она снова станет основной, если удалить этот домен.
 Production deployments keep this address. HTTPS renews automatically. Hosting limits and publication settings still apply. ||| Рабочие сайты сохраняют этот адрес. HTTPS продлевается автоматически. Лимиты хостинга и настройки публикации по-прежнему действуют.
+
+# --- Настройки: подсказки часов, активности и оплаты (ревизия 5) ---
+Balances now read in hours instead of Freebucks: 1 hour = 5 Freebucks, an hour on DeepSeek V4.1 Flash Efficient. Nothing was taken from your balance, and a 3x model uses 3 hours per session hour. ||| Теперь баланс считается в часах, а не в Freebucks: 1 час = 5 Freebucks, час на DeepSeek V4.1 Flash Efficient. С баланса ничего не списали; модель с множителем 3 расходует 3 часа за час сессии.
 '@
 
 $webTranslatorText = @'
@@ -3609,7 +3612,20 @@ $webTranslatorText = @'
     }],
     [/^Get started with (.+)$/, 'Начало работы: $1'],
     /* rx4 */
-    [/^Change (.+) shortcut$/, 'Изменить сочетание клавиш: $1']
+    [/^Change (.+) shortcut$/, 'Изменить сочетание клавиш: $1'],
+    /* rx5 */
+    [/^(\d+) days, (.+) time\.$/, function (m, n, z) { return n + ' ' + ruPlural(n, 'день', 'дня', 'дней') + ', часовой пояс ' + z + '.'; }],
+    [/^(\d+) days, (.+) time\. Send a message today to continue your streak\.$/, function (m, n, z) { return n + ' ' + ruPlural(n, 'день', 'дня', 'дней') + ', часовой пояс ' + z + '. Отправьте сообщение сегодня, чтобы продлить серию.'; }],
+    [/^(.*?)Your daily hours refill at (.+?) and are spent before your wallet\.(.*)$/, function (m, pre, at, rest) {
+      var r = (rest || '')
+        .replace(/ (\d[\d.,]*) wallet bonus each month/, ' $1 бонуса в кошелёк каждый месяц')
+        .replace(/, next on ([^;]+);/, ', следующий — $1;')
+        .replace(/; it replaces any unused bonus instead of adding to it\./, '; он заменяет неиспользованный бонус, а не прибавляется к нему.')
+        .replace(/^ Regional allowance\. Your plan includes (.+?) a day in full-access countries\./, ' Региональная надбавка. Ваш тариф включает $1 в день в странах полного доступа.')
+        .replace(/ It’s under Account settings → Country\./, ' Это в разделе настроек «Аккаунт» → «Страна».');
+      var when = String(at).replace(/^(.+?) (.+) time$/, '$1 по часовому поясу $2');
+      return (pre ? tr(pre) + ' ' : '') + 'Дневные часы пополняются в ' + when + ' и расходуются раньше кошелька.' + r;
+    }]
   ];
   var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
   var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1, TEXTAREA: 1, NOSCRIPT: 1, SVG: 1, MATH: 1, CANVAS: 1, TEMPLATE: 1 };
@@ -3784,7 +3800,7 @@ const vm = require('vm');
 const [asarPath, dictPath, translatorPath, backupPath] = process.argv.slice(2);
 const START = '/* === ru-freebuff: начало локализации веб-интерфейса === */';
 const END = '/* === ru-freebuff: конец локализации веб-интерфейса === */';
-const VER = '/* ru-freebuff: web-translator v7 */';
+const VER = '/* ru-freebuff: web-translator v8 */';
 const MENU_REL = 'electron/companion/menu.cjs';
 const MENU_MARK = '/* ru-freebuff: companion menu ru */';
 // Перевод правой кнопки питомца Buffy (родное меню Electron, не веб).
