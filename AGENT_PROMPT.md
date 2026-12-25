@@ -36,7 +36,7 @@
    # в app.asar должен быть маркер переводчика v7
    $asar = Join-Path $env:LOCALAPPDATA 'Programs\@codebufffreebuff-desktop\resources\app.asar'
    $t = [System.Text.Encoding]::GetEncoding(28591).GetString([System.IO.File]::ReadAllBytes($asar))
-   if ($t.Contains('/* ru-freebuff: web-translator v8 */')) { 'OK: перевод применён' } else { 'ОШИБКА: маркера нет' }
+   if ($t.Contains('/* ru-freebuff: web-translator v9 */')) { 'OK: перевод применён' } else { 'ОШИБКА: маркера нет' }
    # задача автоповтора должна существовать
    schtasks.exe /Query /TN ru-freebuff-autoupdate
    ```

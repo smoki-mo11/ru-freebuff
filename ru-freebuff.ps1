@@ -3548,6 +3548,62 @@ Production deployments keep this address. HTTPS renews automatically. Hosting li
 
 # --- Настройки: подсказки часов, активности и оплаты (ревизия 5) ---
 Balances now read in hours instead of Freebucks: 1 hour = 5 Freebucks, an hour on DeepSeek V4.1 Flash Efficient. Nothing was taken from your balance, and a 3x model uses 3 hours per session hour. ||| Теперь баланс считается в часах, а не в Freebucks: 1 час = 5 Freebucks, час на DeepSeek V4.1 Flash Efficient. С баланса ничего не списали; модель с множителем 3 расходует 3 часа за час сессии.
+
+# --- Лимиты, сессии и ошибки запуска (ревизия 6) ---
+Use Free ||| Использовать бесплатную
+Use my wallet hours ||| Использовать часы из кошелька
+End session ||| Завершить сессию
+Not enough hours ||| Недостаточно часов
+Not enough hours to start ||| Недостаточно часов для запуска
+Message limit reached ||| Достигнут лимит сообщений
+Daily limit resets at midnight ||| Дневной лимит сбросится в полночь
+Resets at midnight ||| Сброс в полночь
+Today's usage has run out ||| Сегодняшний запас использования закончился
+That’s the limit for today. Try again tomorrow. ||| Это лимит на сегодня. Повторите завтра.
+Daily hours refill each day and don't carry over. ||| Дневные часы пополняются каждый день и не переносятся.
+You’ve reached this model’s limit. Try another model. ||| Вы достигли лимита этой модели. Выберите другую модель.
+You’ve reached your usage limit. ||| Вы достигли лимита использования.
+You've reached your daily limit. ||| Вы достигли дневного лимита.
+Your free session ended ||| Бесплатная сессия завершена
+Your daily hours balance is not available yet. ||| Баланс дневных часов пока недоступен.
+Balanced model ||| Сбалансированная модель
+Powerful model with maximum reasoning ||| Мощная модель с максимальным рассуждением
+Low model with endless usage ||| Простая модель с безлимитным использованием
+Higher limits ||| Больше лимитов
+Premium usage, Max & Ultra mode ||| Премиум-использование, режимы Max и Ultra
+Paid plan ||| Платный тариф
+Performs like Opus 5 ||| Работает на уровне Opus 5
+Earn more Freebuff usage ||| Получить больше доступа к Freebuff
+Usage unavailable ||| Использование недоступно
+Session ended. Any refund will show in your balance shortly. ||| Сессия завершена. Возврат скоро появится на вашем балансе.
+Paused for today — daily cap reached, resumes at midnight PT ||| Приостановлено на сегодня — дневной лимит достигнут, возобновление в полночь по PT
+Background updates paused ||| Фоновые обновления приостановлены
+Resumes at midnight, or message Buffy ||| Возобновится в полночь или напишите Buffy
+Buffy couldn’t check in ||| Buffy не смогла связаться
+Try again shortly ||| Повторите чуть позже
+Could not start a Freebuff session. Please try again. ||| Не удалось запустить сессию Freebuff. Повторите попытку.
+This model is no longer offered. ||| Эта модель больше не предлагается.
+This session needs hours from your wallet. ||| Этой сессии нужны часы из вашего кошелька.
+Choose another model or upgrade your plan. ||| Выберите другую модель или улучшите тариф.
+This model is unavailable. Choose another. ||| Эта модель недоступна. Выберите другую.
+This model isn’t available in your region. ||| Эта модель недоступна в вашем регионе.
+Another session is using this model. ||| Эта модель уже используется в другой сессии.
+Another chat or device is using this model’s session. If it’s one of your chats, choose End session from its menu in the sidebar. Otherwise, wait for it to end. ||| Другой чат или устройство использует сессию этой модели. Если это один из ваших чатов, выберите «Завершить сессию» в его меню на боковой панели. Иначе дождитесь её завершения.
+Your other session is still running. Wait for it to end before starting this one. ||| Ваша другая сессия ещё выполняется. Дождитесь её завершения, прежде чем начинать эту.
+Couldn’t start this session. Try again or choose another model. ||| Не удалось запустить сессию. Повторите попытку или выберите другую модель.
+You are banned from Freebuff. Contact the team via email (support@freebuff.com) or Discord. ||| Вы заблокированы в Freebuff. Свяжитесь с командой по почте (support@freebuff.com) или в Discord.
+That Freebuff session has ended. Start a new one to send. ||| Эта сессия Freebuff завершена. Начните новую, чтобы отправить сообщение.
+Freebuff is busy right now and could not start your session. It usually clears within a minute — try again shortly. ||| Freebuff сейчас занят и не смог запустить вашу сессию. Обычно это проходит за минуту — повторите чуть позже.
+Freebuff could not be reached just now. Please try again in a moment. ||| Не удалось связаться с Freebuff. Повторите попытку через минуту.
+Couldn’t connect. Try again. ||| Не удалось подключиться. Повторите попытку.
+A network firewall blocked this request before it reached Freebuff. Try again, and tell us if it keeps happening. ||| Сетевой брандмауэр заблокировал запрос до того, как он дошёл до Freebuff. Повторите попытку и сообщите нам, если это повторяется.
+Session changed while loading. Please try again. ||| Сессия изменилась во время загрузки. Повторите попытку.
+Cloud stopped this chat at a resource limit, so it can’t run in Cloud again and sending here won’t start it. Its files and conversation are saved with this chat. To keep working on them, open this chat in the Freebuff Desktop app and choose Local. A new chat starts from your project, not from these files, and deleting this chat deletes them. ||| Облако остановило этот чат из-за лимита ресурсов, поэтому он больше не может работать в Облаке и отправка здесь его не запустит. Его файлы и переписка сохранены вместе с чатом. Чтобы продолжить работу, откройте этот чат в приложении Freebuff Desktop и выберите «Локально». Новый чат начинается из вашего проекта, а не из этих файлов; удаление чата удалит и их.
+This chat reached Cloud’s resource limit, so Cloud can’t run it again. Choose Local in the run location menu to continue it on this computer with its saved files. Deleting this chat deletes them. ||| Этот чат достиг лимита ресурсов Облака, поэтому Облако больше не может его запускать. Выберите «Локально» в меню места запуска, чтобы продолжить его на этом компьютере с сохранёнными файлами. Удаление чата удалит и их.
+Cloud stopped this turn at a resource limit and saved this chat’s files. Send a message to continue it in Cloud from those files; whatever was running (dev servers, watchers) is not started again. ||| Облако остановило этот шаг из-за лимита ресурсов и сохранило файлы этого чата. Отправьте сообщение, чтобы продолжить его в Облаке с этими файлами; всё, что работало (серверы разработки, наблюдатели), снова не запускается.
+Cloud is still saving this chat’s files after its resource limit. Send again in a few minutes to continue it in Cloud. ||| Облако всё ещё сохраняет файлы этого чата после лимита ресурсов. Отправьте сообщение снова через несколько минут, чтобы продолжить его в Облаке.
+Give your friends unlimited free coding too ||| Дайте друзьям безлимитное бесплатное программирование
+You just unlocked unlimited free coding ||| Вы только что открыли безлимитное бесплатное программирование
 '@
 
 $webTranslatorText = @'
@@ -3566,7 +3622,101 @@ $webTranslatorText = @'
     if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
     return many;
   }
+  function ruHoursValue(n) {
+    var v = Number(String(n).replace(/,/g, ''));
+    return String(n) + ' ' + ruPlural(Math.floor(v), '\u0447\u0430\u0441', '\u0447\u0430\u0441\u0430', '\u0447\u0430\u0441\u043E\u0432');
+  }
+  function ruDuration(s) {
+    s = String(s).trim();
+    var m;
+    if ((m = s.match(/^(\d+)\s+minutes?$/))) return m[1] + ' \u043C\u0438\u043D.';
+    if ((m = s.match(/^(\d+)\s+hours?$/))) return m[1] + ' \u0447.';
+    if ((m = s.match(/^(\d+)\s*h(?:\s+(\d+)\s*m)?$/))) return m[1] + ' \u0447.' + (m[2] ? ' ' + m[2] + ' \u043C\u0438\u043D.' : '');
+    return s;
+  }
+  function ruTime(s) {
+    s = String(s).trim();
+    var mh = s.match(/^(\d{1,2})\s*(AM|PM)$/i);
+    if (mh) { var hh = Number(mh[1]) % 12; if (/PM/i.test(mh[2])) hh += 12; return (hh < 10 ? '0' : '') + hh + ':00'; }
+    if (s === 'midnight') return '\u043F\u043E\u043B\u043D\u043E\u0447\u044C';
+    var m = s.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    if (m) {
+      var h = Number(m[1]) % 12;
+      if (/PM/i.test(m[3])) h += 12;
+      return (h < 10 ? '0' : '') + h + ':' + m[2];
+    }
+    return s;
+  }
+  function ruLeft(o) {
+    var m = String(o).match(/^(\d[\d.,]*)\s+(?:hour|hours) left$/);
+    if (m) return ruHoursValue(m[1]) + ' \u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C';
+    if (/^less than an hour left$/.test(o)) return '\u043C\u0435\u043D\u044C\u0448\u0435 \u0447\u0430\u0441\u0430 \u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C';
+    return o;
+  }
+  function limTail(s) {
+    if (!s) return '';
+    return String(s)
+      .replace(/^ Pick another model to keep going\./, ' \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0440\u0443\u0433\u0443\u044E \u043C\u043E\u0434\u0435\u043B\u044C, \u0447\u0442\u043E\u0431\u044B \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C.')
+      .replace(/^ Pick a model with a lower multiplier to keep going\./, ' \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043C\u043E\u0434\u0435\u043B\u044C \u0441 \u043C\u0435\u043D\u044C\u0448\u0438\u043C \u043C\u043D\u043E\u0436\u0438\u0442\u0435\u043B\u0435\u043C, \u0447\u0442\u043E\u0431\u044B \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C.')
+      .replace(/ Your daily usage resets at (.+?)\. Standard models still work\.$/, function (m, t) { return ' \u0421\u0435\u0433\u043E\u0434\u043D\u044F\u0448\u043D\u0438\u0439 \u043B\u0438\u043C\u0438\u0442 \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u0441\u044F \u0432 ' + ruTime(t) + '. \u041E\u0431\u044B\u0447\u043D\u044B\u0435 \u043C\u043E\u0434\u0435\u043B\u0438 \u0432\u0441\u0451 \u0435\u0449\u0451 \u0440\u0430\u0431\u043E\u0442\u0430\u044E\u0442.'; })
+      .replace(/ Your daily hours refill at (.+?)\. Models marked free in the picker still work\.$/, function (m, t) { return ' \u0414\u043D\u0435\u0432\u043D\u044B\u0435 \u0447\u0430\u0441\u044B \u043F\u043E\u043F\u043E\u043B\u043D\u044F\u0442\u0441\u044F \u0432 ' + ruTime(t) + '. \u041C\u043E\u0434\u0435\u043B\u0438, \u043E\u0442\u043C\u0435\u0447\u0435\u043D\u043D\u044B\u0435 \u043A\u0430\u043A \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u044B\u0435 \u0432 \u0432\u044B\u0431\u043E\u0440\u0435 \u043C\u043E\u0434\u0435\u043B\u0438, \u0432\u0441\u0451 \u0435\u0449\u0451 \u0440\u0430\u0431\u043E\u0442\u0430\u044E\u0442.'; })
+      .replace(/ Your daily usage resets at (.+?)\.$/, function (m, t) { return ' \u0421\u0435\u0433\u043E\u0434\u043D\u044F\u0448\u043D\u0438\u0439 \u043B\u0438\u043C\u0438\u0442 \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u0441\u044F \u0432 ' + ruTime(t) + '.'; })
+      .replace(/ Your daily hours refill at (.+?)\.$/, function (m, t) { return ' \u0414\u043D\u0435\u0432\u043D\u044B\u0435 \u0447\u0430\u0441\u044B \u043F\u043E\u043F\u043E\u043B\u043D\u044F\u0442\u0441\u044F \u0432 ' + ruTime(t) + '.'; });
+  }
+  var LIM_TAIL = '(?: Pick another model to keep going\\.| Pick a model with a lower multiplier to keep going\\.| Your daily usage resets at .+?\\.(?: Standard models still work\\.)?| Your daily hours refill at .+?\\.(?: Models marked free in the picker still work\\.)?|)*';
   var RX = [
+    [new RegExp("^The accounts on this device share one daily allowance, and what's left today doesn't cover (a session|an hour) of (.+?)\\.(" + LIM_TAIL + ")$"), function (m, unit, model, tail) {
+      return '\u0410\u043A\u043A\u0430\u0443\u043D\u0442\u044B \u043D\u0430 \u044D\u0442\u043E\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435 \u0434\u0435\u043B\u044F\u0442 \u043E\u0434\u043D\u0443 \u0434\u043D\u0435\u0432\u043D\u0443\u044E \u043D\u043E\u0440\u043C\u0443, \u0438 \u043E\u0441\u0442\u0430\u0442\u043A\u0430 \u043D\u0430 \u0441\u0435\u0433\u043E\u0434\u043D\u044F \u043D\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u043D\u0430 ' + (unit === 'a session' ? '\u0441\u0435\u0441\u0441\u0438\u044E' : '\u0447\u0430\u0441') + ' \u0441 ' + model + '.' + limTail(tail);
+    }],
+    [new RegExp("^Today's usage doesn't cover a session of (.+?)\\.(" + LIM_TAIL + ")$"), function (m, model, tail) {
+      return '\u0421\u0435\u0433\u043E\u0434\u043D\u044F\u0448\u043D\u0435\u0433\u043E \u043E\u0441\u0442\u0430\u0442\u043A\u0430 \u043D\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u043D\u0430 \u0441\u0435\u0441\u0441\u0438\u044E \u0441 ' + model + '.' + limTail(tail);
+    }],
+    [new RegExp("^An hour of (.+?) uses (\\d[\\d.,]*) hours?, and you have (.+?)\\.(" + LIM_TAIL + ")$"), function (m, model, price, have, tail) {
+      return '\u0427\u0430\u0441 \u0441 ' + model + ' \u0441\u0442\u043E\u0438\u0442 ' + ruHoursValue(price) + ', \u0430 \u0443 \u0432\u0430\u0441 ' + ruLeft(have) + '.' + limTail(tail);
+    }],
+    [/^You have used today's Powerful and Balanced usage, so this chat is on (.+), which is free\. It comes back tomorrow\.$/, '\u0412\u044B \u0438\u0437\u0440\u0430\u0441\u0445\u043E\u0434\u043E\u0432\u0430\u043B\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F\u0448\u043D\u0438\u0439 \u043B\u0438\u043C\u0438\u0442 Powerful \u0438 Balanced, \u043F\u043E\u044D\u0442\u043E\u043C\u0443 \u044D\u0442\u043E\u0442 \u0447\u0430\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u043D\u0430 $1 \u2014 \u044D\u0442\u043E \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E. \u041E\u043D \u0432\u0435\u0440\u043D\u0451\u0442\u0441\u044F \u0437\u0430\u0432\u0442\u0440\u0430.'],
+    [/^(.+?) isn't included in your free sessions right now\.(.*)$/, '$1 \u0441\u0435\u0439\u0447\u0430\u0441 \u043D\u0435 \u0432\u0445\u043E\u0434\u0438\u0442 \u0432 \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u044B\u0435 \u0441\u0435\u0441\u0441\u0438\u0438.$2'],
+    [/^You've used all (\d+) Freebuff sessions? for this period\. Sessions reset at (.+?)\.(.*)$/, function (m, n, at, rest) {
+      return '\u0412\u044B \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043B\u0438 \u0432\u0441\u0435 \u0441\u0435\u0441\u0441\u0438\u0438 Freebuff \u0437\u0430 \u044D\u0442\u043E\u0442 \u043F\u0435\u0440\u0438\u043E\u0434 (\u043B\u0438\u043C\u0438\u0442: ' + n + '). \u0421\u0435\u0441\u0441\u0438\u0438 \u043E\u0431\u043D\u043E\u0432\u044F\u0442\u0441\u044F ' + at + '.' + rest;
+    }],
+    [/^(.*?) It resets in (\d+ minutes?|\d+ hours?|\d+h \d+m)\.(.*)$/, function (m, pre, dur, rest) {
+      var p = translateCore(pre) || pre;
+      return p + ' \u0421\u0431\u0440\u043E\u0441 \u0447\u0435\u0440\u0435\u0437 ' + String(ruDuration(dur)).replace(/\.$/, '') + '.' + rest;
+    }],
+    [/^(\d+) other people are already using Freebuff from your network, which is the most we allow at once\. Try again in (\d+ minutes?|\d+ hours?|\d+h \d+m)(?:;| \u2014) a slot opens as soon as one of them finishes\.$/, function (m, n, dur) {
+      return '\u0415\u0449\u0451 ' + n + ' \u0447\u0435\u043B. \u0438\u0437 \u0432\u0430\u0448\u0435\u0439 \u0441\u0435\u0442\u0438 \u0443\u0436\u0435 \u043F\u043E\u043B\u044C\u0437\u0443\u044E\u0442\u0441\u044F Freebuff \u2014 \u044D\u0442\u043E \u043C\u0430\u043A\u0441\u0438\u043C\u0443\u043C, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u043C\u044B \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0435\u043C \u043E\u0434\u043D\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E. \u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u0447\u0435\u0440\u0435\u0437 ' + ruDuration(dur) + ' \u2014 \u043C\u0435\u0441\u0442\u043E \u043E\u0441\u0432\u043E\u0431\u043E\u0434\u0438\u0442\u0441\u044F, \u043A\u0430\u043A \u0442\u043E\u043B\u044C\u043A\u043E \u043A\u0442\u043E-\u0442\u043E \u0437\u0430\u043A\u043E\u043D\u0447\u0438\u0442.';
+    }],
+    [/^Your active session is using (.+?)\. End it before switching to (.+?)\.$/, '\u0412\u0430\u0448\u0430 \u0430\u043A\u0442\u0438\u0432\u043D\u0430\u044F \u0441\u0435\u0441\u0441\u0438\u044F \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u0442 $1. \u0417\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u0435 \u0435\u0451, \u043F\u0440\u0435\u0436\u0434\u0435 \u0447\u0435\u043C \u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u0441\u044F \u043D\u0430 $2.'],
+    [/^All (\d+) of your sessions are in use\. Wait for one to end before starting another\.$/, function (m, n) {
+      return '\u0412\u0441\u0435 \u0432\u0430\u0448\u0438 \u0441\u0435\u0441\u0441\u0438\u0438 (' + n + ') \u0441\u0435\u0439\u0447\u0430\u0441 \u0437\u0430\u043D\u044F\u0442\u044B. \u0414\u043E\u0436\u0434\u0438\u0442\u0435\u0441\u044C \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0438\u044F \u043E\u0434\u043D\u043E\u0439, \u043F\u0440\u0435\u0436\u0434\u0435 \u0447\u0435\u043C \u043D\u0430\u0447\u0438\u043D\u0430\u0442\u044C \u0434\u0440\u0443\u0433\u0443\u044E.';
+    }],
+    [/^(.+?)\. Choose another model, or upgrade your plan\.(.*)$/, function (m, pre, rest) {
+      return (translateCore(pre) || pre) + '. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0440\u0443\u0433\u0443\u044E \u043C\u043E\u0434\u0435\u043B\u044C \u0438\u043B\u0438 \u0443\u043B\u0443\u0447\u0448\u0438\u0442\u0435 \u0442\u0430\u0440\u0438\u0444.' + rest;
+    }],
+    [/^This model is closed right now \((.+?)\)\. Choose another\.$/, function (m, until) { return '\u042D\u0442\u0430 \u043C\u043E\u0434\u0435\u043B\u044C \u0441\u0435\u0439\u0447\u0430\u0441 \u0437\u0430\u043A\u0440\u044B\u0442\u0430 (' + String(until).replace(/^Until (.+)$/, function (x, t) { return '\u0434\u043E ' + ruTime(t); }) + '). \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0440\u0443\u0433\u0443\u044E.'; }],
+    [/^(.+?) is available (.+)\.$/, '$1 \u0431\u0443\u0434\u0435\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430 $2.'],
+    [/^(.+?) Choose another model\.$/, function (m, pre) { return (translateCore(pre) || pre) + ' \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0440\u0443\u0433\u0443\u044E \u043C\u043E\u0434\u0435\u043B\u044C.'; }],
+    [/^You\u2019ve used today\u2019s (\d+) Cloud hours\. Run this chat on your computer instead(, or push its work to GitHub)?\.$/, function (m, n, gh) {
+      return '\u0412\u044B \u0438\u0437\u0440\u0430\u0441\u0445\u043E\u0434\u043E\u0432\u0430\u043B\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F\u0448\u043D\u0438\u0435 \u043E\u0431\u043B\u0430\u0447\u043D\u044B\u0435 \u0447\u0430\u0441\u044B (' + n + '). \u0417\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u0435 \u044D\u0442\u043E\u0442 \u0447\u0430\u0442 \u043D\u0430 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435' + (gh ? ' \u0438\u043B\u0438 \u043E\u0442\u043F\u0440\u0430\u0432\u044C\u0442\u0435 \u0435\u0433\u043E \u0440\u0430\u0431\u043E\u0442\u0443 \u0432 GitHub' : '') + '.';
+    }],
+    [/^(\d[\d.,]*) hours?$/, function (m, n) { return ruHoursValue(n); }],
+    [/^(\d[\d.,]*) (?:hour|hours) left$/, function (m, n) { return ruHoursValue(n) + ' \u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C'; }],
+    [/^less than an hour left$/, '\u043C\u0435\u043D\u044C\u0448\u0435 \u0447\u0430\u0441\u0430 \u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C'],
+    [/^(\d+) one-hour sessions? left$/, function (m, n) { return '\u041E\u0441\u0442\u0430\u043B\u043E\u0441\u044C ' + n + ' ' + ruPlural(n, '\u0441\u0435\u0430\u043D\u0441', '\u0441\u0435\u0430\u043D\u0441\u0430', '\u0441\u0435\u0430\u043D\u0441\u043E\u0432') + ' \u043D\u0430 \u043E\u0434\u0438\u043D \u0447\u0430\u0441'; }],
+    [/^(\d+) of (\d+) remaining( \(last known\))?$/, function (m, a, b, last) { return '\u041E\u0441\u0442\u0430\u043B\u043E\u0441\u044C ' + a + ' \u0438\u0437 ' + b + (last ? ' (\u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0435 \u0434\u0430\u043D\u043D\u044B\u0435)' : ''); }],
+    [/^Daily hours: (.+)$/, function (m, rest) { return '\u0427\u0430\u0441\u044B \u0437\u0430 \u0434\u0435\u043D\u044C: ' + (translateCore(rest) || rest); }],
+    [/^(.+?) left of today's (.+?)(?:\.(.*))?$/, function (m, left, lim, rest) {
+      var l = translateCore(left) || left;
+      if (rest === undefined) return '\u041E\u0441\u0442\u0430\u043B\u043E\u0441\u044C ' + l + ' \u0438\u0437 ' + lim + ' \u043D\u0430 \u0441\u0435\u0433\u043E\u0434\u043D\u044F';
+      var r = String(rest)
+        .replace(/ Includes today's \+?([\d.,]+) streak bonus: the streak adds to the daily pool, never the wallet\./, ' \u0412\u043A\u043B\u044E\u0447\u0430\u0435\u0442 \u0431\u043E\u043D\u0443\u0441 \u0441\u0435\u0440\u0438\u0438 +$1: \u0441\u0435\u0440\u0438\u044F \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u0447\u0430\u0441\u044B \u0432 \u0434\u043D\u0435\u0432\u043D\u043E\u0439 \u0437\u0430\u043F\u0430\u0441, \u043D\u043E \u043D\u0435 \u0432 \u043A\u043E\u0448\u0435\u043B\u0451\u043A.')
+        .replace(/^ Daily hours refill each day and don't carry over\./, ' \u0414\u043D\u0435\u0432\u043D\u044B\u0435 \u0447\u0430\u0441\u044B \u043F\u043E\u043F\u043E\u043B\u043D\u044F\u044E\u0442\u0441\u044F \u043A\u0430\u0436\u0434\u044B\u0439 \u0434\u0435\u043D\u044C \u0438 \u043D\u0435 \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u044F\u0442\u0441\u044F.');
+      return '\u041E\u0441\u0442\u0430\u043B\u043E\u0441\u044C ' + l + ' \u0438\u0437 ' + lim + ' \u043D\u0430 \u0441\u0435\u0433\u043E\u0434\u043D\u044F.' + r;
+    }],
+    [/^Try again shortly$/, '\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u0447\u0443\u0442\u044C \u043F\u043E\u0437\u0436\u0435'],
+    [/^Try again (at|in) (.+)$/, function (m, prep, t) { return '\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 ' + (prep === 'at' ? '\u0432 ' + ruTime(t) : '\u0447\u0435\u0440\u0435\u0437 ' + ruDuration(t)); }],
+    /* rx6: \u043A\u043E\u043D\u0435\u0446 \u043F\u0440\u0430\u0432\u0438\u043B \u043B\u0438\u043C\u0438\u0442\u043E\u0432 */
+
     [/^Get (\d+)x usage for \$([\d.]+)$/, 'Получить в $1 раз больше за $$$2'],
     [/^Upgrade for (\d+)x more usage$/, 'Больше использования в $1 раз'],
     [/^Upgrade to (.+)$/, 'Перейти на $1'],
@@ -3800,7 +3950,7 @@ const vm = require('vm');
 const [asarPath, dictPath, translatorPath, backupPath] = process.argv.slice(2);
 const START = '/* === ru-freebuff: начало локализации веб-интерфейса === */';
 const END = '/* === ru-freebuff: конец локализации веб-интерфейса === */';
-const VER = '/* ru-freebuff: web-translator v8 */';
+const VER = '/* ru-freebuff: web-translator v9 */';
 const MENU_REL = 'electron/companion/menu.cjs';
 const MENU_MARK = '/* ru-freebuff: companion menu ru */';
 // Перевод правой кнопки питомца Buffy (родное меню Electron, не веб).
